@@ -1,0 +1,160 @@
+\chapter{A corrector at the ends of a strip}\label{strip}
+\section{Two length scales}
+We prove the quantitative assertion of Chapter~\ref{thin}. Write $h=m+1$, $N=n+1$, $\eta=h/N$ and
+\[
+ \delta=N^{-1}+\eta^{3/2},\qquad 1\le m\le n^{3/5}.
+\]
+Here $N$ counts longitudinal positions. The state is $(a,j)$ with $0\le a<h$, $0\le j<N$. The third first-row entry $n+m-a-j$ lies between zero and $2n$ throughout this rectangle. The directions are $(1,0),(0,1),(1,-1)$ and their negatives, with $p=1/12$.
+
+For a unit longitudinal displacement the transverse functional is
+\[
+ \frac ph\left[h+\sum_{a=0}^{m-1}
+      \{(\phi_{a+1}-\phi_a)^2+(\phi_{a+1}-\phi_a-1)^2\}\right].
+\]
+Each difference is optimally $1/2$. Centering gives $b_a=(a-m/2)/2$ and speed $D=p(1+m/(2h))$. At fixed $m$ this proves the leading coefficient. For $m\to\infty$ with $m=o(n)$ the same minimum tends to $1/8$, and the form proof applies with $w=O(h)$. Extracting bounded or diverging subsequences gives the qualitative assertion for arbitrary $m=o(n)$. We now retain the width dependence through the spectral approximation.
+
+\section{Energy and dual norm}
+Use the uniform probability inner product and the positive operator $A=N^2(I-P)$. Define
+\[
+ \|v\|_+^2=\|v\|_2^2+\frac{pN}{h}
+                       \sum_{\{z,w\}}|v_z-v_w|^2,\quad
+ \|r\|_-=\sup_{\|v\|_+\le1}|\langle r,v\rangle|.
+\]
+In an orthonormal eigenbasis of $A$ the squared norms have respective weights $1+\lambda$ and $(1+\lambda)^{-1}$. We use $C_k$ for quantities bounded by a fixed polynomial in $1+k$. Only finitely many products of these bounds will be needed.
+
+Set $f_0=1$, $f_k(x)=\sqrt2\cos(k\pi x)$ for $k>0$ and
+\[
+ x_{aj}=(j+1/2+b_a)/N,\quad
+ u_k(a,j)=f_k(x_{aj}),\quad \nu_k=D\pi^2 k^2 .
+\]
+The coordinate may pass outside $[0,1]$. The even periodic extension is already built into $f_k$.
+
+\section{Interior residual}
+Extend the strip in $j$ temporarily. At a given label the two longitudinal increments in $Nx$ are $1,-1$. For each adjacent label the vertical and diagonal increments give a pair $1/2,-1/2$. Odd Taylor terms cancel and the extended operator applied to $u_k$ equals
+\[
+ -D_a f_k''(x_{aj})+O(C_k/N^2),\qquad
+ D_a=p(1+\deg(a)/4),
+\]
+where $\deg(a)$ is the degree on the path of labels. The mean of $D_a$ is $D$ and $\sum_a|D_a-D|\le C$ since only the endpoints have a reduced degree.
+
+Put $\bar v_j=h^{-1}\sum_a v_{aj}$ and $w_{aj}=v_{aj}-\bar v_j$. Telescoping vertically gives
+\[
+ \frac1N\sum_j\max_a |w_{aj}|^2
+ \le\frac hN\sum_{a,j}|\Delta_a v_{aj}|^2
+ \le C\eta^2\|v\|_+^2.
+\]
+Here each difference sum is over present edges. Since the squared mean of $\bar v_j$ is at most $\|v\|_2^2$, the root mean square of $\max_a|v_{aj}|$ is at most $C\|v\|_+$.
+
+In pairing $(D_a-D) f_k''(x_{aj})$ with $v$, first replace the argument by $(j+1/2)/N$. This costs at most $C_k\eta\|v\|_+/h$ by the last estimate and $\sum_a|D_a-D|\le C$. The replaced expression pairs only with $w$ because the sum of coefficient differences is zero. Its bound is again $C_k\eta\|v\|_+/h$. Thus the interior dual error is $O(C_k/N)$.
+
+\section{Cancellation at each end}
+At the left end the part to subtract from the extended operator is
+\[
+ r_a=pN^2\{L_1(a)+\one_{\{a<m\}}L_{1/2}(a)\},
+\quad
+ L_d(a)=f_k(x_{a0})-f_k(x_{a0}-d/N).
+\]
+For $d=1$, pairing $a$ with $m-a$ interchanges the arguments after a sign change. Indeed $b_{m-a}=-b_a$. For $d=1/2$ pair $a$ with $m-1-a$ on the shorter index set. Then $b_{m-1-a}=-1/2-b_a$. Evenness gives cancellation in both sums, hence $\sum_a r_a=0$. At the other end reflect both axes. The coordinate becomes $1-x$ and the cosine gains only the common sign $(-1)^k$. Cancellation holds separately at that end.
+
+The derivative vanishes at zero, and both arguments at the left end have magnitude at most $Ch/N$. Thus $|r_a|\le C_k h$. To exploit mean zero we need a trace estimate on $w$. Compare $w_{a0}$ to $w_{aj}$ for $0\le j<h$ by telescoping horizontally, square and average over $a,j$. This yields
+\[
+ \frac1h\sum_a|w_{a0}|^2\le
+ \frac2h\sum_{j<h}\max_a|w_{aj}|^2+
+ 2\sum_{a,i}|\Delta_j w_{ai}|^2
+ \le C\eta\|v\|_+^2.
+\]
+Centering in the label variable is an orthogonal projection and does not increase horizontal difference energy. The same proof works from the right. Pairing with $r$ at one end now costs at most $C_k(h/N)\sqrt\eta\|v\|_+$. Combining all terms proves
+\[
+ \|(A-\nu_k)u_k\|_-\le C_k\delta .
+\]
+
+\chapter{Resolving the slow strip modes}\label{stripmodes}
+\section{Point evaluation in the energy norm}
+Let $B$ denote $N^2$ times the unweighted Laplacian using only the two axis directions. Then $A\ge pB$ as forms. The products of midpoint cosines, normalized for probability measure, have modulus at most two. By Chapter~\ref{old22} the eigenvalues of $B$ are
+\[
+ 4N^2\{\sin^2(i\pi/(2h))+\sin^2(l\pi/(2N))\}
+ \ge 4(i^2/\eta^2+l^2)
+\]
+for $0\le i<h$, $0\le l<N$. In the expansion of $v$ apply weighted Cauchy--Schwarz at a point with weights $1+p\lambda_B$. The inverse weights for $i=0$ have bounded sum. For each $i>0$, comparison with the integral of $((i/\eta)^2+x^2)^{-1}$ bounds the sum over $l$ by $C\eta/i$. Therefore
+\[
+ \|v\|_\infty\le C(1+\eta\log h)^{1/2}\|v\|_+\le C'\|v\|_+ .
+\]
+The last constant is uniform in our width range.
+
+For $k,l<N$, expand the product $f_k f_l$ around the unshifted midpoint. The linear term vanishes after averaging since $\sum b_a=0$. Ordinary midpoint cosine orthogonality then gives
+\[
+ \langle u_k,u_l\rangle=\one_{\{k=l\}}+O(C_{k+l}\eta^2).
+\]
+
+\section{Locating a mode}
+Set $K=\lceil\log N\rceil$. For $0\le k\le K$ let $Q_k$ project onto the spectrum in $[\nu_k-1/10,\nu_k+1/10]$. These intervals are disjoint since $D\ge1/12$. Outside each interval
+\[
+ (1+\lambda)/|\lambda-\nu_k|\le 1+10(1+\nu_k).
+\]
+Using the two spectral weights from the preceding chapter and the dual residual proves
+\[
+ \|(I-Q_k)u_k\|_+\le C_k\delta .
+\]
+In particular every projected vector is nonzero eventually. All estimates are simultaneous up to $K$ since $\eta=O(N^{-2/5})$ and any fixed power of $\log N$ is absorbed by this decay.
+
+\section{Excluding additional directions}
+Put $R=pK^2/2$. Suppose a unit vector in the spectral subspace below or at $R$ is orthogonal to all $Q_ku_k$ with $k\le K$. Its energy is at most $R$. The squared sum of its coefficients in the product cosine basis outside $i=0,l\le K$ is at most $R/(4pK^2)=1/8$, because $\eta^{-1}>K$ for large $N$. Inside this list each coefficient is at most $C_l(\eta+\delta)$ in magnitude. Indeed the unshifted cosine differs from $u_l$ by $O(C_l\eta)$ and the projection error was just bounded. The squared sum inside is $o(1)$, contradicting unit norm.
+
+A low eigenvector outside the intervals would satisfy the assumed orthogonality. A cluster lying entirely below $R$ of dimension at least two would contain such a vector as well. For $J=\lfloor K/10\rfloor$ the intervals up to $J$ lie entirely below $R$ eventually because $D\le1/8$. Each thus contains one simple eigenvalue $\lambda_k$. Any other eigenvalue is at least $cJ^2$ by the exclusion outside the intervals and the ordering of their centers.
+
+Normalize $Q_ku_k$ to $\phi_k$. Its original norm is $1+O(C_k\delta)$ by the midpoint calculation. Point evaluation controls the uniform error. Testing the residual against $\phi_k$, whose energy norm is $\sqrt{1+\lambda_k}$, and dividing by $\langle u_k,\phi_k\rangle$ gives
+\[
+ \|\phi_k-u_k\|_\infty+|\lambda_k-\nu_k|\le C_k\delta
+ \qquad(0\le k\le J).
+\]
+
+\section{Recovering the discrete kernel}
+Let $t=s/N^2$ for an integer $s$ with $t$ in a fixed compact subinterval of $(0,\infty)$. At any state the squared sum of all normalized eigenfunctions is $hN$. Since the step eigenvalues are nonnegative, the remaining kernel after modes $0,\ldots,J$ is bounded by $hN e^{-ctJ^2}=o(N^{-2})$ by Cauchy--Schwarz.
+
+For the retained modes the logarithm of the discrete multiplier differs from $-t\lambda_k$ by $O(t\lambda_k^2/N^2)$. The replacement of eigenvalues and eigenfunctions thus costs at most $C_k e^{-c'k^2}(\delta+N^{-2})$ per term, with $c'>0$ depending on the time interval. These bounds are summable. Adding the continuum tail gives uniformly
+\begin{align*}
+ hNP^s(z,w)-1&=F_t(x_z,x_w)+O(\delta),\\
+ F_t(x,y)&=2\sum_{k\ge1}e^{-\nu_k t}\cos(k\pi x)\cos(k\pi y).
+\end{align*}
+
+\chapter{A quantitative threshold on the strip}\label{stripend}
+\section{Integrating a shifted grid}
+The function $g(y)=|F_t(x,y)|$ is uniformly bounded and Lipschitz because the differentiated Fourier series is absolutely summable on the chosen time interval. Within label $a$ the midpoint grid covers $[d,1+d]$ with $d=b_a/N$. Its average differs from the integral there by $O(N^{-1})$. For either sign of $d$,
+\[
+ \int_d^{1+d}g-\int_0^1g
+ =d(g(1)-g(0))+O(d^2).
+\]
+This follows by integrating the two endpoint differences and using Lipschitz continuity. The linear term cancels on averaging over $a$. The remainder is $O(\eta^2)$, smaller than the required error. Differentiability of the absolute value at its zeros is unnecessary.
+
+Even periodicity folds any shifted starting coordinate into $[0,1]$. The circle argument of Chapter~\ref{old22} bounds the resulting distance above by the endpoint distance. Conversely, choose $j=0$ and a label nearest $m/2$ to obtain $|x_z|\le1/N$. Lipschitz continuity in the first argument gives a matching lower bound. The worst distance is consequently $d_*(Dt)+O(\delta)$, where
+\[
+ d_*(u)=\int_0^1|G(q,y)|\dd y,\qquad
+ G(q,y)=\sum_{k\ge1}q^{k^2}\cos(k\pi y),\quad q=e^{-\pi^2u}.
+\]
+
+\section{A transverse crossing at one quarter}
+Strict monotonicity gives inverse continuity. To preserve an error of order $\delta$ we need a positive lower bound on the absolute derivative near the crossing. Put $S(q)=\sum_{k\ge2}q^{k^2}$. For $0<q\le0.45$ the ratio of successive terms from the third term onward, even after differentiation, is bounded by $(4/3)^2(0.45)^7<0.01$. Hence
+\[
+ S\le q^4+q^9/0.99,\qquad S'\le4q^3+9q^8/0.99 .
+\]
+At $q=0.35$ the upper bound $2q/\pi+S$ is below $0.239$. At $q=0.45$ a direct subtraction of $S$ would be inconclusive. Test against $\operatorname{sgn}(\cos\pi y)$ instead. Reflection about $1/2$ cancels all even modes, yielding
+\[
+ \int_0^1|G|\dd y\ge 2q/\pi-q^9/0.99>0.285 .
+\]
+
+For each $q$ in this interval the zero set of $G$ is null by analyticity and its nonzero first coefficient. Differentiation under the integral is justified by a summable majorant. Write $I(q)=\int|G|$. Since
+\[
+ q\int\operatorname{sgn}(G)\cos(\pi y)\dd y\ge I(q)-S(q),
+\]
+the bound $I(q)\ge 2q/\pi-S(q)$ gives
+\[
+ I'(q)\ge2/\pi-2S(q)/q-S'(q)>2/\pi-0.192-0.39>0 .
+\]
+The change to time multiplies the magnitude of this derivative by $\pi^2 D q$, bounded below uniformly. The inverse is thus uniformly Lipschitz near the target.
+
+\section{Rounding the time}
+The unit-speed interval crosses at $H$. Choose the compact time interval used above large enough to contain a common neighborhood of $H/D$ for all allowed $D$. For a sufficiently large constant $C$ the distance is above the threshold at $H/D-C\delta$ and below at $H/D+C\delta$, rounding outward to steps of size $N^{-2}$. Monotonicity gives
+\[
+ T/N^2=H/D+O(\delta+N^{-2}).
+\]
+Now $N^2/n^2=1+O(n^{-1})$ and $1/D=8(1+1/(3m+2))$. This proves the uniform remainder in Chapter~\ref{thin}. For $m=o(n^{3/5})$ the product $m\delta$ tends to zero since it is bounded by a constant times $m/n+m^{5/2}/n^{3/2}$. When $m\to\infty$ this yields the stated second term. At $m=\lfloor\sqrt n\rfloor$ the scaled error is $O(n^{-3/4})$ and integer rounding of the width affects the time by $O(n)$. At order $n^{3/5}$ the bound still holds but need no longer separate the correction.

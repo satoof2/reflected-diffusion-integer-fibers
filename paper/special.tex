@@ -1,0 +1,143 @@
+\chapter{Boxes, simplexes and flow spaces}\label{examples}
+\section{Independent coordinate directions}
+Encode $0\le j_i\le n_i$ by pairs with sums $n_i$. Use the $d$ coordinate transfers with each sign proposed with probability $1/(4d)$. If $n_i/L\to a_i>0$, the intrinsic body is $\prod_i[0,a_i]$ and the coefficient is $1/(4d)$ in every free coordinate. This follows either by applying Theorem A in the free coordinates or by pulling the gradients back from the paired coordinates. The paired tangent vectors have squared length two, which cancels when evaluating the free coordinate.
+
+On this product the continuum heat kernel factors. Put $t_i=t/(4da_i^2)$ and
+\[
+ K_u(x,y)=1+2\sum_{l\ge1}e^{-\pi^2l^2u}
+                       \cos(\pi lx)\cos(\pi ly).
+\]
+The density relative to normalized volume in the rescaled unit cube is $\prod_i K_{t_i}(x_i,y_i)$. The Neumann cosine products form an orthogonal basis, which proves the factorization even though the discrete chain attempts only one coordinate per step.
+
+Fold a product of circles of length two coordinatewise about zero. Starting at any point of the torus gives the same distance to uniform before folding. Folding contracts TV. From the origin the density difference has constant sign on each orbit of the coordinate reflections, so there is equality. Consequently all corners attain the maximum, and the time is the unique root in $t$ of
+\[
+ \tfrac12\int_{[0,1]^d}
+ \left|\prod_i K_{t_i}(0,y_i)-1\right|\dd y=\eps .
+\]
+The first positive eigenvalue is $\pi^2/(4d\max_i a_i^2)$. For a collapsed coordinate with its own independent proposals the corresponding steps become invisible, but their share in $4d$ remains. For instance a rectangle of side lengths $L$ and $\lfloor\sqrt L\rfloor$ has limiting time $8H(\eps)$ in units of $L^2$. A path using its sole direction has time $4H(\eps)$.
+
+\section{Particles transferred on a graph}
+For $r$ sites with total $L$, transfer one particle along each oriented edge of a connected simple graph with probability $p=1/(4|E|)$. A particle can be routed along any path from a surplus site to a deficient site, remaining available for the next edge after each step. This proves connectivity without assuming an initially occupied intermediary. The continuous simplex is obtained by rounding each of the first $r-1$ coordinates of an interior point and filling the last. The coefficient on the tangent space is
+\[
+ p\sum_{\{i,j\}\in E}(e_i-e_j)(e_i-e_j)^\top=p\,\mathcal L_G ,
+\]
+where $\mathcal L_G$ denotes the combinatorial graph Laplacian. On the complete graph the eigenvalue on the tangent space is $rp=1/(2(r-1))$. For a path graph there are unequal eigenvalues when $r\ge3$. Thus the same simplex can carry a different reflection law. On the face with coordinate $i$ zero the push is proportional to $\mathcal L_G e_i$, with negative components precisely at neighbors of $i$.
+
+The physical clock of a constant-rate zero-range process can be recovered if each oriented edge rings at rate one, including attempted transfers from empty sites. The generator of that continuous chain is $(P-I)/p$. Its time variable corresponding to $m$ discrete proposals is $pm$ in the diffusion limit, as follows from the same scalar semigroup comparison. Multiplying rates by occupancies would change both this computation and the stationary weights.
+
+\section{Network constraints}
+For a capacitated network as in Chapter~\ref{old8}, let $x$ denote the edge flows and use the lift $(x,u-x)$. A signed cycle vector $c$ becomes $(c,-c)$. Suppose the scaled real feasible flow body has a point satisfying every capacity strictly, with linear conservation equations converging under scaling. We assume integer balances and capacities with feasible integer fibers. Approximation follows by choosing an integer base flow and rounding the difference from a real flow in the fixed circulation lattice. For varying balances, first add an $o(L)$ real correction to a scaled strict target using a fixed right inverse on the incidence image. The slack absorbs both errors. Convex interpolation with the strict point handles boundary targets.
+
+In the physical edge coordinates the coefficient is $p\sum_c cc^\top$ on the circulation space. This expression follows by applying the linear projection to the covariance of the lift. If the graph has one independent cycle and the feasible parameter interval has limiting length $a$, a single cycle pair gives time $4a^2 H(\eps)$ in units of $L^2$. With two edge-disjoint cycles and no further independent cycle, strict capacity intervals give a box and the preceding product integral applies. A bridge has no component in either cycle and can be removed after its forced flow is determined.
+
+\section{A nonorthogonal chart}
+Take a graph with three parallel routes oriented from source to sink. Let their flows be $(x_1,x_2,x_3)$ of fixed total and use the three pairwise transfers. In coordinates $(x_1,x_2)$ the directions are $(1,0),(0,1),(1,-1)$, giving
+\[
+ T=\tfrac1{12}\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+\]
+The coordinates of the intrinsic simplex have Gram matrix with diagonal two and off-diagonal one. Multiplying $T$ by this Gram matrix gives $I/4$, as required for the complete three-site model. A Euclidean normal reflection in the drawn right triangle would solve a different problem. For example the push at $x_1=0$ changes the second coordinate in ratio $-1/2$ to the first.
+\chapter{A five-dimensional design constant}\label{design}
+\section{From the lattice to the operator}
+Use the notation of Chapter~\ref{old20}. Put $N=4\lambda$, $n=N/8$ and $y=z/n$. The body is
+\[
+ K_5=\{y:u^\top y\ge-1,\ u\in\{-1,1\}^5,\ \prod_i u_i=1\}.
+\]
+The origin is strict. To approximate any strict target, round $ny$ to the coset with the required common fractional part, then change one coordinate by one if necessary to obtain the right parity. The total error is bounded and strict slack is of order $n$. The difference between even and odd indices therefore has no effect on the body or the limiting form.
+
+For each unordered pair $i<j$ the sum of the outer products for $e_i+e_j$ and $e_i-e_j$ is $2(e_ie_i^\top+e_je_j^\top)$. Summing gives $8I$. A directed proposal has probability $1/80$, and $N/n=8$. Hence the generator in $y$ on time scale $N^2$ is
+\[
+ \frac{64}{80}\,8\Delta=\frac{32}{5}\Delta .
+\]
+The centered normalized count vector is $Uy/16$ and $U^\top U=16I$. Lengths in the table are a quarter of those in these coordinates, giving coefficient $2/5$ in the induced table metric.
+
+\section{Reducing the maximum}
+Permutations and even sign changes form a group $G$ of order $5!\cdot16=1920$. They preserve both the body and the form. A fundamental chamber is
+\[
+ y_1\ge y_2\ge y_3\ge y_4\ge|y_5|,\qquad
+ y_1+y_2+y_3+y_4-y_5\le1 .
+\]
+Indeed order the absolute values and make the first four signs positive. To minimize the signed inner product subject to positive sign product one sacrifices at most the smallest absolute component. The last displayed inequality follows. The ordered cone is generated by the first three initial strings of ones padded with zeros and $(1,1,1,1,\pm1)$. To see this, use differences of successive coordinates for the first three coefficients and $(y_4\pm y_5)/2$ for the last two. Cutting the rays by the last inequality gives a simplex $F$ with the origin and five other vertices.
+
+Let $k_t$ be the normalized kernel on $K_5$ and $\nu_F$ uniform probability on $F$. The leading time at accuracy $1/4$ is the unique solution of
+\[
+ \max_{a\in F}\frac1{3840}
+ \int_F\sum_{g\in G}|k_t(a,gy)-1|\dd\nu_F(y)=\frac14 .
+\]
+Simultaneous transformation of both arguments preserves the kernel. This allows moving the initial point to $F$. Partitioning the integral into images of $F$ then gives the formula, since overlaps are null. Averaging the kernel inside the absolute value would lose the discrepancy within each orbit.
+
+\section{An explicit lower bound}
+Write $S=\sum_i|y_i|$ and $m=\min_i|y_i|$. The feasibility condition is $S-2m\one_{\{\prod y_i>0\}}\le1$. In each orthant of positive product the part beyond $S=1$ is the simplex with vertices $u_i e_i$ for $1\le i\le5$ and $u/3$, where $u$ is the orthant sign. The barycentric weights on the first five vertices are $|y_i|-(S-1)/2$, with remaining weight $3(S-1)/2$. They are nonnegative and sum to one. The central cross-polytope has 32 orthant simplexes. Each added simplex has volume $2/3$ of a central one by comparing heights above the same base. The 16 additions thus occupy one quarter of the body.
+
+For a uniform point of a five-simplex with vertices $v_i$, integrating barycentric monomials gives
+\[
+ \mathbb E |Y|^2=
+ \bigg(\sum_i|v_i|^2+\Big|\sum_i v_i\Big|^2\bigg)/42 .
+\]
+Indeed the mixed barycentric second moment is $1/(6\cdot7)$ and the diagonal one twice this value, obtained by integrating two coordinates over the unit triangle with weight proportional to $(1-x-y)^3$. On a central simplex the numerator is ten. On an added simplex it is $5+5/9+80/9=130/9$. Thus the mean square is $50/189$. Sign and permutation symmetry give each coordinate mean zero and variance $10/189$. Its Rayleigh quotient bounds the gap by $(32/5)(189/10)=3024/25$. Testing the first eigenfunction at its maximum absolute value proves
+\[
+ \lim_{N\to\infty}T_N(1/4)/N^2\ge 25\log(2)/3024 .
+\]
+The argument determines a lower bound without selecting a worst vertex. The axial and diagonal vertices have distinct lengths and symmetry alone cannot compare their distances to equilibrium.
+
+\chapter{Folding the equilateral triangle}\label{fold}
+\section{The translation lattice}
+For the table of Chapter~\ref{tri}, use the first row divided by $n$. The site model gives coefficient $1/4$ at scale $n^2$ and $9/4$ at scale $N^2$. Place the vertices at $0,a,b$ with $|a|=|b|=\sqrt2$ and $a\cdot b=1$. The two side reflections at zero generate a subgroup of order six preserving the lines in directions $a,b,b-a$. Their product is a rotation by $120^\circ$, and every word reduces to a power of this rotation with at most one final reflection. Their six copies of the triangle form the regular hexagon with vertices $\pm a,\pm b,\pm(b-a)$.
+
+Reflection in the opposite side, composed with reflection in its parallel through zero, translates by $a+b$. Rotating through $120^\circ$ and reversing the resulting translation gives a second translation $2a-b$ (with $b$ counterclockwise from $a$). The lattice generated by these two vectors has fundamental area six times the triangle area. Indeed their coordinate determinant in $(a,b)$ has magnitude three. Their squared lengths are six and their inner product is three. The six shortest nonzero translations are the two generators, their difference and their negatives. The perpendicular bisectors cut out precisely the hexagon just described, so its translates tile the plane modulo edges.
+
+\section{Neumann evolution under the quotient}
+Use normalized area on the flat torus of this translation lattice. The six orthogonal maps preserve the lattice and permute the six triangular sectors. Folding to the original triangle pushes probability area to probability area. Pullback is an isometry on $L^2$ onto the invariant functions. It also preserves the normalized gradient energy. For smooth functions on the closed triangle the reflected pieces have equal traces at paired edges. Integration by parts within pieces cancels the boundary contributions in the weak first derivative. Density then gives the assertion for $H^1$. Conversely restriction of an invariant Sobolev function gives the inverse map with the same energy.
+
+The torus semigroup commutes with the group, so its restriction to invariant functions is the Neumann semigroup on the triangle by uniqueness of the form resolvent. Continuity extends the identity to a start on a face or a vertex. Total variation decreases on pushing forward, and the torus distance is independent of the start by translation. Starting at zero, the torus density is invariant under the entire folding group. The set where it exceeds one is therefore itself a pullback up to null sets, proving equality in the TV comparison.
+
+\section{Fourier variables}
+The inverse Gram matrix of the two periods has diagonal $2/9$ and off-diagonal $-1/9$. Reversing the second dual index gives squared dual length $2(h^2+hl+l^2)/9$. With coefficient $9/4$ the multiplier at scale $N^2$ becomes
+\[
+ \exp\{-4\pi^2(9/4)t\,2(h^2+hl+l^2)/9\}
+ =e^{-2\pi^2t(h^2+hl+l^2)} .
+\]
+The continuum threshold thus reduces to the two-dimensional integral in Appendix~\ref{trianglecert}. The two certified signs there and strict decrease prove the bracket in Chapter~\ref{tri}. Since both inequalities for the limiting coefficient are strict, eventual inequalities for the discrete sequence follow. This argument does not provide a finite starting index.
+\chapter{Three-way tables and proposal multiplicity}\label{threeop}
+\section{The orthogonal decomposition}
+Let the three dimensions be $a,b,c\ge2$. Divide by the total $L$ and assume strictly positive limits for every one-way margin on this scale. The product of the three limiting proportion vectors gives a strictly positive solution. The real body is approximated by the integer fibers. Indeed a target multiplied by $L$ can first be corrected by $o(L)$ in the real space to match the actual margins, using a fixed right inverse on the image of the constraint matrix. Subtract any feasible integer state, round this difference in the kernel lattice, and add the state back. The resulting bounded error is absorbed at every strict target. Interpolating toward the product solution then handles the whole boundary.
+
+Write $\R^a=E_a\oplus U_a$ with $E_a$ the constants and $U_a$ the vectors of sum zero. Use analogous notation for the other factors. In the tensor decomposition of arrays, the space of displacements preserving all three one-way margins is the orthogonal sum
+\[
+ V=V_{ab}\oplus V_{ac}\oplus V_{bc}\oplus V_{abc}.
+\]
+Here $V_{ab}=U_a\otimes U_b\otimes E_c$ with the other pair spaces defined by permutation, and $V_{abc}=U_a\otimes U_b\otimes U_c$. Indeed summing over two factors kills precisely those simple tensors with a contrast among those factors. The three prescribed margins together determine the constant and each single-factor contrast.
+
+\section{Start with three lists}
+View the array as an $a\times(bc)$ rectangle. A rectangle switch in this chart is exactly the exchange of the first label between two distinct observations whose remaining pairs differ. The list includes
+$\binom a2\binom{bc}2$ sign pairs. Write $P_a$ for orthogonal projection onto $U_a$ and $P_{bc}$ for projection off the constants on the combined pair space. The identity
+\[
+ \sum_{i<j}(e_i-e_j)(e_i-e_j)^\top=aP_a
+\]
+follows by testing its quadratic form. Hence the sum of the move outer products for this list is $abc\,P_a\otimes P_{bc}$. It acts by $abc$ on $V_{ab},V_{ac},V_{abc}$ and by zero on $V_{bc}$.
+
+Add the two lists for the other choices of label. With multiplicities retained the operator before weighting acts by $2abc$ on every pair space and $3abc$ on the triple space. The corresponding number of sign pairs is
+\[
+ s_+=\binom a2\binom{bc}2+
+       \binom b2\binom{ac}2+
+       \binom c2\binom{ab}2 .
+\]
+The walk drawing uniformly from this multiset has the preceding coefficients divided by $4s_+$. The form proof applies to this convention by retaining parallel edges, or by adding the individual weights of identical moves. The constants in the graph estimates depend on a fixed positive minimum weight.
+
+\section{Remove the duplicates}
+The support of a move contains two cells of each sign. Picking the two decreasing cells determines which coordinates differ. At least two must differ for the move to be nonzero. If exactly two differ, exchanging either one produces the same unordered pair of new cells. The switch is counted twice. If all three differ, each choice produces a distinct pair, since the partition of the differing coordinates into the exchanged singleton and its complement is determined by the four cells. There are no other coincidences, including after reversal.
+
+For a pair of factors $a,b$ the duplicate list is an ordinary $a\times b$ switch in each fixed slice of the third factor. Its outer-product sum is $ab\,P_a\otimes P_b\otimes I_c$. This contributes $ab$ on $V_{ab}$ and $V_{abc}$ only. Removing one copy for each pair leaves
+\[
+ s=s_+-c\binom a2\binom b2-b\binom a2\binom c2
+                 -a\binom b2\binom c2 .
+\]
+The coefficient on $V_{ab}$ becomes $ab(2c-1)/(4s)$, with cyclic versions for the other pair spaces. On $V_{abc}$ it is
+\[
+ \frac{3abc-ab-ac-bc}{4s}.
+\]
+This proves the coefficients stated in Chapter~\ref{old6}. The resulting heat equation still lives on the full constrained body. Orthogonality of these spaces for the interior operator need not make the reflecting faces into a Cartesian product.
+
+\section{The binary check}
+At $a=b=c=2$ each flattened list has six directions and each of the three duplicate families contains two. Thus $s_+=18$ and $s=12$. Removing duplicates gives coefficient $12/48=1/4$ on all four contrast dimensions. Keeping them gives $16/72=2/9$ on the pair directions and $24/72=1/3$ on the triple direction. Both matrices have trace one, as follows also because each move has squared length four and $sp=1/4$. Trace alone would fail to distinguish the two proposals.
+
+If all two-way margins are fixed, only the triple interaction survives in the real kernel. At binary size a primitive generator has entries alternating between $1$ and $-1$ according to parity. The integer fiber is an interval in its coefficient because every entry has nonnegativity as its only inequality. The half-lazy walk using this generator has coefficient $1/4$ in that parameter. It uses a different move from any of the preceding four-cell switches. This distinguishes the two meanings of fixed margins even at the smallest nontrivial size.

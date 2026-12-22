@@ -1,0 +1,39 @@
+\chapter{Dependencies and scope}\label{depend}
+\section{Proof routes}
+The following routes separate the estimates needed for a limit at fixed dimension from those used for a subsequent dimension limit.
+
+\begin{center}
+\begin{tikzpicture}[y=.81cm,node distance=6mm, every node/.style={draw=sea,rounded corners=2pt,align=center,inner sep=5pt,font=\small}]
+\node (a) at (0,0) {Fixed moves and connected fibers};
+\node (b) at (-2.7,-1.35) {Metric and volume\\Chs.~\ref{old10}--\ref{old13}};
+\node (c) at (2.7,-1.35) {Coordinates and labels\\Chs.~\ref{structure}--\ref{columns}};
+\node (d) at (-2.7,-2.8) {Gaussian bounds\\Ch.~\ref{old17}};
+\node (e) at (2.7,-2.8) {Cell minimum\\Chs.~\ref{correct}--\ref{flux}};
+\node (f) at (2.7,-4.3) {Compact forms\\Chs.~\ref{compact}--\ref{energy}};
+\node (g) at (0,-5.8) {Semigroup and kernel\\Chs.~\ref{resolvent}--\ref{heat}};
+\node (h) at (-2.7,-7.3) {Paths\\Ch.~\ref{paths}};
+\node (i) at (2.7,-7.3) {Spectrum and inversion\\Chs.~\ref{spectra}--\ref{precision}};
+\foreach \x/\y in {a/b,a/c,b/d,c/e,e/f,b/f,d/g,f/g,g/h,g/i}
+\draw[->,thick,navy] (\x)--(\y);
+\end{tikzpicture}
+\end{center}
+
+Theorem A ends with the closed-walk lower bound. Its proof uses the local replacement estimate to obtain coercivity. The matrix classification itself requires no heat-kernel theorem. In particular it can be used to compare quadratic forms before their probabilistic interpretation has been established.
+
+Theorem B uses the analytic part of the diagram twice. Compactness for bounded energies follows from local Poincar\'e estimates. Uniform convergence for point starts needs additional regularity. The Gaussian estimates supply a coupling at scales small compared with $L$ and smoothing at times comparable to $L^2$. These steps use no spectral information about the particular polygon. For fixed levels the proof can stop after strict crossing. For arbitrarily small levels the first positive eigenvalue is needed.
+
+Theorem C uses the kernel for convergence from the boundary and the compact form argument for multiplicities. The moment estimate in Chapter~\ref{paths} concerns paths on a fixed bounded time interval. The large-time estimate for the kernel has a different origin, the positive minorization at one fixed scaled time.
+
+\section{A checklist for applying the results}
+First identify the probability space. An ordered list, its unlabelled count vector and an orbit under relabeling may have different uniform distributions. The table calculations assume uniform count vectors. The label constructions in the connectivity proofs supply paths and feasible witnesses. Drawing those labels uniformly would generally weight tables according to the number of lists representing them.
+
+Next choose the scale and translation. Compute the limit in the real kernel and verify approximation by integer points. For affine right hand sides Chapter~\ref{period} supplies shifts. For general offsets Chapter~\ref{structure} gives the geometry once Hausdorff convergence has been verified. A changing center can translate a body without changing its time. A changing span requires separate coordinate maps.
+
+Then compute maxima, retaining the joint projection on bounded coordinates. For example, with one bounded row and column, the two independent choices of locations are available only away from their common intersection. The central configuration must be added separately. Counting the marginal supports independently would give an incorrect energy. Determine the cell matrix and check its metric by testing one linear coordinate. A factor of two from the sign convention and a factor of four from the $2\times2$ chart have different origins.
+
+Finally specify the requested conclusion. For a common limit body with proportional forms take the inverse speed ratio. For a single numerical threshold a heat calculation is needed. For a next term one needs a convergence rate that is small relative to that term. The strip proof provides such a rate by estimating a residual in dual energy norm. Its cancellation uses the end geometry of a rectangle and has not been established here for arbitrary incomplete columns.
+
+\section{What depends on dimension}
+All constants in the graph argument may depend on $A$ and the move list. They are uniform over the right hand sides being considered. The square analysis from Chapter~\ref{ch:brown} to Chapter~\ref{ch:finish} works on a continuous family with increasing dimension and supplies an independent dimension estimate. Chapters~\ref{ch:paths}--\ref{ch:profile} verify the lattice clock directly at fixed size. Their constants may depend on $k$. None of the fixed-matrix assertions alone implies the increasing-square threshold.
+
+For the obstruction at $L=k$ only counting and stationarity are needed. The proof works for extra margins of unequal sizes with common total $B$ on the two sides. It gives a lower bound without an upper estimate on the same joint scale. The two-limit conclusion and the diagonal lower bound therefore answer different asymptotic questions.

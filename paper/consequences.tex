@@ -1,0 +1,33 @@
+\chapter{Paths, eigenvalues and precision}
+\section{The nondegenerate formula}
+A useful first case has a strictly positive feasible point after scaling and no collapse in the kernel of $A$. Then $V=\ker_{\R}A$ and
+\[
+ C=p\sum_{g\in\cB}gg^\top\big|_V .
+\]
+For an exact coordinate face let $J_0$ be the coordinates fixed at zero on every fiber. Suppose $V=\{u:Au=0,\ u_{J_0}=0\}$ and every remaining coordinate has diverging maximum. Then $H=J_0$ and $Y=\{0\}$. Only moves with $g_{J_0}=0$ enter the sum. Each belongs to $V$, so every admissible $\lambda$ pairs with it exactly as $v$ does. Keep the original denominator $4s$. In either situation the covariance per unit time away from the boundary is $2C$. Inward reflection at a smooth face with inward unit normal $n$ is in direction $Cn$. At the intersections of faces the weak formulation in Chapter 5 specifies the process.
+
+\para{Collapse to a point.}
+If $K=\{0\}$, the positive-dimensional hypothesis in Chapter 4 fails. In this case the largest coordinate range is $o(L)$. Theorem~\ref{th:main} and monotonicity give $T_L(\eps)=o(L^2)$ at every fixed positive level, taking zero on singleton fibers. For widths below the variable-precision cutoff, iterate the quarter-time bound. After one such block the maximum distance between two transition laws is at most $1/2$ by the triangle inequality, so every additional block contracts TV by at least a factor of two by coupling. Every projected path is constant. The limiting equilibrium time is zero, so a relative threshold formula would divide by zero. Even absolute convergence of scaled times need not extend to varying accuracies. On the interval of Chapter~\ref{old22} with $n=\lfloor\sqrt L\rfloor$ and $\eps=e^{-L}$ the order estimate gives $T_L(\eps)=\Theta(L^2)$.
+
+\section{Theorem C. The path and the low spectrum}
+Under the hypotheses and subsequence of Theorems A and B, start at any $z_L$ with $X_Lz_L\to x$. Linearly interpolate the projected walk at multiples of $L^{-2}$. Its law on every bounded interval converges in the uniform topology to reflected diffusion from $x$. The starting point can be a vertex.
+
+List eigenvalues of $L^2(I-P_L)$ in increasing order starting at zero, with multiplicities. Each fixed entry converges to the corresponding eigenvalue of the negative Neumann generator. For an isolated cluster, the kernel of the orthogonal projection relative to probability measure converges uniformly in both endpoints. The comparison uses the entire cluster even if the finite eigenvalues are distinct.
+
+\section{What the spectral statement measures}
+Write $\beta$ for the first positive limiting eigenvalue. For the relaxation time in proposals and the worst mixing time at precision $\eps_L\downarrow0$ the conclusions read
+\[
+ t_{\rm rel}\sim L^2/\beta,\qquad
+ T_L(\eps_L)\sim (L^2/\beta)\log(1/\eps_L).
+\]
+At fixed accuracy the profile usually involves more than one eigenspace. A single gap estimate cannot recover the threshold in the triangular example. There is no worst-case cutoff along a fixed limiting problem of positive dimension. The ratio of mixing times at two distinct fixed accuracies converges to the ratio of two distinct positive numbers.
+
+For a prescribed start, fixed-accuracy convergence still holds. Relative convergence over arbitrarily small tolerances can fail even on an interval. The first Neumann mode vanishes at the midpoint. A one-site perturbation of that start restores a small component in the slowest mode. Chapter~\ref{precision} computes when it matters.
+
+\section{Affine right hand sides}
+For $b_L=Lb+c$ with eventual feasibility and positive-dimensional bounded slope body, the coefficient at fixed accuracy is periodic up to $o(1)$ after division by $L^2$. A common denominator for the vertices of the slope body is a period. In particular total unimodularity gives a single limit. Conversely four nonnegative variables suffice to realize any prescribed minimal period with just two different coefficients. Chapter~\ref{period} gives the proof and a second example in which a triangular wedge of missing states leaves the limiting speed unchanged.
+
+\section{Which scale should be used?}
+A single dilation parameter can be replaced by any asymptotically proportional one. If $\widehat L/L\to a>0$, the new body has linear size $1/a$ times the old one. Its operator has the same coefficients and its times scale by $a^{-2}$. For example a table with total $3n$ and typical width $n$ has two natural numerical constants differing by nine. The eigenvalues of the rescaled positive operator change by the inverse factor.
+
+For a family with diverging maximum cell range one can take that range as the scale. Translate by any feasible state and divide by this range. Compactness gives subsequential shapes of diameter bounded below. Each such subsequence admits a further extraction for Theorem A. This procedure describes every accumulation value of the normalized worst mixing time at fixed accuracy.

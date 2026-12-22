@@ -1,0 +1,161 @@
+\chapter{The transverse minimization}\label{correct}
+\section{Projection in edge space}
+At a complete interior column consider all the types from Chapter~\ref{columns}. Use $a,c$ for their initial and final labels and $r_e=r_g$ for the longitudinal increment. Suppress the index $L$ on the label graph. Each edge is stored once with its chosen orientation. The reverse is available when traversing the graph. Projection of any full walk onto the labels proves connectedness. We retain loops and parallel edges.
+
+For a vector potential $\chi:S\to\R^d$ minimize
+\[
+ \sum_e p|r_e+\chi_c-\chi_a|^2,
+ \qquad \sum_{a\in S}\chi_a=0 .
+\]
+This is orthogonal projection onto the complement of the space of gradients in a weighted Euclidean space. The mean condition gives a unique representative since the kernel of the difference map consists of constants. Put
+\[
+ q_e=r_e+\chi_c-\chi_a,\qquad
+ T_L^{\rm cell}=\frac1h\sum_e p q_e q_e^\top .
+\]
+In this chapter abbreviate the matrix to $T$ to distinguish it from a threshold time. Each component minimizes independently. Testing against an arbitrary scalar function $v$ yields
+\[
+ \sum_e p q_e(v_c-v_a)=0,\qquad
+ T=\frac1h\sum_e p q_e r_e^\top.
+\]
+The first equation is conservation of the vector current at every label. The second follows by choosing each component of $\chi$ in turn. The trial potential zero bounds the trace of $T$ by $\sum_g p|r_g|^2$. The same projection identity gives
+\[
+ \sum_e p|\chi_c-\chi_a|^2\le h\sum_g p|r_g|^2 .
+\]
+
+\section{A lower bound uniform in the number of layers}
+Fix a column $j$ with $j/L$ tending to an interior point. For each coordinate vector $e_i$ of $\R^d$, the states $(j,a)$ and $(j+e_i,a)$ exist for every label. Their displacement $Be_i$ is fixed. Lemma~\ref{le:replace} gives paths of length at most $C$ independent of the label, width and right hand side.
+Along such a path telescope the scalar function
+\[
+ (l,b)\mapsto \xi^\top(l+\chi_b).
+\]
+Its endpoint difference is $\xi_i$. Each edge increment is $\pm\xi^\top q_e$. Cauchy--Schwarz bounds $\xi_i^2$ by $C$ times the sum of their squares along the path.
+
+For a fixed type in these paths the starting label of the path lies within a constant lattice distance of its initial or final label. Indeed each step changes that label by a bounded vector. There are a bounded number of possible starting labels and each path has bounded length. Summing first over $a$, then over $i$, proves
+\[
+ h|\xi|^2\le C'\sum_e p|\xi^\top q_e|^2 .
+\]
+Thus $T$ is uniformly positive definite. This proof uses paths joining actual states. Merely spanning the macroscopic space by formal moves would allow a displacement to be the gradient of a layer potential.
+
+\section{A variance inequality on the label graph}
+We need a bound on the potential itself because the recovery functions will multiply it by a spatially varying derivative. For any scalar $v$ write $\bar v=h^{-1}\sum_a v_a$. We claim
+\[
+ \sum_a|v_a-\bar v|^2
+ \le C w^2\sum_e p|v_c-v_a|^2 .
+\]
+By Chapter~\ref{structure} the labels are precisely the integer points of the box of radius $w$ satisfying $z^0_I+U_Ia\ge0$. We prove a segment property for this description.
+
+Consider lattice vectors $(b,U_I b)$ with $b\in\Z^e$. In each closed orthant the nonzero minimal absolute vectors form a finite list by the argument of Chapter~\ref{old10}. Decompose the difference of the lifted endpoints conformally into this list. For a fraction $\theta$ of the segment take the floor of $\theta$ times each multiplicity. Each of the coordinates in the lifted space stays between its endpoint values. Hence the rounded point lies in the label set, at bounded error from the real segment.
+
+Subdivide all segments into the same $m=\lceil 2w\rceil$ pieces. Consecutive rounded labels differ by a bounded amount. Realize both at the same complete column and join by a bounded path in the full graph. Project back to labels. Each piece now uses at most $C$ edges, each at bounded distance from the corresponding real subdivision point.
+
+For a fixed piece index and fixed traversed type, the real subdivision point is confined to a fixed ball. If $\theta\le1/2$, fix the second endpoint. The coefficient of the first endpoint is at least $1/2$, so there are at most $C$ choices for it. If $\theta>1/2$, fix the first endpoint. This gives at most $Ch$ uses per type per piece, counting repeated traversals. Telescope, apply Cauchy--Schwarz with total length at most $Cm$ and sum over pairs. The identity
+\[
+ \sum_a|v_a-\bar v|^2=\frac1{2h}\sum_{a,b}|v_a-v_b|^2
+\]
+proves the inequality. In particular,
+\[
+ h^{-1}\sum_a|\chi_a|^2\le Cw^2 .
+\]
+A pointwise estimate on the largest corrector could incur a factor depending on $h$. All subsequent uses are in squared mean.
+
+\chapter{Eliminating diverging widths}\label{classify}
+\section{What must be kept}
+Let $H$ be as in Theorem A. A bounded maximum forces the corresponding scaled displacement to vanish, so $H\subset I$. We can pass to a fixed actual projection $Y$ since each bounded coordinate has finitely many possible values. If only the translation class is fixed, the final expression is unchanged by relabeling. We can also take $z^0_H$ fixed. These extractions will disappear from the answer.
+
+Extend a basis $E$ of $\ker_{\Z} U_H$ to a unimodular matrix $(E,F)$ on the labels. This is possible since the image under $U_H$ is free. Write
+\[
+ a=Eu+Ft,\qquad \sigma_g=Ek_g+Fl_g .
+\]
+The bounded coordinates now read $z^0_H+U_HFt$. Since $U_HF$ is injective, the possible $t$ form a fixed finite set $Y'$ in bijection with $Y$. The free coordinate $u$ has dimension $b$. A reduced edge $e=(t,g)$ exists when $t'=t+l_g$ belongs to $Y'$. It carries increments $(r_g,k_g)$.
+
+The candidate limiting quadratic form on an intrinsic covector $\xi$ is
+\[
+ \frac{1}{|Y'|}\min_{\beta,G}\sum_e p
+ \big(\xi^\top r_g+\beta^\top k_g+G(t')-G(t)\big)^2 .
+ \tag{*}
+\]
+For $b=0$ this already equals the transverse minimum at every sufficiently large size. For $b>0$ we need to account for the varying domains of $u$.
+
+\section{A common set of translations}
+First $w\to\infty$ if $b>0$. Otherwise along a bounded subsequence each coordinate in $I\setminus H$ has value diverging even at $z^0$, since the difference from its maximum is $O(w)$. For a fixed multiple of a nonzero column of $E$, the corresponding label preserves the rows in $H$ and changes the other rows by bounded amounts. Together with an interior column it is feasible eventually. Taking the multiple larger than the assumed bound contradicts the definition of $w$.
+
+Use the label description with box radius $2w$. It is still exact by the same interior-column argument. In each layer $t$ the remaining conditions, including the box, have the form
+\[
+ h_i^\top u+d_{i,L,t}\ge0 .
+\]
+The vectors $h_i$ are fixed and the offsets for different layers differ by $O(1)$ uniformly in $L$. Each row has maximum slack over the union tending to infinity. For a row in $I\setminus H$ this is the original coordinate maximum, and for a box row the slack at zero is $2w$.
+
+For each row choose a maximizing witness, then average their free coordinates. At every layer each witness has slack at least $-C$ in every row. In its chosen row it has diverging slack. There are finitely many rows, so the resulting real point $v$ has minimum slack $\rho_L\to\infty$ simultaneously over all rows and layers.
+
+Let $Q$ be the union of the free integer sections and $Q_J$ the set of integer points having slack at least $J$ in every layer and row. For every fixed $J>0$,
+\[
+ |Q_J|/|Q|\longrightarrow1 .
+\]
+To prove this take the union of the disjoint half-open unit cubes centered at $Q$. Throughout these cubes all slacks are at least $-c$, with $c$ covering both layer changes and rounding. Contract the union toward $v$ by the factor
+\[
+ \theta=1-\frac{J+2c}{\rho_L+c}.
+\]
+The new slacks are at least $J+c$. The centers of all unit cubes containing image points therefore lie in $Q_J$. Comparing volumes gives $|Q_J|\ge\theta^b|Q|$. In particular $h\sim |Y'||Q|$. Any prescribed finite pattern of free displacements is feasible from every point of $Q_J$ once $J$ is chosen sufficiently large. No ratio of transverse widths enters this estimate.
+
+\section{The upper bound}
+Let $M_*$ denote the unnormalized minimum in $(*)$. Use an optimizing pair and put $\phi(a)=\beta^\top u+G(t)$ in the scalar transverse problem. For each reduced type the corrected increment is constant and there are at most $|Q|$ edges. Division by $h$ yields
+\[
+ \limsup_L \xi^\top T_L^{\rm cell}\xi\le M_*/|Y'|.
+\]
+The finite minimum exists even if some variables are redundant, since the linear image of a finite-dimensional space is closed.
+
+\chapter{The reverse inequality by closed walks}\label{flux}
+\section{Two conservation laws}
+Write $b_e=\xi^\top r_g$ and let $d_e$ denote the optimal residual inside the square in $(*)$. Set $j_e=p d_e$. Differentiating in $G$ and in $\beta$ gives respectively
+\[
+ \sum_{e:\,t'=v}j_e=\sum_{e:\,t=v}j_e,\qquad
+ \sum_e j_e k_g=0 .
+\]
+The first identity holds at every vertex. The second holds only after summing over the whole graph. By orthogonality,
+\[
+ \sum_e j_e b_e=\sum_e j_e^2/p=M_* .
+\]
+A loop contributes to both sides of the vertex equation. Its free displacement can still contribute to the second equation.
+
+We will realize these data by a finitely supported current on the graph of all pairs $(u,t)\in\Z^b\times Y'$. Each edge goes from $(u,t)$ to $(u+k_g,t')$. We seek divergence zero at each pair and total current $j_e$ over all translates of each type. Simply following a single cycle of the reduced graph may end away from its starting free coordinate.
+
+\section{Lifting an integer solution}
+Both conservation laws have integer coefficient matrices. Rational elimination followed by clearing denominators gives a basis of their real solution space consisting of integer solutions. It suffices to construct the lift for each basis vector. This step does not require rational proposal weights.
+
+Reverse edges with negative coefficient and repeat edges according to their absolute multiplicity. The resulting balanced directed multigraph splits into closed tours. Indeed, follow unused outgoing edges until a vertex repeats, erase the intervening cycle and iterate. The undirected reduced graph is connected by projection of the original connected walk. Fix one root and connect it by a path to the start of each tour. Concatenate the path, the tour and the path in reverse, returning to the root each time.
+
+The connecting paths have zero signed count by type. The full concatenation has total free displacement zero by the second conservation law. Lift it starting at free coordinate zero, adding $k_g$ for each forward traversal and subtracting it for a reverse one. This gives a closed walk in the infinite graph. Record reverse traversals with a negative sign at the initial point of the corresponding forward edge. The resulting finite current has zero divergence. Its signed sums over the free coordinate give exactly the required integer vector.
+
+Taking the original real linear combination gives a current $F_e(u)$ with
+\[
+ \sum_u F_e(u)=j_e .
+\]
+All its endpoints lie in a fixed finite pattern. The return part of a connecting path can visit different free coordinates from the outward part. Cancellation of these paths was used only after summation over $u$.
+
+\section{Averaging the lift}
+Translate the current by every point of $Q_J$, choosing $J$ so all copies lie in the true label graph. Sum the copies without normalization and call the result $G_e(u)$. It is divergence free and
+\[
+ \sum_u G_e(u)=|Q_J|j_e,\qquad
+ \sup_u |G_e(u)|\le\sum_u|F_e(u)|.
+\]
+For a larger fixed $J'$ every $u\in Q_{J'}$ has $u-v\in Q_J$ for every support point $v$ of $F$. There $G_e(u)=j_e$. All remaining initial coordinates lie in $Q\setminus Q_{J'}$, of size $o(|Q|)$. Consequently
+\[
+ \sum_{e,u}G_e(u)^2/p=|Q|M_*+o(|Q|).
+\]
+This estimate uses a fixed finite support before passage to the limit. Its constant may depend on $\xi$.
+
+For any transverse potential $\phi$ complete the square on each actual edge with $x=b_e+\Delta\phi$,
+\[
+ p x^2\ge 2G_e(u)x-G_e(u)^2/p .
+\]
+The terms involving $\Delta\phi$ cancel exactly. Summing, minimizing and dividing by $h$ gives the lower limit $M_*/|Y'|$. This proves $(*)$.
+
+\section{Returning to the original coordinates}
+Choose $\lambda$ with $B^\top\lambda=\xi$. Then
+\[
+ \lambda^\top g=\xi^\top r_g+
+       \lambda^\top UE k_g+\lambda^\top UF l_g .
+\]
+The last summand is a gradient on $Y'$ and can be absorbed into $G$. The columns of $(B,UE,UF)$ are independent. Thus $(UE)^\top\lambda$ can be chosen arbitrarily while keeping $B^\top\lambda$ fixed. Relabeling $t$ by $y$ proves the formula of Theorem A for $\xi=B^\top v$. The constraint on $\lambda$ is equivalent to $\Pi_V\lambda=v$ for $v\in V$.
+
+Write $T_\infty$ for the matrix obtained by polarization of $(*)$. The ambient form is $C=BT_\infty B^\top$ restricted to $V$. Its positivity follows from Chapter~\ref{correct}. For clarity, $I$ can depend on the extracted offsets, but $B$ can be fixed once for all extractions. It is a basis of $V\cap\Z^n$ and $V=\operatorname{span}K$ is fixed. Even a single complement $U$ in $\Lambda$ works throughout, since the kernel of restriction to $I$ is always that same lattice. With these choices the chart $D$ is fixed, and so is the limit of the intrinsic matrices since $B^\top:V\to\R^d$ is bijective. Every auxiliary extraction gave the same expression in ambient coordinates. Hence convergence holds on the subsequence of Theorem A itself. Existence of such subsequences follows by successive extraction of the finitely many integer maxima and then of the finite projection. This completes the classification.

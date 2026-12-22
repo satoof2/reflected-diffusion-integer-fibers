@@ -1,0 +1,96 @@
+\chapter{From forms to transition operators}\label{resolvent}
+\section{Resolvent minimizers}
+Let $A_\infty$ be the nonnegative self-adjoint operator of the limiting form and $S_t=\exp(-tA_\infty)$. For $\alpha>0$ and data $g_L$ converging strongly to $g$, minimize
+\[
+ \E_L(u)+\alpha\|u\|_{2,L}^2-2\langle g_L,u\rangle_L .
+\]
+The minimizer is $(\alpha+A_L)^{-1}g_L$. Comparison to zero gives uniform norm and energy bounds. Any subsequence admits a strongly converging further subsequence. The lower inequality of Chapter~\ref{energy} bounds the limiting objective below by its continuum value at the limit. Comparing to recovery sequences of arbitrary competitors gives the opposite comparison with the continuum infimum. Strict convexity identifies the limit as $(\alpha+A_\infty)^{-1}g$ and proves convergence of the entire sequence.
+
+The limiting resolvent is compact. For example, a sequence with bounded form norms admits recovery functions at increasing discretizations with uniformly bounded discrete form norms. To see compactness directly in the continuum one may also use the compact Sobolev embedding on a bounded Lipschitz domain. The polytope has this property in its intrinsic coordinates. Constants are its only zero modes by connectedness.
+
+\section{Continuous functional calculus}
+Iterate the strong resolvent statement with $\alpha=1$ to handle every polynomial in $(1+A_L)^{-1}$. A continuous function $F$ on $[0,\infty)$ with a finite limit at infinity becomes continuous on $[0,1]$ under $s=(1+x)^{-1}$, including at $s=0$. Polynomial approximation and the operator norm bound by the scalar supremum therefore give strong convergence for $F(A_L)$ on strongly converging data.
+
+Apply this result to $F(x)=e^{-tx}$. To compare with the original clock, note that the spectrum of $A_L$ lies in $[0,L^2]$ by half-laziness. For $m_L/L^2\to t>0$,
+\[
+ \sup_{0\le x\le L^2}
+ |(1-x/L^2)^{m_L}-e^{-tx}|\longrightarrow0 .
+\]
+On bounded $x$ use the logarithmic expansion. Beyond a fixed cutoff both terms are bounded by $e^{-tx/2}$ for large $L$. Thus $P_L^{m_L}g_L$ converges strongly to $S_tg$. At this stage convergence concerns averages. Passing from such averages to a worst starting point requires spatial regularity.
+
+\chapter{Uniform control of the heat kernels}\label{heat}
+\section{Tails of a single transition}
+Write $H_m(z,y)=MP_L^m(z,y)$ and $V(z,r)$ for the cardinality of the graph ball. The Gaussian estimates yield for all $m\ge1$ and $R\ge1$
+\[
+ \mathbb P_z\{d_G(Z_m,z)>R\sqrt m\}
+                 \le C e^{-cR^2}.
+\]
+Indeed group the possible endpoints into annuli between $2^j R\sqrt m$ and $2^{j+1}R\sqrt m$. Doubling bounds the ratio of the larger volume to $V(z,\sqrt m)$ by $C(2^{j+1}R)^\gamma$ with fixed $\gamma$. The exponential factor is at most $C\exp(-c4^j R^2)$. Summing proves the assertion. Integration also bounds the expected distance by $C\sqrt m$.
+
+For $0<a<b<\infty$ and $aL^2\le m\le bL^2$ the diameter is at most $CL$ and the ball of radius $\sqrt m$ has mass bounded below by doubling. Every site is reachable within $m$ steps for large $L$. Hence
+\[
+ 0<c_{a,b}\le H_m(z,y)\le C_a .
+\]
+The upper bound remains valid for all later times by averaging. The positive lower bound at one time gives a uniform minorization and geometric contraction over successive blocks.
+
+\section{A coupling estimate at vanishing distance}
+Start two copies at distance $r=o(L)$. Choose an integer $R_0\ge\max(1,r)$ with $R_0=o(L)$ and use blocks of length $R_i^2$, $R_i=2^iR_0$. Couple the two endpoint laws maximally at each block as long as the starting states of that block differ. Once equal at a block endpoint use a common future. Ignore any earlier encounters inside a block. Intermediate paths can be sampled conditionally on the endpoints, retaining the correct one-walk laws.
+
+Let $D_i$ be their distance at the start of block $i$. The triangle inequality and the first-moment bound imply
+\[
+ \mathbb E D_i\le r+2C\sum_{j<i} R_j\le C'R_i .
+\]
+For fixed $A>1$ the probability $D_i>AR_i$ is therefore at most $C'/A$. If $D_i\le AR_i$ and $R_i\ge A+2$, every point within $R_i$ of the first copy is reachable by both in $R_i^2$ steps. The two lower Gaussian bounds and doubling give common mass at least $\eta_A>0$ on this ball. All constants here are uniform over centers and fiber sizes.
+
+Writing $u_i$ for the probability of unequal copies gives
+\[
+ u_{i+1}\le (1-\eta_A)u_i+\eta_A C'/A .
+\]
+For any fixed $a>0$ the number of usable blocks before $aL^2$ tends to infinity. At most a fixed number fail the size requirement for each $A$. Iteration gives a limiting upper bound $C'/A$. Let $A$ increase. The TV distance at time $\lfloor aL^2\rfloor$ therefore tends to zero for every pair of starts separated by $o(L)$. The order of limits avoids any required estimate on the decay of $\eta_A$.
+
+\section{From coupling to two endpoints}
+For $m\ge aL^2$ split off $l=\lfloor aL^2/2\rfloor$ steps. Summing the difference of the first two laws against the remaining density gives
+\[
+ |H_m(z,y)-H_m(z',y)|
+ \le 2 C_{a/2}\|P_L^l(z,\cdot)-P_L^l(z',\cdot)\|_{\TV}.
+\]
+This tends uniformly to zero along any sequence with $|\pi_Lz-\pi_Lz'|\to0$ by Chapter~\ref{columns}. Symmetry gives the same result in the second variable. In particular a pair of points in different microscopic layers cannot retain different limiting densities at a positive time.
+
+For regularity in time put $h_z=M\one_{\{z\}}$. Then
+$\|P_L^l h_z\|_{2,L}^2=H_{2l}(z,z)$. With $l=\lfloor aL^2/4\rfloor$ and $m\ge aL^2$, the difference of two successive densities is bounded by
+\[
+ \sqrt{H_{2l}(z,z)H_{2l}(y,y)}
+       \max_{0\le u\le1}(1-u)u^{m-2l}
+ \le C_a/L^2 .
+\]
+This uses self-adjointness and the nonnegative spectrum. Telescoping gives a time modulus $C_a(|t-t'|+L^{-2})$ for the scaled step functions.
+
+\section{Identification everywhere}
+Choose approximating states for a countable dense subset of $D$ and use rational positive times. Uniform boundedness permits diagonal extraction there. The two spatial moduli and the time bound extend the limit to a continuous kernel $q_t(x,y)$ and give uniform convergence on each compact positive time interval by finite nets. If uniform convergence failed, pairs witnessing failure would have convergent projected subsequences, contradicting the moduli.
+
+Test against continuous functions in both variables. Weak convergence of the projected measures and the strong operator limit imply
+\[
+ \iint g(x)q_t(x,y)f(y)\dd\nu_D(x)\dd\nu_D(y)
+                 =\langle g,S_tf\rangle .
+\]
+The measure has full support, so two continuous kernels giving the same integrals agree everywhere. This identifies every extraction. It also transfers symmetry, the semigroup identity and conservation to all endpoints. The Gaussian lower bound gives a strictly positive minimum at each positive time.
+
+For convergence on $[a,\infty)$ first choose a block of time one. The common lower bound gives a decomposition of its kernel into a fixed positive multiple of equilibrium and a residual Markov kernel preserving equilibrium. Applying successive blocks to the bounded centered density at time one gives uniform geometric decay for both spaces. In the discrete case take blocks of $\lfloor L^2\rfloor$ steps. Compact time convergence and this tail estimate prove the kernel assertion of Theorem B.
+
+\chapter{The process from a corner}\label{paths}
+\section{Uniform moment control}
+The nearest-point projection onto $K$ is nonexpansive. A move has bounded Euclidean length in unscaled units. For the projected process observed at mesh times and any integer $p_0\ge4$, the annulus estimate gives
+\[
+ \mathbb E|X_L Z_m-X_L Z_l|^{p_0}
+ \le C_{p_0}(|m-l|/L^2)^{p_0/2}.
+\]
+Condition on the earlier state to get the bound for arbitrary initial laws. Between successive mesh times connect the endpoints linearly. Convexity keeps the entire interpolated path in $K$.
+
+When $|t-s|\le L^{-2}$ the speed on each segment is at most $CL$, so even across a mesh point the increment has size at most $CL|t-s|\le C\sqrt{|t-s|}$. For larger differences the two partial segments cost at most $2C/L$ and the intervening complete steps satisfy the preceding moment estimate. The fourth moment is therefore bounded by $C|t-s|^2$ for all $s,t$.
+
+For completeness, on the dyadic grid of level $j$ in a fixed time interval, the probability of an adjacent increment exceeding $2^{-\gamma j}$ is at most $C2^{-(1-4\gamma)j}$ after summing over edges. Choose $0<\gamma<1/4$. The tail over levels tends to zero. Approximating any pair of nearby times by successive dyadic endpoints bounds their increment by a convergent geometric sum on the complementary event. This proves tightness in the uniform topology.
+
+\section{Identification of path laws}
+At finitely many strictly increasing positive times write the joint expectation of a product of continuous tests as successive sums of transition densities against $\mu_L$. Replace each density by its continuous limit for the corresponding time difference. The error tends to zero because there are finitely many bounded factors and every positive time difference is fixed. The product measures converge by approximation with sums of product tests. The initial argument converges to the prescribed $x$. Interpolation alters each test by a vanishing uniform modulus.
+
+Every subsequential continuous path law thus has the finite-dimensional distributions of the Neumann semigroup with initial point $x$. Values at rational times determine the law on continuous paths, proving uniqueness. This constructs a continuous version at each boundary point as well as in the interior. The generator and boundary condition were identified by the form, independently of pointwise smoothness of the heat equation at vertices. This proves the path assertion of Theorem C.

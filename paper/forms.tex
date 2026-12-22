@@ -1,0 +1,112 @@
+\chapter{Compactness of bounded-energy functions}\label{compact}
+\section{Comparing different spaces}
+Work with $\pi_L$ and $D$ from Chapter~\ref{columns}. Write $\langle\cdot,\cdot\rangle_L$ for the probability inner product and drop the subscript in the limit. Set
+\[
+ A_L=L^2(I-P_L),\qquad
+ \E_L(f)=\frac{p}{M}\sum_e\sum_{j\in J_e}
+       |L(f(j+r_e,c)-f(j,a))|^2 .
+\]
+Thus $\E_L(f)=\langle f,A_Lf\rangle_L$. We count each unoriented edge once. The two copies in the symmetric double sum cancel the usual factor $1/2$.
+
+Write $R_Lg=g\circ\pi_L$ for continuous $g$. We say that $f_L$ converges weakly to $f$ if the norms are bounded and the pairings with every $R_Lg$ converge to $\langle f,g\rangle$. Strong convergence means that for each $\delta>0$ a continuous $g$ can be found with
+\[
+ \|g-f\|_2+\limsup_L\|R_Lg-f_L\|_{2,L}<\delta .
+\]
+The latter definition makes sense for equivalence classes, even when a limit function has no specified values on the grid.
+
+For fixed continuous functions the inner products of their restrictions converge by the counting lemma. Approximating one factor at a time and using Cauchy--Schwarz shows that a weakly converging sequence paired with a strongly converging one gives the limiting inner product. Strong convergence implies convergence of norms. Conversely, weak convergence together with convergence of norms implies strong convergence by expanding the squared distance to $R_Lg$. The weak lower bound on norms follows by testing against continuous unit vectors and using their density.
+
+\section{Approximating by finitely many averages}
+Suppose $\|f_L\|_{2,L}^2+\E_L(f_L)\le1$. Fix $\delta\in(0,1)$ and take a maximal $\delta$-separated net $x_i$ in $D$. Tent functions $(2\delta-|x-x_i|)_+$ divided by their sum give a continuous partition $\psi_i$ of unity. Choose states $z_i$ with $\pi_L(z_i)\to x_i$. Write $Q_i$ for the graph ball about $z_i$ of radius $R\delta L$, where $R$ is a sufficiently large fixed constant.
+
+For large $L$ membership in the support of $R_L\psi_i$ implies membership in $Q_i$, by the upper metric estimate in Chapter~\ref{columns}. Conversely any state of $2Q_i$ projects within $C\delta$ of $x_i$ by the lower metric estimate. At most a fixed number of such Euclidean balls cover any point, by packing disjoint balls of radius $\delta/2$. This number is independent of $\delta$.
+
+Let $b_i$ be the mean of $f_L$ over $Q_i$. Jensen's inequality gives
+\begin{align*}
+ \left\|f_L-\sum_i b_i R_L\psi_i\right\|_{2,L}^2
+ &\le M^{-1}\sum_i\sum_{z\in Q_i}|f_L(z)-b_i|^2\\
+ &\le C\delta^2 \E_L(f_L).
+\end{align*}
+The last step uses Theorem~\ref{th:geo} on each ball, followed by bounded overlap on the doubled balls. Doubling up to the diameter gives each $Q_i$ probability at least $c(\delta)>0$. Thus $|b_i|\le c(\delta)^{-1/2}$.
+
+\section{The diagonal extraction}
+Choose the nets once for $\delta=2^{-l}$, $l\ge1$. Pass to a diagonal subsequence on which each coefficient has a limit. Call the corresponding continuous functions $g_l$. Then
+\[
+ \limsup_L\|f_L-R_Lg_l\|_{2,L}\le C2^{-l}.
+\]
+Applying the triangle inequality before taking limits shows
+$\|g_l-g_m\|_2\le C(2^{-l}+2^{-m})$. Completeness produces a limit $f$ and the displayed bound proves strong convergence.
+
+For any sets $E_L$ with $\mu_L(E_L)\to0$, use
+\[
+ \|\one_{E_L} f_L\|_{2,L}
+ \le\|f_L-R_Lg_l\|_{2,L}
+       +\|g_l\|_\infty\sqrt{\mu_L(E_L)} .
+\]
+First let $L$ tend to infinity, then $l$. This proves absence of squared mass concentration at incomplete columns. The argument also identifies all layers with the same macroscopic function. It does not require a uniform extension operator from the changing domains.
+
+\chapter{The two energy inequalities}\label{energy}
+\section{The proposed closed form}
+Write $T=T_\infty$ and $\nu=\nu_D$ in this chapter. The proposed energy is
+\[
+ \E(f)=\int_D \nabla f^\top T\nabla f\,\dd\nu
+\]
+on $H^1(D)$, extended to $+\infty$ otherwise. Weak derivatives are taken on the interior. Positive definiteness makes the form norm equivalent to the usual Sobolev norm. In particular the form is closed. We prove a lower bound for weak convergence and a matching upper bound along a strongly converging sequence.
+
+\section{Testing the increments}
+Suppose $f_L$ converges weakly to $f$ and take a subsequence attaining a finite lower limit $J$ of the energies. Chapter~\ref{compact} permits a further strongly converging subsequence, necessarily with the same weak limit. Fix a smooth vector field $\eta$ compactly supported in the interior of $D$, extended by zero. For every actual edge put
+\[
+ D_e f_L(j)=L(f_L(j+r_e,c)-f_L(j,a)),\qquad
+ b_e(j)=q_e^\top\eta(j/L).
+\]
+Here $q_e$ is the finite corrector increment and can depend on $L$. The inequality $x^2\ge2xy-y^2$ gives the energy lower bound $2I_L-J_L$ with
+\[
+ I_L=\frac pM\sum_{e,j}D_e f_L(j)b_e(j),\qquad
+ J_L=\frac pM\sum_{e,j} b_e(j)^2 .
+\]
+By the weighted counting statement and the trace bound,
+$J_L\to\int\eta^\top T\eta\,\dd\nu$.
+
+\section{Summation by parts before approximation}
+All columns near the support are complete, even after translating by any one of the finitely many increments. Shift the positive term to its terminal index. At each column the terms without a spatial difference cancel by the vertex equations for $q_e$. The remaining expression is
+\[
+ I_L=\frac pM\sum_{j,e} f_L(j,c)q_e^\top
+ L\{\eta((j-r_e)/L)-\eta(j/L)\}.
+\]
+The bracket multiplied by $L$ is uniformly bounded. Replacing $f_L$ by $R_Lg$ now costs at most $C_\eta\|f_L-R_Lg\|_{2,L}$ by Cauchy--Schwarz. In fact each state is a terminal point for at most $s$ types and the normalized sum of the squared $q_e$ is bounded. Replacing the function in the original expression before cancellation would have introduced an uncontrolled factor $L$.
+
+Taylor's formula gives the vector $-(\nabla\eta)r_e$ with uniform error $O(L^{-1})$, using the convention $(\nabla\eta)_{ij}=\partial_j\eta_i$. For fixed continuous $g$ the weighted grid sums converge. The mixed identity
+\[
+ h^{-1}\sum_e p q_e r_e^\top=T_L^{\rm cell}
+\]
+identifies the contraction as $\operatorname{div}(T\eta)$. Finally approximate $f$ strongly. We have proved
+\[
+ J\ge -2\int f\,\operatorname{div}(T\eta)\,\dd\nu
+          -\int\eta^\top T\eta\,\dd\nu .
+\]
+
+\section{Recovering a weak derivative}
+Replace $\eta$ by any real multiple and optimize the resulting scalar quadratic. The functional $-\int f\operatorname{div}(T\eta)$ has norm at most $\sqrt J$ in the vector norm $\|T^{1/2}\eta\|_2$. Smooth compactly supported vector fields are dense in that norm. Riesz representation yields a vector $v$ with $\int v^\top T v\le J$ representing the functional by $\int v^\top T\eta$. Testing with $\eta=T^{-1}e_i\phi$ gives $v_i=\partial_i f$ in distributions. Thus $f\in H^1(D)$ and $\E(f)\le J$.
+
+\section{Smooth recovery}
+Take $g$ smooth in a neighborhood of $D$, and define
+\[
+ g_L(j,a)=g(j/L)+L^{-1}\chi_a^\top\nabla g(j/L).
+\]
+Each label occurs in $O(L^d)$ columns. The squared mean of the second term is $O_g(w^2/L^2)$. Uniform closeness of $j/L$ to its projection therefore gives strong convergence.
+
+For an actual edge the scaled difference has leading term $q_e^\top\nabla g(j/L)$. The Taylor error from the first term is $O_g(1/L)$ and the additional error from the terminal gradient is at most $C_g|\chi_c|/L$. Bounded incidence and the potential variance estimate show that the normalized sum of squared errors is $O_g(w^2/L^2)$. The leading term has bounded squared mean. Hence the cross term also tends to zero. Counting the initial columns of each type proves
+\[
+ \lim_L\E_L(g_L)=\int_D\nabla g^\top T\nabla g\,\dd\nu .
+\]
+The count is over actual edges all the way to the boundary. No gradient test was imposed on $g$ at a face.
+
+\section{Approximation up to the boundary}
+For $f\in H^1(D)$ fix an interior ball and contract the argument toward its center by a factor $1-\delta$. The resulting function is defined on an open neighborhood of $D$. Its gradient is the contracted gradient times $1-\delta$. Both converge in $L^2(D)$ to the original quantities. Indeed approximate each by continuous functions in $L^2$ and use the change of variables bound $(1-\delta)^{-d}$ for the squared error. Convolution on a sufficiently small ball then gives smooth approximants converging in $H^1$. For an explicit diagonal choice let $g_i\to f$ in form norm. On block $i$ use the recovery of $g_i$, starting the block so late that its distance to $R_Lg_i$ and its absolute energy error are below $1/i$. Also require
+\[
+ \|R_L(g_i-g_j)\|_{2,L}\le \|g_i-g_j\|_2+1/i
+ \qquad(1\le j\le i).
+\]
+Only finitely many grid tests are required at this stage. For each fixed $j$ the resulting sequence has limiting upper distance from $R_Lg_j$ at most $\|f-g_j\|_2$. This proves strong convergence in the stated sense, and the energies converge by construction. For infinite target energy only strong approximation is needed.
+
+These are the two Mosco inequalities, with the additional compactness proved earlier. On smooth functions integration by parts leaves the face term with coefficient $n^\top T\nabla f$. Free boundary traces give conormal reflection in the weak generator. Changing variables by $B$ gives precisely the form on $K$ in Chapter 5. This argument includes nonsimple vertices without choosing a unique face normal there.

@@ -1,0 +1,309 @@
+\chapter{Dilation and counting}\label{old18}
+\section{Feasible residue classes}
+Let $\mathcal P=\{u\ge0:Au=b_0\}$ have dimension $r>0$ and be bounded. All vertices are rational since the defining data are integral. Choose $r+1$ affinely independent vertices $v_0,\ldots,v_r$ and an integer $h>0$ clearing all their denominators. Then
+\[
+ w_i=hv_i\in F_{hb_0},\qquad 0\le i\le r.
+\]
+The rational vertices need not all be integer points at unit scale. We handle all feasible dilations with the same argument.
+
+For each residue class $a$ modulo $h$ containing a positive feasible integer, take its smallest such value $n_a$. Fix $z_a\in F_{n_a b_0}$. For any feasible $N$ in this class there is a nonnegative integer $j$ with
+\[
+ N=n_a+jh.
+\]
+Every combination of $j$ of the $w_i$, allowing repetition, added to $z_a$ belongs to $F_{Nb_0}$. This construction is purely arithmetic. It does not appeal to the existence of paths in the smaller fibers used to make the sum.
+
+\section{Counting a simplex of states}
+For nonnegative integers $k_i$ with sum $j$, define
+\[
+ z(k)=z_a+\sum_{i=0}^r k_i w_i.
+\]
+If $z(k)=z(l)$, subtract the two expressions and eliminate the coefficient of $w_0$. This gives
+\[
+ \sum_{i=1}^r(k_i-l_i)(w_i-w_0)=0.
+\]
+Affine independence forces equality of every coefficient. Thus the displayed states are distinct and
+\[
+ M_N\ge\binom{j+r}{r}.
+\]
+For large feasible $N$, the finitely many offsets $n_a$ are bounded independently of $N$. Hence $M_N\gtrsim N^r$. Also $z_a+jw_0$ and $z_a+jw_1$ are separated by $j\norm{w_1-w_0}$, giving $D_N\gtrsim N$.
+
+In the other direction $D_N\le N\D_\infty(\mathcal P)$, and projection onto $r$ independent coordinates of the direction space bounds $M_N$ by $(1+D_N)^r$. This proves both orders, including the claims for nonintegral vertices. If $r=0$, every feasible dilation has one state. An empty real slice gives no positive feasible dilation.
+
+\section{Beyond a ray}
+A right hand side may admit a growing translated copy of a fixed slice without being proportional to it. Suppose
+\[
+ b_j=j b_0+c_j,\qquad c_j\in A\N^m.
+\]
+Whenever $F_{jb_0}$ is feasible, fix $y_j\in F_{c_j}$. The translation $x\mapsto x+y_j$ is injective and preserves all coordinate differences. Hence
+\[
+ D_{b_j}\ge D_{jb_0}.
+\]
+When $F_{b_0}$ is nonempty and the real slice has positive dimension, the right hand side is at least a constant times $j$ for large $j$. No support restriction on $y_j$ is used.
+
+An upper bound needs additional information. For the constraints $x_1+x_2=j$, $x_3+x_4=j^3$, the first pair supplies a copy of a growing interval. The second forces time of order $j^6$. An embedded subfamily supplies a lower bound through its width, but it need not see the longest direction.
+
+\chapter{Cell bounds and connecting moves}\label{old19}
+\section{Two margins}
+We prove Corollary~\ref{co:two}. Take $N$ labeled positions. Assign each a row label with the prescribed multiplicities. Independently choose an assignment of column labels with the given multiplicities. Counting label pairs gives an integer table. Conversely any table can be expanded into such a list.
+
+For a fixed cell $(i,j)$ write $A_i$ for the positions assigned row $i$ and $C_j$ for the positions assigned column $j$. Then
+\[
+ x_{ij}=|A_i\cap C_j|.
+\]
+The largest intersection occurs by nesting the smaller set inside the larger. The smallest occurs by using opposite ends of the ordered positions. In both cases complete the remaining labels independently. Thus
+\begin{align*}
+ u_{ij}&=\min(r_i,c_j),\\
+ l_{ij}&=\max(0,r_i+c_j-N),\\
+ u_{ij}-l_{ij}&=\min(r_i,c_j,N-r_i,N-c_j).
+\end{align*}
+This proof handles zero margins as well. There is no obstacle to completion because all cells are allowed.
+
+\section{Maximizing the width}
+For any nonnegative vector $v$ of total $N$ with largest entry $v_*$,
+\[
+ \max_i\min(v_i,N-v_i)=\min(v_*,N-v_*).
+\]
+If $v_*\le N/2$ the left hand side is simply the maximum entry. If $v_*>N/2$, every other entry is bounded by their sum $N-v_*$. Thus a largest entry attains the displayed maximum in both cases.
+
+Apply this identity to the two margins separately. The row and column can be selected independently, so taking both at maxima gives exactly the width $W$ of Corollary~\ref{co:two}.
+
+For example let $r=(11,4,1)$ and $c=(9,5,2)$. The lower and upper endpoint matrices are
+\[
+ l=\begin{pmatrix}4&0&0\\0&0&0\\0&0&0\end{pmatrix},
+ \quad
+ u=\begin{pmatrix}9&5&2\\4&4&2\\1&1&1\end{pmatrix}.
+\]
+The width is five. Neither matrix is itself a feasible table. Each entry records the answer to a separate optimization problem.
+
+\section{A monotone path for rectangles}
+Let $x,y$ have the same margins. If they differ, choose a row $i$ in which $x_{ij}>y_{ij}$ for some $j$ and $x_{il}<y_{il}$ for some $l$. Column $l$ then has another row $k$ with $x_{kl}>y_{kl}$. Perform the switch
+\[
+ \begin{array}{c|rr}
+   &j&l\\\hline
+ i&-1&+1\\
+ k&+1&-1
+ \end{array}
+\]
+The two decreased entries are positive. Three cells move one unit toward their targets. The fourth can increase its distance by at most one. Consequently the total one-norm distance to $y$ drops by at least two. Repetition must terminate at $y$.
+
+Every move changes a cell by at most one. For this graph one obtains directly
+\[
+ D\le R\le IJ D/2.
+\]
+Connectivity and the exact range formula prove Corollary~\ref{co:two}. The elementary distance argument is useful for comparing the graph diameter in \cite{ds} with the coordinate scale of our theorem. A four-cycle need not exist inside an arbitrary prescribed support, which is why the argument used unrestricted cells.
+
+\section{One-way margins in several dimensions}
+Suppose there are $k$ axes. For a prescribed cell let $m_1,\ldots,m_k$ be the multiplicities of its labels. Expanding an array into $N$ labeled positions gives $k$ subsets of sizes $m_j$. We claim the range is
+\[
+ \left[\Big(\sum_{j=1}^k m_j-(k-1)N\Big)_+,\ \min_j m_j\right].
+\]
+The nested arrangement attains the upper endpoint. For the lower endpoint, the complement of the intersection is the union of $k$ complements with lengths $N-m_j$. Their union has size at most
+\[
+ \min\{N,\sum_j(N-m_j)\}.
+\]
+Place intervals of those lengths successively on a cyclic list of $N$ positions, starting each interval immediately after the preceding one. Each has length at most $N$ and visits that many distinct positions. Their union attains the bound, whether or not the cursor makes a complete turn. Complete the other labels on each axis arbitrarily. When $N=0$ the assertion is immediate.
+
+At $k=3$ this proves the range formula of Corollary~\ref{co:three}. The cyclic construction is for one chosen cell only. It requires no assertion that a single arrangement optimizes all cells.
+
+\section{Exchanging labels}
+To prove connectivity, expand two tables with the same one-way margins into ordered lists of $N$ labeled tuples. In coordinate one, use a permutation of the positions to match the first list to the second in that coordinate. Implement it by transpositions. Such a transposition changes only the labels of that coordinate in two tuples. It preserves the remaining coordinates at their positions.
+
+Proceed through all axes. Every transposition induces a legal table move of the form
+\[
+ e_{u'}+e_{v'}-e_u-e_v,
+\]
+where $u',v'$ exchange a single label between $u,v$. Both old tuples were present. A transposition that leaves the table unchanged can be dropped from the projected path. The final ordered lists agree, so the tables do as well. This proves Corollary~\ref{co:three}.
+
+The positions have disappeared from the final chain. Its proposals are indexed by the finite set of possible changes of types, independently of the number of pairs realizing a particular change at the current state. This is the step at which a walk on labeled assignments and a walk uniform on tables separate.
+
+\section{Fixed two-way margins in three dimensions}
+For the difference of two tables with the same two-way margins, every line sum is zero. Choose arbitrary entries $u_{ijk}$ for $i<I,j<J,k<K$. The array
+\[
+ \sum_{i<I,j<J,k<K}u_{ijk}
+ (e_i-e_I)\otimes(e_j-e_J)\otimes(e_k-e_K)
+\]
+has exactly those entries and zero line sums. Uniqueness follows by solving first for entries with one final index, then two, then three. Thus the kernel dimension is $(I-1)(J-1)(K-1)$.
+
+The tensor differences form a lattice basis. The argument does not show that individual tensor steps connect a nonnegative fiber. An integer linear combination may pass through negative intermediate values. To apply the time estimate choose a Markov basis or prove connectivity for the particular right hand sides. For a strictly positive real solution the affine dimension is the kernel dimension, and the dilation argument yields the exponents in Chapter~\ref{old6}.
+
+A useful exception is the $2\times2\times2$ case. The lattice kernel has one generator with entries $\pm1$ and the nonnegative coefficient interval contains all intervening integers. Here the single signed direction does connect every feasible fiber.
+
+\section{An exact recursion for line sums}
+There is a finite width computation even without a simple cell formula. Write the $K$ layers as matrices $X^{(j)}$. Their row and column sums are prescribed, as is their matrix sum $S$. Let $\mathcal L_j$ be the list of nonnegative integer layers with those layer margins. For a chosen cell $(a,b,k_0)$ define
+\[
+ w_j(X)=\mathbf1_{j=k_0} X_{ab}.
+\]
+Let $U_j(T)$ be the maximum total reward from layers $j$ through $K$ with residual sum $T$. Use $U_{K+1}(0)=0$ and $U_{K+1}(T)=-\infty$ otherwise. Then
+\[
+ U_j(T)=\max_{X\in\mathcal L_j,\ X\le T}
+ \{w_j(X)+U_{j+1}(T-X)\}.
+\]
+Every completion has one first layer and a residual completion, which proves this identity by induction. Replacing maximum by minimum and the impossible value by $+\infty$ gives the lower endpoint. The difference at $j=1,T=S$ yields the chosen cell width. Maximizing over cells computes $D$.
+
+This can involve an enormous number of residual matrices. It is a characterization of the geometric input, without a claim of practical efficiency for large margins.
+
+\chapter{The balanced four-factor fiber}\label{old20}
+\section{The three-factor comparison}
+For three factors the balanced design has just the constant and the triple product in its Walsh expansion. Thus the counts are constant on each sign class of the triple product. The two values add to $\lambda$ by any pair margin. Their difference changes by two when a unit is transferred from one group to the other, giving exactly the path of Chapter~\ref{old7}.
+
+\section{Five free characters}
+We prove Theorem~\ref{th:oa}. For $s\in\{-1,1\}^4$ let $p=s_1s_2s_3s_4$ and put
+\[
+ u=p(1,s_1,s_2,s_3,s_4).
+\]
+The product of the five coordinates is one. The map is injective because its first entry determines $p$ and hence every $s_i$. Thus it indexes all sixteen five-sign vectors of positive product.
+
+Let $U$ be the matrix whose rows are these $u$. Its five columns are the fourth-order Walsh character and the four third-order characters. Together with the constant, the four main effects and the six pair effects they form an orthogonal basis of $\R^{16}$, each column having square norm sixteen. Indeed the product of two different characters is a nonconstant character, whose sum vanishes by changing a single sign.
+
+Write $t=\lambda/2$. The real solutions of the balance equations are exactly
+\[
+ x_u=(t+u\cdot z)/2,\qquad z\in\R^5.
+\]
+The average entry $t/2$ is $4\lambda/16$. All remaining freedom lies in the five columns of $U$.
+
+\section{The lattice coset}
+\begin{lemma}
+The sixteen entries are integers precisely when
+\[
+ t+\sum_i z_i\in2\Z
+\]
+and all $z_i$ are integers or all are half-integers in $\Z+1/2$. The first case occurs for even $\lambda$, the second for odd $\lambda$.
+\end{lemma}
+\begin{proof}
+Changing two signs of a row gives another row. The difference of the two corresponding entries is $u_i z_i+u_j z_j$. All four sign choices at the specified positions are possible. We obtain $z_i+z_j,z_i-z_j\in\Z$ for each pair. Therefore $2z_i\in\Z$ and their fractional parts agree. The all-positive row gives the displayed parity constraint. Conversely any allowed row can be reached by changing pairs of signs, and the differences just computed are integral. Finally five half-integers sum to a half-integer while five integers sum to an integer.
+\end{proof}
+
+There are in fact two parity choices within each of the two types. For a given $t$ the displayed congruence selects one. Ignoring this distinction in the reduction algorithm would allow terminal points that cannot be joined by the proposed moves.
+
+\section{The boundary in five coordinates}
+Put
+\[
+ S=\sum_i |z_i|,\qquad a=\min_i |z_i|,\qquad
+ h(z)=S-2a\, \mathbf1_{\prod_i z_i>0}.
+\]
+The smallest possible value of $u\cdot z$ is $-h(z)$. To make every contribution negative one chooses the signs opposite to those of $z$. If the resulting product is negative, the least expensive correction reverses a coordinate of smallest absolute value. A zero coordinate permits a free sign choice. It follows that
+\[
+ x\ge0\quad\Longleftrightarrow\quad h(z)\le t.
+\]
+Since $a\le S/5$, this implies $S\le5t/3$.
+
+\fig{\begin{tikzpicture}[scale=.82]
+\foreach \i/\h in {0/3,1/2,2/1,3/1.5,4/2.5}{
+\fill[sea!55] (1.4*\i,0) rectangle ++(.82,\h);
+\node[below] at (1.4*\i+.41,0) {$|z_{\the\numexpr\i+1\relax}|$};}
+\draw[rust,very thick] (2.8,1)--(3.62,1);
+\draw[rust,->] (4,3.5)--(3.25,1.15);
+\node at (4.3,3.95) {least sign penalty};
+\end{tikzpicture}}{The parity restriction may require one sign to agree with the coordinate. Its extra cost in the dot product is twice the shortest bar.}
+
+\section{Exact extrema}
+Each count obeys
+\[
+ x_u\le(t+S)/2\le4t/3.
+\]
+Half-integer coordinates have $S\ge5/2$, so $h\ge3/2$ and the case $\lambda=1$ is impossible.
+
+Let $m_0=\lfloor4t/3\rfloor$, $b=m_0-t$ and $a_0=4t-3m_0$. For integer or half-integer $t\ge1$ one has $b\ge0$. This follows immediately for $t\ge3$ from the floor bound and by inspection for $1,3/2,2,5/2$. Consider
+\[
+ z=(b+a_0,b,b,b,b).
+\]
+The coordinate sum is $5b+a_0=2m_0-t$. Thus the all-positive cell equals $m_0$ and the integrality conditions hold. When $b>0$, $h=3b+a_0=t$. When $b=0$ the same equality follows from $a_0=t$. A minimum cell is zero.
+
+Even sign reversals act transitively on the sixteen indices and preserve the solution set. They therefore transfer this zero to the originally maximizing cell in a second table. Its width equals $m_0$, proving
+\[
+ D=\lfloor 4t/3\rfloor=\lfloor2\lambda/3\rfloor.
+\]
+
+\section{Twenty directions}
+In the $z$ coordinates take
+\[
+ e_i+e_j,\quad e_i-e_j,\qquad 1\le i<j\le5.
+\]
+In counts these give $(U_i+U_j)/2$ or $(U_i-U_j)/2$ for columns $U_i,U_j$. Each ordered pair of signs occurs four times, so every count displacement has four entries $+1$, four entries $-1$ and eight zeros. This is a degree-four squarefree move. Orthogonality makes the twenty directions distinct up to sign.
+
+Each step changes two coordinates by units, with any combination of signs. It preserves the congruence $t+\sum z_i\in2\Z$. To prove connectivity we reduce every vector to a small central set. The quantity $h$ need only stay below $t$. It may stay constant even when the vector moves toward the center.
+
+\tab{\begin{tabular}{lll}\toprule
+Class&terminal vectors&connection\\\midrule
+Integral, $t$ even&zero&trivial\\
+Integral, $t$ odd&$\pm e_i$&change axis\\
+Half-integral&$|z_i|=1/2$&flip two signs\\
+\bottomrule\end{tabular}}{The parity condition specifies the terminal class. In the last row it specifies the parity of the number of minus signs.}
+
+\section{Reduction on the integral coset}
+If at least two coordinates are nonzero, shrink two of them by one in absolute value. This lowers $S$ by two. As long as no coordinate vanishes, the sign product is unchanged and the minimum decreases by at most one. The possible loss of the correction $2a$ is therefore at most two. If a coordinate becomes zero, the old minimum was at most one and the same bound holds. Thus $h$ never increases.
+
+If only one coordinate of magnitude $j\ge2$ remains, move to magnitudes $(j-1,1,0,0,0)$ in suitable order. The intermediate $h$ equals $j$. Now shrink both nonzero coordinates, leaving magnitude $j-2$ on the original axis. Repeat until reaching zero or a signed unit vector.
+
+Two signed unit vectors on different axes are adjacent. Opposite unit vectors on one axis are joined in two steps through another axis. All these states satisfy $h\le1\le t$ and the same congruence when they occur. This connects the terminal set and hence the integral class.
+
+\section{Reduction on the half-integral coset}
+If two magnitudes are at least $3/2$, shrink both toward zero by one. Their signs remain fixed. The previous $S$ and $a$ estimate still applies. If only one magnitude is at least $3/2$, shrink it by one and reverse the sign of a coordinate of magnitude $1/2$. This reduces $S$ by one and costs at most one in the correction term. Thus the path remains feasible.
+
+After finitely many such steps, every magnitude is $1/2$. Let $j$ be the number of minus signs. The coordinate sum is $5/2-j$, so the parity condition fixes $j$ modulo two. Any two terminal vectors differ in an even number of signs. Flip pairs of differing signs until the vectors agree. Both the sum of magnitudes and the sign product stay fixed, so $h$ is constant.
+
+Combining the two classes proves connectivity for every feasible balanced right hand side. Theorem~\ref{th:main} now gives the asserted time. This argument uses the equal prescribed pair counts at the very first step, in writing the solution as a constant vector plus the five characters. It does not establish the same reduction on an arbitrary translate of their span.
+
+\chapter{Residual capacities and cycles}\label{old21}
+\section{Lifting a network to a fiber}
+Let $B_G$ denote the signed vertex-arc incidence matrix, with the tail positive. Subtract lower bounds and introduce complementary capacities.
+\[
+ y=x-l,\quad s=u-x,\quad
+ B_G y=b-B_G l,\quad y+s=u-l.
+\]
+The last two equations have a fixed coefficient matrix. A change $h$ of the original flow lifts to $(h,-h)$, preserving the maximum norm. The choice of lower bounds has no effect on differences.
+
+For every simple undirected cycle choose a traversal and write $h_e=+1$ if arc $e$ is used forward, $-1$ if backward, and zero otherwise. Each vertex has one incoming and one outgoing traversal, so $B_G h=0$. The proposed updates of $y,s$ retain their sum. A failed bound check is precisely a negative coordinate of the lifted state.
+
+\section{Conformal cycle decomposition}
+Take the difference $z=x'-x$ of feasible integer flows. For each arc with $z_e>0$ create $z_e$ copies in the given orientation. For negative $z_e$ create $-z_e$ copies reversed. Every vertex has equal indegree and outdegree. If any edges remain, follow unused edges until a vertex repeats. The portion between its first and next visits contains a directed simple cycle, by stopping at the first repetition.
+
+Remove that cycle and repeat. Removal preserves balance and decreases the number of copies. Since one original arc has copies of only one sign, a two-edge cycle must use two distinct original arcs. Each step moves the original flow toward its target on every used coordinate. Consequently every intermediate state satisfies all lower and upper bounds.
+
+This proves connectivity and gives
+\[
+ \norm{x'-x}\le d(x,x')\le\tfrac12\|x'-x\|_1.
+\]
+For an allowed-cell bipartite support, orient edges from rows to columns and use nonnegative flows with supply equal to row sums and demand equal to column sums. An upper bound of $N$ on each edge changes no feasible state. The same argument proves the support claim in Chapter~\ref{old5}.
+
+\section{An exact width formula}
+Choose a feasible base flow $x$. Give each original arc $a$ two residual arcs with capacities $u_a-x_a$ forward and $x_a-l_a$ backward. For an arc $e=(v,w)$ delete both of its residual copies. In the remaining network write $F_e(i,j)$ for the maximum flow from $i$ to $j$.
+
+\begin{proposition}
+The width of arc $e$ is
+\begin{align*}
+ w_e={}&\min\{u_e-x_e,F_e(w,v)\}\\
+       &+\min\{x_e-l_e,F_e(v,w)\}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+Increasing $e$ by $a$ units requires a compensating flow of $a$ units from $w$ to $v$ in the remaining residual graph. Indeed the difference of two feasible flows, with that arc removed, provides exactly such a residual flow. Conversely any such compensation plus the increase on $e$ gives a circulation. On each other arc the net of its two residual flows stays in the allowable interval. Integral capacities permit an integral compensation at every integer value up to the maximum, by augmentation or truncation of a path decomposition. The decrease is identical with $v,w$ interchanged. Add the two ranges around $x_e$.
+\end{proof}
+
+\section{Cut certificates}
+For clarity, the maximum in the preceding proof is over ordinary single-commodity flows. A cut separating the residual source $i$ from its sink $j$ bounds every feasible value by the sum of its outward capacities. Starting at zero, augment along a residual path by its integral bottleneck while any path remains. Each augmentation increases the value by at least one and the capacity out of the source is finite.
+
+At termination let $S$ be the vertices reachable from $i$ by positive residual capacity. Then $j\notin S$. Every forward arc across the cut is saturated and each opposite arc has zero flow, because its reverse would be available. The achieved value equals the cut capacity. This proves the min-cut assertion used by the formula without requiring any assumption of real-to-integral rounding.
+
+Computing both extrema for each labeled arc requires at most $2|E|$ such optimizations once a feasible base flow is known. One can also check feasibility by subtracting lower bounds, connecting a new source to positive supplies and negative supplies to a new sink, and asking for saturation of the added arcs when total supply vanishes. On an infeasible instance there is no sampling law to normalize.
+
+Together the lift, connectivity and the cut formula prove Corollary~\ref{co:flow}.
+
+\section{The slack map for general inequalities}
+For $S_h$ in Chapter~\ref{old8} the lift $\iota(x)=(x,h-Cx)$ determines the entire state. For any two points,
+\[
+ \norm{\iota(x)-\iota(y)}
+ =\max\{\norm{x-y},\norm{C(x-y)}\}.
+\]
+Using the maximum absolute row sum to bound the last term gives the stated width comparison. Projection of a move in the kernel of $[C\ I_p]$ is injective because the slack component must equal $-Cg$ for original component $g$. Rejection agrees exactly on the two spaces.
+
+Consider, for example, the fixed knapsack
+\[
+ S_H=\{x\in\N^m:\sum_i a_ix_i\le H\}
+\]
+with positive integer weights. The single-coordinate moves $\pm e_i$ connect every fiber after lifting. To reach zero one simply removes items. The coordinate extrema are zero and $\lfloor H/a_i\rfloor$. Consequently
+\[
+ D_{\mathrm{original}}=\lfloor H/\min_i a_i\rfloor.
+\]
+With $m$ and the weights fixed, the uniform item-count walk takes order $H^2$ proposals. Sampling labeled subsets with binary item indicators is a different family when the number of items grows.
+

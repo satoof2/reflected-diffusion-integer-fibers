@@ -1,0 +1,296 @@
+\chapter{The question of scale}\label{old1}
+This chapter and the next seven chapters collect the order results and motivating models from \cite{fib}. We use its local notation, with $B$ denoting the move set and $K$ the rejection kernel. The limit set of Theorem A will always be specified separately.
+\section{From connectivity to a time estimate}
+Suppose the margins of a nonnegative table are known. A legal operation adds one to two opposite corners of a rectangle and subtracts one from the other corners. The margins stay fixed. Repeating legal operations connects all tables with those margins. How many random attempts are needed before even the least favorable starting table has almost lost its influence?
+
+There are three natural answers one might try to use. The first is the total number of observations. The second is the number of possible tables. The third is a distance within the set of tables. They can grow at very different rates.
+
+For instance, every table with two rows of sum $n$ and two columns of sum $n$ has the form
+\[
+\begin{pmatrix}j&n-j\\n-j&j\end{pmatrix},
+\qquad 0\le j\le n.
+\]
+The process moves on an interval. Its typical displacement after $t$ steps is of size $\sqrt t$ until the ends matter. A time of order $n^2$ is natural. The question is whether this argument survives high-dimensional constraints, corners and thin regions, and a list of moves that may omit all the obvious unit steps.
+
+\section{A general fiber}
+Fix $A\in\Z^{p\times m}$. Write
+\[
+ F_b=\{x\in\N^m:Ax=b\},\qquad M_b=|F_b|.
+\]
+The columns of $A$ are labeled. Two distinct vectors count as two states even if interchanging equal columns takes one vector to the other. We discard empty fibers and consider only finite fibers.
+
+A move is a nonzero element of $\ker_{\Z} A$. Fix a nonempty finite set $B$ of moves with no pair $g,-g$ represented twice. Its signed version is $B^\pm=B\cup(-B)$. Write $s=|B|$. An edge joins $x$ and $y$ exactly when $y-x\in B^\pm$. Denote this graph by $G_b$ and its shortest path distance by $d_b$.
+
+A Markov basis connects every fiber. A collection of observed right hand sides may have a smaller connecting set. This distinction is central to the examples on experimental designs and it is also useful when the constraints force some cells to be zero.
+
+\paragraph{Scope of the hypotheses.}
+All estimates below for individual fibers apply on the collection
+\[
+ \mathcal C(A,B)=\{b: 1<M_b<\infty,\ G_b\text{ connected}\}.
+\]
+No assumptions on the order, density or growth rate of the right hand sides in this collection are required.
+Singletons have mixing time zero.
+
+\section{The transition rule}
+With $F=F_b$, our principal kernel is
+\[
+ P(x,y)=\begin{cases}
+ 1/(4s)&y-x\in B^\pm,\\
+ 1-\deg(x)/(4s)&y=x,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Equivalently $P=(I+K)/2$, where $K$ chooses one signed proposal uniformly and rejects it if any coordinate becomes negative. There is no second draw on rejection. The cost of finding a legal move is therefore included in the number of attempts.
+
+Both kernels are symmetric. If $x\ne y$ are adjacent, the reverse move is offered with precisely the same probability. Thus $\pi(x)=1/M_b$ is stationary. Connectivity gives uniqueness. The additional holding makes all eigenvalues of $P$ nonnegative.
+
+\fig{\begin{tikzpicture}[scale=.95]
+\foreach \i in {0,...,4}{
+\fill[navy] (2*\i,0) circle(2.5pt);
+\node[below] at (2*\i,-.12) {$\i$};
+\draw[sea,->] (2*\i-.1,.07) arc (210:-30:.32);
+}
+\foreach \i in {0,...,3}{\draw[sea,<->] (2*\i+.12,0)--++(1.76,0) node[midway,below] {$\frac14$};}
+\foreach \i/\a in {0/3,1/2,2/2,3/2,4/3}
+\node at (2*\i,1.1) {$\frac{\a}{4}$};
+\end{tikzpicture}}{The five tables with all margins equal to four and one move direction. At the ends, half the active proposals are rejected.}
+
+\section{Three descriptions of size}
+For a fixed fiber write
+\[
+ D=\max_{x,y\in F}\norm{x-y},\quad
+ R=\max_{x,y\in F}d_b(x,y),\quad M=|F|.
+\]
+The letter $R$ always denotes graph diameter in the general argument. Coordinate extrema are denoted by $l_i,u_i$. Then
+\[
+ D=\max_{1\le i\le m}(u_i-l_i).
+\]
+Different coordinates may achieve their extrema on unrelated states. Finding a table that simultaneously maximizes all coordinates is unnecessary.
+
+\tab{\begin{tabular}{lll}\toprule
+Symbol&Meaning&Access\\\midrule
+$D$&largest coordinate width&optimization\\
+$R$&longest shortest path&graph distances\\
+$M$&number of states&counting\\
+$N$&size parameter&model dependent\\
+$q$&dimension of the real kernel&linear algebra\\
+\bottomrule\end{tabular}}{The row labeled $N$ has no role in the general theorem. For example, an added forced coordinate may enlarge a total arbitrarily.}
+
+In addition to the intrinsic dimension $q=m-\operatorname{rank}A$, a particular slice has a real affine dimension and the integer points have an affine dimension of their own. Either may be smaller than $q$. No lower bound on the fraction of the ambient dimension occupied by a slice enters the proof.
+
+\section{Precision and time}
+For two laws on the same finite set put
+\[
+ \|\mu-\nu\|_{\tv}=\tfrac12\sum_x|\mu(x)-\nu(x)|
+ =\max_{S\subset F}|\mu(S)-\nu(S)|.
+\]
+Write
+\[
+ d_P(t)=\max_x\|P^t(x,\cdot)-\pi\|_{\tv},
+ \quad \mix(\eps)=\min\{t:d_P(t)\le\eps\}.
+\]
+Time is integral, and all logarithms are natural. When no threshold is shown we mean $1/4$. Contraction of total variation makes the distance nonincreasing. A bound uniform over starting points also applies to every random start by convexity.
+
+Let $1=\lambda_1>\lambda_2\ge\cdots\ge\lambda_M\ge0$ be the eigenvalues of $P$. Define
+\[
+ \gamma=1-\lambda_2,\qquad t_{\rm rel}=\gamma^{-1}.
+\]
+The gap describes the slowest exponential mode. A point mass can excite many modes at once. Controlling the time required to suppress their combined contribution is a separate problem.
+
+For quantities $X,Y$ we write $X\lesssim Y$ if $X\le CY$ with $C$ depending only on $A,B$, unless other dependencies are displayed. The notation $X\asymp Y$ includes the reverse inequality. All constants are independent of $b$. This convention includes sequences on which the relative coordinate widths tend to zero.
+
+\chapter{The uniform order estimates}\label{old2}
+\section{The time scale}
+\begin{theorem}[Uniform mixing estimates]\label{th:main}
+Fix $A,B$ as above. There are positive constants $c,C,D_0$, depending only on $A,B$, such that on $\mathcal C(A,B)$
+\[
+ cD^{-2}\le \gamma\le CD^{-2}.
+\]
+Whenever $D\ge D_0$ and $0<\eps\le1/4$,
+\[
+ cD^2\log(1/\eps)\le\mix(\eps)
+ \le CD^2\log(1/\eps).
+\]
+At threshold $1/4$ the two-sided bound by multiples of $D^2$ holds on every fiber in the collection.
+\end{theorem}
+
+The lower cutoff $D_0$ in the variable-precision assertion avoids special finite kernels in estimates involving $-\log\lambda_2$. For fixed precision a nontrivial fiber always needs at least one step. Constants can absorb any bounded range of widths.
+
+The proof occupies Chapters~\ref{old10}--\ref{old17}. Its only finiteness input from algebra is the finiteness of certain minimal elements of subsets of $\N^m$. It uses neither a bound on the Markov degree in a growing family nor a prescribed system of facet normals in reduced coordinates.
+
+\section{A more local statement}
+Let $Q(x,r)=\{y:d_b(x,y)\le r\}$ and $V(x,r)=|Q(x,r)|$. Use counting measure. For a set $S$ write
+\[
+ f_S=\frac1{|S|}\sum_{z\in S}f(z),\qquad
+ \E_S(f)=\frac12\sum_{u,v\in S}P(u,v)(f(u)-f(v))^2.
+\]
+Only edges with both endpoints in $S$ contribute.
+
+\begin{theorem}[Uniform geometry]\label{th:geo}
+There exist $H,C_V,C_P<\infty$ depending only on $A,B$ such that, with $L=\max_{g\in B}\norm g$,
+\[
+ \frac{\norm{x-y}}L\le d_b(x,y)\le H\norm{x-y}.
+\]
+For every $x$ and $r>0$ one has
+\[
+ V(x,2r)\le C_V V(x,r)
+\]
+and, writing $Q=Q(x,r)$,
+\[
+ \sum_{z\in Q}|f(z)-f_Q|^2
+ \le C_P r^2\E_{Q(x,2r)}(f).
+\]
+\end{theorem}
+
+Distance comparison alone would allow paths through a single narrow passage. Our proof controls how many paths can use an edge at a specified fraction of their length. This additional control gives the local variance inequality.
+
+\section{Pointwise probabilities}
+\begin{corollary}[Gaussian bounds]\label{co:heat}
+There exist $c,C>0$ depending only on $A,B$ such that for $t\ge\max(1,d_b(x,y))$,
+\begin{align*}
+ P^t(x,y)&\ge \frac c{V(x,\sqrt t)}
+       \exp\{-Cd_b(x,y)^2/t\},\\
+ P^t(x,y)&\le \frac C{V(x,\sqrt t)}
+       \exp\{-cd_b(x,y)^2/t\}.
+\end{align*}
+\end{corollary}
+
+This is an application of Delmotte's heat kernel theorem \cite{del}. The diagonal probability at time $t$ is of order the reciprocal of the number of states accessible within distance $\sqrt t$. At times of order $R^2$ the entire graph contributes. For $t<d_b(x,y)$ the transition probability is exactly zero.
+
+An advantage of retaining $V$ in the formula is that a long strip can behave like a plane at one scale and like an interval at another. A fixed power of $r$ need not approximate the ball volume over its entire range. A second proof of the mixing upper bound below avoids the heat kernel theorem completely.
+
+\section{Rejection without added holding}
+\begin{theorem}[Original rejection kernel]\label{th:raw}
+Let $K=2P-I$, and write $\rho(K)$ for the maximum absolute value of its eigenvalues on mean-zero functions. Then
+\[
+ 1-\rho(K)\asymp D^{-2}.
+\]
+The conclusion of Theorem~\ref{th:main} about mixing times holds also for $K$, with its own constants.
+\end{theorem}
+
+The negative spectrum requires an argument. A rejection at one endpoint of a long line is enough to break periodicity, but this qualitative observation does not quantify the remaining oscillation. We bound it by decomposing the graph into paths parallel to one move. The same paths furnish a useful check on the effect of boundary holding.
+
+\begin{corollary}[Fixed proposal weights]
+The conclusions about orders of mixing and relaxation remain valid if each direction has a fixed positive probability and the two signs are equally likely. The constants may depend on the smallest probability.
+\end{corollary}
+
+There is no uniformity as a proposal probability tends to zero. A move needed to leave a particular subset may become arbitrarily unlikely. Likewise, choosing only among feasible neighbors changes the measure unless one adds a correction. We distinguish these conventions in Chapter~\ref{tests}.
+\chapter{Consequences for fixed moves}\label{old3}
+\section{Changing a basis}
+\begin{corollary}\label{co:basis}
+Let $B_1,B_2$ be fixed lists that connect the same collection of fibers. Their mixing times are comparable throughout that collection at fixed precision, and uniformly for $0<\eps\le1/4$ at sufficiently large width.
+\end{corollary}
+The comparison constants may depend on both lists. See Section~\ref{sec:conseq} for the proof.
+
+A reduced Gr\"obner basis of the toric ideal, a Graver basis, and a minimal Markov basis can have very different numbers of elements. Each gives a fixed list for a fixed matrix. When interpreted with our symmetric proposal rule they have the same growth order. This statement leaves room for large differences in the time per proposal and in the multiplicative constants. The assertion would have a different meaning if one followed only the decreasing orientation of a term order. That walk lacks the symmetry used here.
+
+For testing a proposed reduction of a basis, the critical question is therefore whether paths remain available throughout the family of interest. Once this is known, a new mixing argument for each subfamily is unnecessary.
+
+\section{Size alone gives a range}
+\begin{corollary}\label{co:size}
+Put $q=m-\operatorname{rank} A$. For nontrivial fibers,
+\[
+ M^{2/q}\lesssim \mix(1/4)\lesssim M^2.
+\]
+For every fixed positive $q$ there is a single choice of $A,B$ realizing both orders on different sequences.
+\end{corollary}
+
+The exponent $2/q$ also applies with the dimension of the affine span of the integer states in place of $q$.
+
+\section{Sharpness with identical cardinality}
+Two rectangular grids with the same number of states can realize very different mixing times. The construction in Part II realizes both extremes of Corollary~\ref{co:size} with the same matrix and move list.
+
+\fig{\begin{tikzpicture}[scale=.43]
+\foreach \x in {0,...,5}\foreach \y in {0,...,5}
+\fill[sea] (\x,\y) circle(2.2pt);
+\foreach \x in {0,...,17}\foreach \y in {0,1}
+\fill[rust] (\x,\y-4) circle(2.2pt);
+\node[anchor=west] at (7,2.5) {$6\times6,\ D=5$};
+\node at (8.5,-5.6) {$18\times2,\ D=17$};
+\end{tikzpicture}}{Two fibers with the same matrix, two directions, and 36 states. The width of the long rectangle exceeds that of the square by a factor of $17/5$.}
+
+Every intermediate exponent between $2/q$ and $2$ can also occur.
+
+\section{No total variation cutoff}
+Consider a sequence with $D\to\infty$. A cutoff would mean that, for every pair of fixed thresholds $0<a<b<1$, the ratio $\mix(a)/\mix(b)$ tends to one.
+
+\begin{corollary}
+No such sequence exhibits total variation cutoff for either kernel.
+\end{corollary}
+
+The transition from large to small total variation distance cannot be confined to a window of negligible relative width.
+
+This conclusion concerns a family and fixed choices of the two thresholds. It does not assert the existence of a limiting distance curve. Even alternating between two different shapes can prevent the convergence of rescaled curves.
+
+\section{A scale for dilations}
+Let $b_0$ be integral and
+\[
+ \mathcal P=\{u\in\R^m:u\ge0,\ Au=b_0\}
+\]
+be bounded and of positive dimension. Consider every feasible positive integer $N$ for which the fiber at $Nb_0$ is connected. Then
+\[
+ D_{Nb_0}\asymp N,\qquad
+ \mix(\eps)\asymp N^2\log(1/\eps),
+\]
+where constants may also depend on the slice. No assumption that all its vertices are integral is needed.
+
+If the dimension of $\mathcal P$ is $r$, the number of states is of order $N^r$ along these indices. Hence the smallest exponent in Corollary~\ref{co:size} is realized with $r$ in place of the ambient kernel dimension. We give a lattice argument in Chapter~\ref{old18}.
+
+\tab{\begin{tabular}{ccc}\toprule
+$r$ & states & time in terms of states\\\midrule
+1 &$\Theta(N)$&$\Theta(M^2)$\\
+2 &$\Theta(N^2)$&$\Theta(M)$\\
+3 &$\Theta(N^3)$&$\Theta(M^{2/3})$\\
+5 &$\Theta(N^5)$&$\Theta(M^{2/5})$\\
+8 &$\Theta(N^8)$&$\Theta(M^{1/4})$\\
+\bottomrule\end{tabular}}{One width scale and five different relations to the size of the state space. The precision is fixed.}
+
+\chapter{Earlier results and distinctions}\label{old4}
+\section{Contingency tables}
+The fundamental theorem of Diaconis and Sturmfels \cite{ds} converts generation of a toric ideal by binomials into connectivity of every nonnegative integer fiber. It solves the choice of a universal move list at an algebraic level. The convergence question appears explicitly in Section 2.3 of the same paper.
+
+Their statement of a theorem of Diaconis and Saloff-Coste gives exponential upper and lower estimates in time divided by squared graph diameter for fixed table dimensions. The constants can depend on the two dimensions but are independent of the positive margins. We use the published statement on pages 373--374 as our source. Chung, Graham and Yau \cite{cgy} also describe this result in their discussion of tables.
+
+For ordinary rectangular unit moves, the theorem here recovers the diameter scale. The main issue in passing to general fibers is that an elementary coordinate move in reduced lattice coordinates may have no counterpart in the allowed list. A second issue is that shrinking a pair of states by their common part can lead to a right hand side on which the chosen list fails to connect.
+
+\section{Expansion and the size parameter}
+Windisch \cite{win} studies the fiber walk with a loop for each attempted move that leaves the fiber. Theorem 1.1 of that work gives nonexpansion for dominated sequences and failure of rapid mixing under an additional growth condition. In that terminology the spectral test uses the largest absolute nonconstant eigenvalue. The comparison scale is a polynomial in $\log M$.
+
+For the original rejection kernel the estimate here is $1-\rho(K)\lesssim M^{-2/q}$. Unbounded state counts alone suffice to exclude both expansion and rapid mixing in this sense.
+
+A time polynomial in a dilation parameter can therefore fail the rapid mixing criterion in \cite{win}. For a path with $M$ points a walk taking order $M^2$ steps is the simplest instance.
+
+\section{Norm comparison}
+Stanley and Windisch \cite{sw}, Proposition 3.7, show that Markov bases for a fixed matrix are norm-like on the corresponding family of fibers. Their argument replaces each conformal primitive displacement by a path obtained on a small right hand side.
+
+Theorem~\ref{th:geo} contains this comparison for the ordinary unit-step graph. Our proof stores a finite list of possible starting configurations for each short displacement. This modification permits a connected family selected after the move list is specified. It also permits control of the distance from the real segment along the path.
+
+The distinction from a heat bath matters even for one-dimensional fibers. If the chosen direction spans the entire fiber and an update draws uniformly over all allowable multiples of that direction, the first update produces exactly the stationary distribution. With a single unit proposal the time instead grows quadratically in the interval length. The heat-bath conclusions of \cite{sw} address that different transition rule.
+
+\section{Convex lattice sets}
+Diaconis and Saloff-Coste \cite{nash} study nearest-neighbor walks on lattice sets and discuss the difficulties with convex sections in dimension at least three. Vir\'ag \cite{virag} gives a quadratic upper bound for a class of lattice-convex sets. For precision we use the description in Diaconis, Houston-Edwards and Saloff-Coste \cite{dhs}, in the discussion following Figure 2.2. The lattice neighborhood there is of the form
+\[
+ U=\{z\in\Z^q:\operatorname{dist}_\infty(z,C)\le1/2\}
+\]
+for a convex $C$. A distinguishing property is the availability of nearest-neighbor paths of ambient lattice length.
+
+Our state sets have a different presentation. Choose an integer lattice basis $T$ of $\ker_{\Z}A$ and one state $x_0$. The coordinates $x=x_0+Tz$ satisfy
+\[
+ z\in\Z^q,\qquad Tz\ge -x_0.
+\]
+Even changing $T$ can fail to provide connected coordinate-neighbor graphs. Chapter~\ref{old11} gives an explicit lattice-index obstruction. This excludes a direct identification of the two walks by a basis change. It leaves open comparisons that enlarge a domain and transfer analytic bounds. We do not rely on any particular boundary convention in \cite{virag}.
+
+\section{Where the analysis enters}
+General estimates on weighted graphs link doubling, local variance inequalities and heat kernels \cite{del}. Once the hypotheses have uniform constants, the passage to diffusive time is well understood. In a family of fibers the constants must be independent of each new right hand side. Obtaining those constants from a fixed list of integer moves is the main task of the geometric argument.
+
+\tab{\begin{tabular}{@{}p{.31\linewidth}p{.60\linewidth}@{}}\toprule
+Source&Connection to the present argument\\\midrule
+Diaconis and Sturmfels \cite{ds}&Connectivity for all margins and the quoted diameter estimate for two-way tables.\\
+Vir\'ag \cite{virag}&Quadratic convergence for a class with lattice convexity.\\
+Windisch \cite{win}&Negative expansion and rapid mixing conclusions.\\
+Stanley and Windisch \cite{sw}&Norm comparison for a universal move list.\\
+Delmotte \cite{del}&Passage from local geometry to Gaussian estimates.\\
+\bottomrule\end{tabular}}{The hypotheses used at different stages. The main mixing proof below is independent of the heat kernel implication.}
+
+A useful way to read the results is to ask what data remain after $A$ and $B$ are chosen. The upper bound needs a single number $D$. The proofs are uniform even when the fiber moves through different faces of the cone of feasible right hand sides. They do not supply a dimension-free numerical bound on the cost of reaching stationarity.
+

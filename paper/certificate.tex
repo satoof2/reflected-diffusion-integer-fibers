@@ -1,0 +1,40 @@
+\section{Reconstructing the arithmetic}
+The endpoint certificate consists of two integer sums and rational inequalities. For each integer $t_0$ in the first column below, $t=t_0/10^9$. The program forms an integer $S$ so the reported approximation to the distance minus the threshold is
+\[
+ D_{\rm grid}=\frac{S}{10^{14}10^{32}65536^2}-\frac14 .
+\]
+The final comparison uses this fraction exactly. The floating-point display is only for reading.
+
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+$t_0$&$10^9 D_{\rm grid}$ rounded\\\midrule
+71266462&$+2.9796321763$\\
+71266463&$-1.8334769219$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The test requires signed magnitude greater than $1.75\cdot10^{-9}$ at each end. After subtracting the analytic error allowance $1.70\cdot10^{-9}$, a positive margin remains even using only the rational assertion. The exact sums, split across lines after 28 digits, are
+\begin{center}
+\begin{tabular}{rl}
+lower&\texttt{1073741836797422751448338346}\\
+&\texttt{6484827197183709612272452608}\\
+upper&\texttt{1073741816125276582626015867}\\
+&\texttt{9644275431715161817481839312}
+\end{tabular}
+\end{center}
+
+\section{Indexing the blocks}
+Let $R=2^{16}$ and $M=2R$. A grid of midpoints in one coordinate is represented by the odd residues modulo $M$. A block of $s$ consecutive midpoints has center $i/M$. Its two children have centers $(i\pm s/2)/M$. The root has $s=R$ and $i=R$. After all subdivisions the centers are odd, so the leaves are exactly the desired grid. In two coordinates use four children with independent signs. A block of side $s$ contributes $s^2$ points.
+
+For a frequency $h$ the average of the two complex phases in the children is the phase at the parent multiplied by $\cos(2\pi h(s/2)/M)$. Iteration produces the stored products of cosines. In two variables the factors multiply. The table $W$ contains the rounded product of the exponential multiplier and the phase cosine. Since $M$ is a power of two, reduction modulo $M$ can be implemented by a mask even for a negative frequency. Choosing the second frequency positive, or zero with positive first frequency, retains precisely one member per opposite pair.
+
+\section{Why the early termination is safe}
+Let $b$ denote the signed average over a block and $\widehat b$ its computed value. Every grid value differs from $b$ by at most the oscillation bound $2\pi(1.2)s/R$. If $|\widehat b|>8s/R$, the difference between the two thresholds is at least $(8-2.4\pi)/R$. This exceeds the rounding allowance. Every grid value has the same sign, hence the mean absolute value is $|b|$. A singleton requires no test. Splitting preserves the sum of block areas. The resulting absolute error is bounded by the maximum block error independently of the number of visited nodes.
+
+The Taylor recurrence for the exponential uses the alternating series of $e^{-x}$ through degree 120. For cosine it advances by two degrees at a time. In an error starting at degree $j$, the product of subsequent ratios through the next $l$ degrees is at most $24^l/l!$. Summing these bounds gives the propagation factor used above. The first assertions enclose $\pi$ using the alternating arctangent expansions in Machin's identity. The identity follows from the tangent addition formula with the angles in the principal quadrant. Scaling down the certified integer prefix gives an error below one last unit at scale $10^{32}$.
+
+\section{Executable certificate}
+Run \texttt{python3 check\_triangle.py} with assertions enabled. The code uses only the Python standard library. The finite grid comparison and the three analytic error estimates jointly certify the signs.
+\lstinputlisting{check_triangle.py}

@@ -1,0 +1,28 @@
+\chapter{Numerical comparison for the triangle}\label{trianglecert}
+On the time scale $N^2$, the torus obtained by six reflections has Fourier multipliers $\exp(-2\pi^2 t Q)$, with $Q=h^2+hl+l^2$. Its TV distance equals
+\[
+ \int_{[0,1]^2}\left|\sum_{(h,l)}e^{-2\pi^2tQ}
+ \cos(2\pi(hu+lv))\right|\,du\,dv ,
+\]
+where one term per opposite pair of nonzero frequencies is taken. The factor two from pairing cancels the TV factor $1/2$. The accompanying program \texttt{check\_triangle.py} evaluates both sides of the bracket in Chapter~\ref{tri}. It retains the 30 pairs with $Q\le16$ and uses a periodic midpoint grid of side $2^{16}$.
+
+\para{Tail.}
+At both endpoints $q=e^{-2\pi^2 t}<1/4$. The excluded frequencies inside the box $\max(|h|,|l|)\le4$ have $Q\ge19$. On the shell of radius $a\ge5$, the $4a$ pairs have $Q\ge3a^2/4$. The ratio of successive shell bounds is below $10^{-3}$, so the tail is bounded by
+\[
+ 40\cdot4^{-19}+20\cdot4^{-75/4}(1000/999)<2.49\cdot10^{-10}.
+\]
+
+\para{Quadrature.}
+For a one-dimensional slice $g$ of the truncated sum, the distributional second derivative of $|g|$ has total variation at most $2\int|g''|$. Indeed its singular part consists of nonnegative jumps at zeros, and its total mass over the circle is zero. The periodic trapezoidal kernel on an interval $[a,b]$ between adjacent grid points is $(x-a)(b-x)/2$. Subtracting $1/(16R^2)$ from this kernel preserves the error integral and bounds its absolute value by $1/(16R^2)$, where $R=65536$. Summing $h^2 4^{-Q}$ over the retained pairs gives $84124969/134217728<0.627$. Applying the estimate in each variable gives a combined bound
+\[
+ 4(2\pi)^2(0.627)/(16R^2)<1.45\cdot10^{-9}.
+\]
+\para{Evaluation.}
+The program averages a square of grid points before taking the absolute value only if the block has constant sign. For a block of side $s$ grid points its oscillation is at most $2\pi(1.2)s/R$, by summing $(|h|+|l|)4^{-Q}$. The test uses the larger threshold $8s/R$. Signed block averages are products of cosine factors obtained by bisecting each coordinate.
+
+The internal scale is $10^{32}$. For arguments of magnitude below 24 the Taylor remainder is bounded by $24^{121}/121!$. Each floor error in the recurrence propagates by at most $e^{24}$, so the 120 steps and argument rounding together cost less than $4\cdot10^{-20}$ per function evaluation. To make the rounding bound explicit, let $B=10^{32}$. Replacing $\pi$ by its lower prefix and flooring the argument changes a cosine argument by at most $2/B$ and an exponential argument by at most $16/B$, using $2dt\le 32(0.072)$ for $d=Q\le16$. Both functions have derivative bounded by one on the relevant arguments (using $e^{-x}$ for $x\ge0$). Thus the sum of argument, truncation and recurrence errors is at most
+\[
+ 16/B+2\cdot10^{-34}+120e^{24}/B<4\cdot10^{-20}.
+\]
+The final table uses scale $10^{14}$. Allowing $2\cdot10^{-18}$ for the products of at most 32 cosine factors and rounding the table entries gives absolute error below $1.6\cdot10^{-13}$ in each block average, well inside the sign-test margin. The same bound holds after averaging the blocks by area. Adding the three error bounds gives less than $1.70\cdot10^{-9}$.
+\input{certificate}

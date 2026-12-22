@@ -1,0 +1,331 @@
+\chapter{Finite displacement data}\label{old10}
+We establish the uniform geometric estimates of \cite{fib} before turning to the limit. Throughout this argument $B$ is the move list, $M$ the fiber size, and $R$ its graph diameter.
+\section{The order on the orthant}
+The discrete part of the argument uses two kinds of minimality. A displacement is minimal if no smaller displacement points in the same orthant. A starting state for a prescribed displacement is minimal if a path realizing that displacement cannot be translated down to any smaller starting state, even after replacing the path. The two finite lists answer different questions.
+
+On $\N^m$ write $a\preceq b$ for componentwise inequality.
+
+\begin{lemma}[Dickson]
+Every subset of $\N^m$ has finitely many minimal elements. Every point in the subset dominates one of them.
+\end{lemma}
+\begin{proof}
+An infinite sequence of nonnegative integers has an infinite nondecreasing subsequence. If some value repeats infinitely often, take that value. Otherwise each bounded set of values occurs finitely often and we can select a strictly increasing subsequence. Apply this observation successively to each coordinate, retaining the earlier monotonicity. An infinite sequence of distinct minimal elements would contain a comparable pair. Finally the lower box of any given point is finite and a nonempty intersection with the subset has a minimal element.
+\end{proof}
+
+\section{A finite conformal list}
+For $v,w\in\Z^m$ call $v$ conformal to $w$ if
+\[
+ v_iw_i\ge0,\qquad |v_i|\le |w_i|\quad(1\le i\le m).
+\]
+A zero coordinate of $w$ then forces the same zero in $v$. In each of the $2^m$ closed orthants take the nonzero integer kernel elements minimal under this partial order. Let $\mathcal G$ be the union with duplicates removed. These are the Graver moves, including both signs.
+
+\begin{lemma}\label{le:conf}
+The set $\mathcal G$ is finite. Every $w\in\ker_{\Z}A$ has a representation
+\[
+ w=\sum_{g\in\mathcal G} n_g g,\qquad n_g\in\N,
+\]
+with every summand conformal to $w$.
+\end{lemma}
+\begin{proof}
+Absolute values identify each closed orthant with $\N^m$ on integer points. Apply Dickson's lemma. For $w\ne0$, choose a minimal nonzero kernel element below it in that orthant. Subtract it. The residual is still in the same orthant and has strictly smaller integer one-norm. Induction terminates. Group repeated terms. For zero take all coefficients zero.
+\end{proof}
+
+Every partial sum in any order has each coordinate between zero and the corresponding coordinate of $w$. This fact will protect nonnegativity even when both endpoints lie on the boundary.
+
+\section{A universal connecting list}
+Write $g=g^+-g^-$ with $g^+_i=\max(g_i,0)$ and $g^-_i=\max(-g_i,0)$. The equality
+\[
+ Ag^+=Ag^-
+\]
+gives the smallest nonnegative pair with displacement $g$ in the sense of coordinatewise translation. If $x+g\ge0$ then $x\ge g^-$.
+
+Taking $w=y-x$ in Lemma~\ref{le:conf}, each partial sum added to $x$ stays nonnegative. This proves that $\mathcal G$, with signs identified, is a Markov basis. In particular every fixed matrix has some finite universal connecting list. The walk considered here may use a much smaller list $B$.
+
+A common way to compare the two lists is to pick a path from $g^-$ to $g^+$ in the fiber of $Ag^-$ and then translate it. For a Markov basis $B$ the path is available. Without this universal property it may fail to exist. A state with extra resources can still realize the displacement. The next argument records exactly how much extra slack can be necessary without tying it to a particular right hand side.
+
+\section{The set of legal starts}
+For $h\in\Z^m$ put
+\[
+ S_h=\{u\in\N^m:u\leadsto u+h\text{ by signed }B\text{ steps in }\N^m\}.
+\]
+Feasibility of the endpoint is part of the definition. A path automatically stays in the fiber of $Au$. If $S_h$ is empty we have no requirement for this displacement.
+
+\begin{lemma}[Local replacement]\label{le:replace}
+For each finite $J$ there is $T_J<\infty$ such that whenever $\norm h\le J$ and $u\in S_h$, one can reach $u+h$ from $u$ in at most $T_J$ steps. All states on this route lie within maximum-norm distance $LT_J$ of $u$.
+\end{lemma}
+\begin{proof}
+Translating an entire legal path by any $v\in\N^m$ gives another legal path. Hence $S_h$ is upward closed. Choose one witnessing path at each of its finitely many minimal elements. There are only finitely many $h$ to consider. Take $T_J$ to be the largest length chosen, or one if larger. For $u\in S_h$, select a minimal $a\preceq u$ and translate its path by $u-a$. Each step changes each coordinate by at most $L$, proving the last assertion.
+\end{proof}
+
+The witnessing paths are chosen across all right hand sides simultaneously. No bound on their total number or their length is assumed in advance.
+
+\section{When a move needs slack}
+Take $A=(1,1)$ and use the two moves
+\[
+ 2(1,-1),\qquad 3(1,-1).
+\]
+At total one the two states cannot communicate. At total three the first coordinate follows the graph below.
+
+\fig{\begin{tikzpicture}[scale=1.14]
+\foreach \i in {0,1,2,3}{
+\fill[navy] (2*\i,0) circle(2.5pt);
+\node[below] at (2*\i,0) {$\i$};}
+\draw[sea,thick] (0,0) .. controls (1,1.6) and (3,1.6) .. (4,0);
+\draw[sea,thick] (2,0) .. controls (3,-2) and (5,-2) .. (6,0);
+\draw[rust,thick] (0,0) .. controls (1,3) and (5,3) .. (6,0);
+\end{tikzpicture}}{The path from 0 to 1 can use the intermediate state 3. At total one this state is absent.}
+
+The interval remains connected at every larger total because the new right endpoint connects back by subtracting two. In particular, starting at $(0,3)$ one can gain one in the first coordinate via $(3,0)$. Subtracting the common part $(0,2)$ of the endpoints would force a path in the disconnected fiber of total one.
+
+This demonstrates why taking minimal elements among all attainable starts is essential. Merely checking nonnegativity of the two proposed endpoints after a downward translation would lose information about the allowed paths.
+
+\chapter{Following a real segment}\label{old11}
+\section{Rounding without leaving a fiber}
+Let $x,y\in F$ and fix a conformal decomposition of $y-x$. Use the same decomposition at every time parameter $u\in[0,1]$. Set
+\[
+ z(u)=x+\sum_g\lfloor u n_g\rfloor g,
+ \qquad \ell(u)=(1-u)x+uy.
+\]
+Since the coefficients of $z(u)-x$ are bounded by the original counts, $z(u)$ lies in the coordinate box between the endpoints. The equality constraints hold exactly. Consequently
+\[
+ z(0)=x,\quad z(1)=y,\quad z(u)\in F.
+\]
+With $J_0=\sum_{g\in\mathcal G}\norm g$ we have
+\[
+ \norm{z(u)-\ell(u)}
+ \le\sum_g\{un_g\}\norm g\le J_0,
+\]
+where braces denote fractional part. The error depends on the number of distinct primitive directions and their lengths. The multiplicities do not enter. Rounding each coordinate of $\ell(u)$ separately would generally violate $Az=b$.
+
+The rounded point need not lie on the path ultimately used by a random walk. Its role is to specify checkpoints which are legal states. The actual path from one checkpoint to the next will use only moves from $B$.
+
+\section{A common clock}
+\begin{lemma}[Paths in a fixed tube]\label{le:tube}
+Let $q_0$ be any positive integer at least $\norm{x-y}$. There is a path divided into $q_0$ successive blocks of length at most a fixed $T$. Every vertex of block $i$, $0\le i<q_0$, is within
+\[
+ W_0=J_0+LT
+\]
+in maximum norm of $\ell(i/q_0)$. Empty blocks are allowed.
+\end{lemma}
+\begin{proof}
+At times $i/q_0$ the real segment advances by at most one in maximum norm. The rounded points thus differ by at most $1+2J_0$. They belong to the same connected fiber, so their displacement is attainable from the earlier point. Apply Lemma~\ref{le:replace} with $J=1+2J_0$ and set $T=T_J$. The distance bound follows by adding the rounding error and the possible excursion within the block.
+\end{proof}
+
+\fig{\begin{tikzpicture}[scale=.82]
+\fill[sea!10] (0,-.75)--(8,2.25)--(8,3.75)--(0,.75)--cycle;
+\draw[sea,dashed,thick] (0,0)--(8,3);
+\draw[navy,thick] (0,0)--(1,0)--(1,.6)--(3,.6)--(3,1.4)--(5,1.4)--(5,2)--(6,2)--(6,2.8)--(8,2.8)--(8,3);
+\foreach \x/\y in {0/0,1/.6,3/1.4,5/2,6/2.8,8/3}\fill[rust] (\x,\y) circle(2.8pt);
+\end{tikzpicture}}{Schematic path with checkpoints. The width of the shaded tube is independent of the length of the segment.}
+
+\section{Metric consequences}
+Every step travels at most $L$ in maximum norm. Conversely take $q_0=\norm{x-y}$ for distinct integer states. The tube lemma gives
+\[
+ \norm{x-y}/L\le d_b(x,y)\le T\norm{x-y}.
+\]
+In particular $R\asymp D$. We use $H=T$ henceforth.
+
+The assertion also has a local version. If $x,y$ lie in $Q(o,r)$, both are within maximum-norm distance $Lr$ of $o$. Convexity of the real norm ball places the segment there too. The block construction stays within $Lr+W_0$ in that norm. Applying the metric estimate between $o$ and each visited vertex places the path in
+\[
+ Q(o,A_0r),\quad A_0=\max(1,H(L+W_0)),
+ \qquad r\ge1.
+\]
+This conversion uses the global distance on the whole graph. It makes no claim about a shortest path in the smaller induced subgraph.
+
+The ability to choose the same $q_0$ for all pairs in a ball will be used in the variance estimate. If paths were parametrized only by their individual lengths, counting incidences at a prescribed time could incur an extra summation over those lengths.
+
+\section{A coordinate obstruction}
+We record a limitation on changes of lattice basis. For an integer $a\ge2$ take the simplex with vertices
+\[
+ 0,\quad e_1,\quad e_2,\quad(1,1,a)
+\]
+in three dimensions. In coordinates $(u,v,w)$ it is cut out by
+\[
+ w\ge0,\quad au-w\ge0,\quad av-w\ge0,\quad
+ a-au-av+w\ge0.
+\]
+Indeed $w/a$, $u-w/a$, $v-w/a$ and $1-u-v+w/a$ are its barycentric weights. If $0<w<a$ is integral then $u,v\ge1$ while $u+v<2$. At $w=0$ the first three vertices remain, and at $w=a$ only the last one. Thus the four vertices exhaust the lattice points.
+
+The three differences from zero form a matrix of determinant $a$. The subgroup of all differences has index $a$ in $\Z^3$. An integral change of basis preserves this index. If the coordinate-neighbor graph were connected, its paths would express all differences using the coordinate axes that occur as edges. Full real affine dimension requires that all three axes occur. The difference subgroup would then contain all unit vectors, contradicting the index.
+
+\section{An obstruction at unbounded width}
+Introduce a vector $s$ of four nonnegative slacks equal to the four left sides of the preceding inequalities. With $v_0=(u,v,w)$ this gives
+\[
+ s-Hv_0=(0,0,0,a)^\top,
+ \quad H=\begin{pmatrix}
+ 0&0&1\\ a&0&-1\\ 0&a&-1\\ -a&-a&1
+ \end{pmatrix}.
+\]
+The integer kernel of this matrix presentation is exactly $\{(z,Hz):z\in\Z^3\}$. Projection onto the original coordinates is a lattice isomorphism. The index obstruction therefore survives in the slack presentation.
+
+Adjoin a pair $j+j'=N$. The resulting product has integer kernel rank four and integer states of full affine dimension for $N\ge1$. Their difference subgroup still has index $a$. The width diverges with $N$ for the same fixed matrix. Use a Graver list to obtain connectivity for every right hand side.
+
+This example distinguishes the intrinsic move graph from nearest-neighbor graphs after changes of coordinates. It does not exclude proving estimates by comparison to a different lattice domain with additional points. The distinction matters in reading the lattice convexity discussion of \cite{dhs}. The proof of the fiber estimates uses only the two finiteness lemmas and the path construction given here.
+
+\chapter{Volumes at all scales}\label{old12}
+\section{The contraction argument}
+Let
+\[
+ U(x,r)=\{y\in F:\norm{x-y}\le r\}.
+\]
+To compare radii $r$ and $2r$, contract each point toward $x$ by the same factor. The rounded segment construction makes the image integral.
+
+\begin{lemma}
+For a constant $C_U$ depending only on $A$,
+\[
+ |U(x,2r)|\le C_U|U(x,r)|,\qquad r>0.
+\]
+\end{lemma}
+\begin{proof}
+If $r\ge2J_0$, choose for each $y\in U(x,2r)$ its rounded point at time $1/4$. It lies within $r/2+J_0\le r$ of $x$. Two points with the same image have one-quarter of their difference bounded by $2J_0$ in maximum norm. Their distance is at most $8J_0$. A set of integer points of that diameter contains at most $(8J_0+1)^m$ points. Counting preimages proves the inequality. When $r<2J_0$, count all points of the enclosing box of radius $2r$ and use $|U(x,r)|\ge1$.
+\end{proof}
+
+This argument needs no lower bound on the volume of a real slice. A slice may lie in a face of the orthant, or its integer points may occupy only a few layers.
+
+\section{Changing the metric}
+The two inclusions
+\[
+ U(x,r/H)\subseteq Q(x,r)\subseteq U(x,Lr)
+\]
+give the desired doubling in graph distance. Indeed, with $j=\lceil\log_2(2LH)\rceil$,
+\begin{align*}
+ V(x,2r)&\le |U(x,2Lr)|\\
+ &\le C_U^j |U(x,r/H)|\le C_U^j V(x,r).
+\end{align*}
+Enlarge $C_V$ if necessary so $C_V\ge2$, and set $p=\log_2 C_V$. Iterating with the least integer number of doublings gives
+\[
+ V(x,a r)\le C_V a^p V(x,r),\qquad a\ge1.
+\]
+This exponent need not be an actual dimension. It only records an upper rate of volume growth. We obtain
+\[
+ V(x,r)\ge C_V^{-1} M (r/R)^p,\quad 0<r\le R.
+\]
+At radius one a vertex has at most $2s$ neighbors, so
+\[
+ M\le C_V(1+2s)R^p.
+\]
+This last inequality will ensure that a radius selected by a smoothing argument never has to be smaller than one.
+
+\section{Packing and overlap}
+Fix $r\ge1$. Choose a maximal family $x_i$ with pairwise distances greater than $r$. Since the graph is finite this can be done greedily. The balls $Q_i=Q(x_i,r)$ cover the graph. The balls of radius $r/2$ about the same centers are disjoint.
+
+\begin{lemma}\label{le:pack}
+Every point belongs to at most $C_V^4$ of the balls $Q(x_i,2r)$.
+\end{lemma}
+\begin{proof}
+If $z\in Q(x_i,2r)$, the ball of radius $r/2$ about $x_i$ lies in $Q(z,3r)$. Conversely $Q(z,3r)\subseteq Q(x_i,5r)$. Four doublings from $r/2$ suffice to reach $5r$. Thus each disjoint small ball has at least $C_V^{-4}V(z,3r)$ points. Summing proves the claim.
+\end{proof}
+
+The same overlap bound works for edges counted in the induced subgraphs. Any ball containing the two ends contains the first end. For nonnegative numbers $a_x$ we will also use
+\[
+ \sum_i\Big(\sum_{x\in Q_i}a_x\Big)^2
+ \le C_V^8\Big(\sum_x a_x\Big)^2.
+\]
+Here the overlap constant can enter twice, once for each copy of the sum.
+
+\section{A thin rectangular example}
+Consider the counting measure on a rectangle with side lengths $h$ and $n$, $1\ll h\ll n$. At a corner the maximum-norm ball has exact volume
+\[
+ (1+\min(h,\lfloor r\rfloor))(1+\min(n,\lfloor r\rfloor)).
+\]
+Each factor doubles at most twice in size when the radius doubles. The growth exponent changes across the two side scales.
+
+\fig{\begin{tikzpicture}[scale=.92]
+\draw[->] (0,0)--(8,0) node[below] {$\log r$};
+\draw[->] (0,0)--(0,5.5);
+\node[anchor=west] at (.1,5.35) {$\log |U|$};
+\draw[sea,very thick] (0,0)--(2,2.4)--(6,4.8)--(7.8,4.8);
+\draw[navy,dashed] (2,0) node[below]{$\log h$}--(2,2.4);
+\draw[navy,dashed] (6,0) node[below]{$\log n$}--(6,4.8);
+\node[rust] at (1.9,1) [right] {two free axes};
+\node[rust] at (4,4.45) {one free axis};
+\end{tikzpicture}}{Schematic log-volume plot. The two slopes have ratio two. The final plateau is the whole state space.}
+
+A lower estimate based on a uniform full-dimensional inscribed ball would deteriorate with $h/n$. The bounded multiplicity proof retains a fixed constant throughout.
+
+\chapter{A local variance bound}\label{old13}
+\section{An identity for ordered pairs}
+Fix $Q=Q(o,r)$, $r\ge1$, and write $v=|Q|$. Expanding both sides gives
+\[
+ \sum_{x\in Q}(f(x)-f_Q)^2
+ =\frac1{2v}\sum_{x,y\in Q}(f(x)-f(y))^2.
+\]
+The sum on the right is over ordered pairs. Set $q_0=\lceil 2Lr\rceil$ and invoke the tube lemma for each such pair. The resulting paths lie in $S=Q(o,A_0r)$ and have length at most $Tq_0$.
+
+For an unoriented edge $e$ let $N_i(e)$ count traversals, including repetitions, in block $i$ over all ordered pairs. We claim
+\[
+ N_i(e)\le C v.
+\]
+This estimate controls a path family rather than a single path. The key is that fixing just one endpoint of a path restricts the choice of the other endpoint to a bounded set. Which endpoint to fix changes at the halfway time.
+
+\section{Counting traversals}
+Let $z$ be one endpoint of $e$ and write $u=i/q_0$. If block $i$ uses $e$ then
+\[
+ \norm{(1-u)x+uy-z}\le W_0.
+\]
+For $u\le1/2$, fix $y$. The possible first endpoints satisfy
+\[
+ \left\|x-\frac{z-uy}{1-u}\right\|_\infty
+ \le 2W_0.
+\]
+There are at most $(4W_0+2)^m$ such integer vectors. There are $v$ choices for $y$. Each block can traverse the edge at most $T$ times. For $u>1/2$ fix $x$ instead and solve for $y$. It follows that
+\[
+ \sum_{i=0}^{q_0-1}N_i(e)\le q_0 T (4W_0+2)^m v.
+\]
+
+\fig{\begin{tikzpicture}[scale=.9]
+\fill[sea!15] (1,1) rectangle (2,2);
+\foreach \a in {1,1.25,1.5,1.75,2}
+\draw[sea] (1.5,\a)--(8,1.5);
+\fill[rust] (8,1.5) circle(3pt) node[right]{$y$};
+\draw[navy,dashed] (3.5,.5)--(3.5,2.5);
+\node at (1.5,.6) {$x$};
+\node at (3.5,2.9) {fixed block};
+\end{tikzpicture}}{At an early block the segment still retains at least half of a change in the first endpoint. A bounded target window permits a bounded set of starting points.}
+
+\section{Summing along paths}
+Let $\nabla_e f=f(u)-f(v)$ after giving each edge an arbitrary orientation. For the path $\eta_{xy}$, telescoping and Cauchy--Schwarz yield
+\[
+ (f(x)-f(y))^2\le Tq_0\sum_{e\in\eta_{xy}}|\nabla_e f|^2.
+\]
+An empty path contributes zero. Insert the traversal count in the pair identity to get
+\begin{align*}
+ \sum_Q|f-f_Q|^2
+ &\le \tfrac12 T^2 q_0^2 (4W_0+2)^m
+ \sum_{e\subset S}|\nabla_e f|^2\\
+ &\le C r^2\E_S(f).
+\end{align*}
+The second step uses $q_0\le(2L+1)r$ and the edge weight $1/(4s)$. Each of the two powers of $r$ has a different origin. One comes from the length of a path and one from the number of possible blocks at which an edge is used.
+
+The estimate already suffices on the entire graph. When $r=R$ the energy on the right is global and no enlargement needs to be tracked. To obtain the stated local theorem we next reduce the enlargement from $A_0$ to two.
+
+\section{Joining neighboring averages}
+Put $a=r/(4A_0)$. Suppose first $a\ge2$. Take a maximal subset of centers in $Q$ at pairwise distance greater than $a$. Balls $S_i$ of radius $a$ cover $Q$. Disjoint balls of radius $a/2$ lie in $2Q=Q(o,2r)$. Each has volume at least a fixed multiple of $v$, by doubling from $a/2$ to $2r$ at its center. Thus there are boundedly many centers.
+
+Link centers at distance at most $3a$. To see connectivity, take any shortest path from a center to $o$. It remains in $Q$. Map each of its vertices to a nearest center using a fixed tie rule. Consecutive images have distance at most $2a+1\le3a$. All paths terminate at the same image of $o$.
+
+For a link $i,j$, both $S_i,S_j$ lie in $U_i=Q(x_i,4a)$. The previous inequality at radius $4a$ uses edges within $Q(x_i,r)\subseteq2Q$. Jensen's inequality gives
+\begin{align*}
+ |f_{S_i}-f_{S_j}|^2
+ &\le \frac C v\sum_{U_i}|f-f_{U_i}|^2\\
+ &\le \frac{Cr^2}{v}\E_{2Q}(f).
+\end{align*}
+The constants depend on $A_0$ through a fixed number of doublings.
+
+\section{Completing the local estimate}
+Choose a reference center $x_1$. Chaining the last bound along a shortest path of links and using the bounded number of centers gives
+\[
+ |f_{S_i}-f_{S_1}|^2\le Cr^2\E_{2Q}(f)/v.
+\]
+Also $\sum_{S_i}|f-f_{S_i}|^2$ is no larger than the error around $f_{U_i}$, hence at most $Cr^2\E_{2Q}(f)$. Since $S_i\subseteq 2Q$, its size is at most $C_Vv$. Therefore
+\begin{align*}
+ \sum_Q |f-f_Q|^2
+ &\le \sum_i\sum_{S_i}|f-f_{S_1}|^2\\
+ &\le Cr^2\E_{2Q}(f).
+\end{align*}
+In the first line we used that the mean minimizes squared error.
+
+When $1\le r<8A_0$, the number of states in the ball is bounded by the number of integer points in a box of radius $8LA_0$. Join each state to $o$ by a shortest path inside $Q$. Cauchy--Schwarz and bounded edge multiplicity give the same bound around $f(o)$, hence around the mean. When $r<1$ the variance is zero.
+
+This proves Theorem~\ref{th:geo}. All preceding bounds hold without any global Markov basis condition beyond connectivity for the fiber being estimated.
+

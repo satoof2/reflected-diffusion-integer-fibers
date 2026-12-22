@@ -1,0 +1,55 @@
+\chapter{Affine margins and arithmetic periods}\label{period}
+\section{An integral shift along a ray}
+Suppose $b_L=Lb+c$ for fixed integer vectors, with nonempty finite fibers eventually. The recession cone $\{x\ge0:Ax=0\}$ is trivial. Indeed a nonzero rational vector there could be cleared to an integer direction giving infinitely many points, and any nontrivial rational polyhedral cone has such a vector. Consequently $|z|\le C|Az|$ for $z\ge0$ by compactness of the positive unit sphere.
+
+The real slope slice $P=\{x\ge0:Ax=b\}$ is nonempty by scaling and taking limits. It is a bounded rational polytope. Take a common denominator $q$ for its vertices. Adding $qv$ for any vertex $v$ maps $F_L$ into $F_{L+q}$. If a coordinate is positive at some vertex, its maximum grows at least linearly on every residue, by iteration from a fixed feasible size. If it vanishes throughout $P$, its maximum is bounded. To verify the latter assertion, maximize over the real slice at $L$. A maximizing vertex can be taken with independent support columns, since a dependence allows motion until one positive variable vanishes without decreasing the objective. Each possible support gives a fixed linear function of $Lb+c$ by a left inverse. On an unbounded sequence of feasible sizes its slope is feasible in $P$, so the coordinate has zero slope. There are only finitely many supports.
+
+\section{Stabilization}
+Every shift $qv$ vanishes on the bounded indices $H$. The projected sets therefore increase on each residue class and lie in a fixed finite box. They stabilize. The same shifts prove convergence of $F_L/L$ to $P$. Every limit point is feasible, and each vertex is approximated by repeated addition from a fixed seed in the residue. For a convex combination of vertices, allocate the available number of shifts in proportions approximating the coefficients to within a bounded integer rounding error. The resulting sum approximates the combination after division by $L$, uniformly over the simplex of coefficients.
+
+Choose base points tending after scaling to a common point of $P$ by that construction. For positive-dimensional $P$ and connected chains Theorem B gives a leading coefficient periodic with period dividing $q$. If $A$ is totally unimodular, each independent support can be solved using a nonsingular square minor with determinant $\pm1$, so $q=1$. The argument also works with a single integral nonnegative slope solution for stabilization of the bounded projection. In that case add it at each step. For a singleton slope body a different spatial scale may be needed.
+
+\section{Every period from four variables}
+Fix an integer $d\ge2$. Take
+\[
+ d(x+y)+u=L+d,\qquad u+v=d
+\]
+in nonnegative integers. The three directions are $B=(1,-1,0,0)$, $U=(-1,0,d,-d)$ and $B+U$. Write $L=dq+r$ with $0\le r<d$. Every state is
+\[
+ (0,q+1,r,d-r)+jB+a(B+U),
+ \qquad 0\le j\le q+1-a .
+\]
+Indeed $u=r+da$ and $x=j$. The label $a=0$ is always possible. The label $a=1$ occurs precisely for $r=0$. Horizontal paths connect every layer and $B+U$ joins the two layers at common columns. The scaled intrinsic interval has length $1/d$ on every residue.
+
+In these coordinates the increments are $(1,0),(-1,1),(0,1)$. The single-layer speed is $1/12$, and with two layers the extra unit of length on the lower layer affects no limiting proportion. The minimum of $2+t^2+(1-t)^2$ is $5/2$. Thus
+\[
+ \frac{T_L(\eps)}{L^2}=
+ \frac{H(\eps)}{d^2}
+ \begin{cases}
+ 48/5&d\mid L,\\
+ 12&d\nmid L
+ \end{cases}
+ +o(1).
+\]
+Any eventual period of these leading coefficients must take all large multiples of $d$ to multiples of $d$, hence be divisible by $d$. Two distinct values suffice for arbitrary minimal period. The example also shows why the number of possible coefficients need not equal the number of residues used in a proof of periodicity.
+\section{A missing wedge at the boundary}
+A different test keeps all interior labels and changes the end geometry. Take the nonnegative variables $(j,k,a,b,s)$ with
+\[
+ j+k=L-1,\qquad a+b=h-1,\qquad s=j-a .
+\]
+In the free coordinates $(j,a)$ the state space is $0\le a<h$, $a\le j<L$. Give each sign of $(1,0),(0,1),(1,1)$ probability $1/12$, with the other coordinates updated by the equations. Each point can move down to $a=0$ and then along the bottom, so the graph is connected. Suppose $h=o(L)$ and $1/h\to\rho$.
+
+The state count is $M=hL-h(h-1)/2$. The scaled interval in $j/L$ has length one, since the entire bottom row is present. In a complete column the cell problem is
+\[
+ \frac1{12h}\min_\phi\bigg[
+ h+\sum_{a<h-1}\{(\phi_{a+1}-\phi_a)^2+
+                  (1+\phi_{a+1}-\phi_a)^2\}\bigg].
+\]
+It is solved by $\phi_a=-a/2$ and has value $(3-1/h)/24$. If $\rho>0$, the integer width is eventually constant. If $\rho=0$, the diverging width gives the same limiting matrix by Chapter~\ref{flux}. Thus $D=(3-\rho)/24$ in the $j$ chart. The ambient projection may change $j/L$ by $O(h/L)$ because $s=j-a$. Continuity at positive times makes that change immaterial.
+
+Theorems B and C now identify the kernel uniformly over all pairs of starts and ends, even $(0,0)$ whose column contains a single point. At time $tL^2$ the limiting normalized density is
+\[
+ 1+2\sum_{l\ge1}e^{-D\pi^2 l^2t}
+              \cos(l\pi x)\cos(l\pi y).
+\]
+The threshold is $H(\eps)/D$. In this example a triangular set of $h(h-1)/2$ missing points leaves the leading constant unchanged from a rectangular strip of the same width. Applying the rectangular second-order estimate here would require a new bound on the errors at the slanted end.

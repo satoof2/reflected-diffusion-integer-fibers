@@ -1,0 +1,59 @@
+\chapter{Coordinates, clocks and normalizations}\label{clocks}
+\section{Notation used in the limit argument}
+The geometric estimates concern a single finite graph. The diffusion argument concerns an entire family. To avoid confusing the move list with a lattice basis, use the following correspondences when passing between them.
+
+\tab{\begin{tabular}{@{}p{.23\linewidth}p{.67\linewidth}@{}}
+\toprule
+Symbol&Meaning in the limit argument\\\midrule
+$F_L,M,\mu_L$&Fiber, number of states and uniform probability.\\
+$\cB,s,p$&One move per sign pair, list length and probability of one signed proposal.\\
+$L,V,K$&Spatial denominator, limiting span and translated body.\\
+$B,U$&Longitudinal lattice basis and its complement in the integer kernel.\\
+$j,a$&Longitudinal position and transverse label, before rescaling.\\
+$D,\nu_D$&Intrinsic body and normalized Lebesgue measure in the $j/L$ chart.\\
+$S,h,w$&Label set, its cardinality and one plus its maximum radius.\\
+$I,H$&Indices identically tight after scaling and indices of bounded unscaled maxima.\\
+$Y$&Joint set of values on $H$.\\
+$q_e,T_L^{\rm cell}$&Corrected increment and intrinsic matrix at finite width.\\
+$C$&Ambient effective matrix on $V$.\\
+\bottomrule\end{tabular}}{The set $H$ can be strictly smaller than $I$. A coordinate of maximum $\lfloor\sqrt L\rfloor$ belongs to $I$ and lies outside $H$.}
+
+\section{Counting directed proposals}
+Let $p_g$ be the probability of a fixed sign of $g$, equal for the two signs. For counting probability the identity is
+\begin{align*}
+ \langle f,(I-P)f\rangle_\mu
+ &=\frac1{2M}\sum_{x,y}P(x,y)(f(y)-f(x))^2\\
+ &=\frac1M\sum_{g\in\cB}p_g
+      \sum_{x:\,x,x+g\in F}(f(x+g)-f(x))^2 .
+\end{align*}
+In the first line $P(x,x)$ contains both forced holding and rejected proposals. Neither contributes a squared difference. In the second line there is a single representative of each undirected edge. With $p_g=1/(4s)$ the total signed attempt probability is $1/2$. If the same proposal is listed more than once, combine its weights before using a simple graph.
+
+A move with $g_H=0$ may contribute at every label. Its gradient term in the label coordinate vanishes but the term $\lambda^\top g$ remains. Deleting all loops of the label graph can therefore destroy the entire macroscopic form. In the full-dimensional case the graph has just one vertex and every surviving edge is such a loop.
+
+\section{What changes under a chart}
+Write a linear chart as $x=Bz$ and put $G=B^\top B$. A scalar function with intrinsic gradient $\xi$ has tangent gradient $BG^{-1}\xi$, since this is the unique vector in the span pairing with $Bv$ as $\xi^\top v$. If the intrinsic energy matrix is $T$, the ambient matrix $BTB^\top$ satisfies
+\[
+ (BG^{-1}\xi)^\top BTB^\top(BG^{-1}\xi)=\xi^\top T\xi .
+\]
+In particular an ambient scalar $D_0 I_V$ corresponds to intrinsic matrix $D_0G^{-1}$. A change of lattice basis to $BR$ replaces $T$ by $R^{-1}TR^{-\top}$. It leaves $C$ invariant. The volume Jacobian is constant, so no extra determinant multiplies the probability energy.
+
+For a $2\times2$ table with fixed margins the free-cell direction has four entries of magnitude one. Its Gram matrix is the scalar four. Hence unit Frobenius speed gives coefficient $1/4$ for the free cell. For the intrinsic position in a two-site particle chain the direction is $(1,-1)$ and its Gram matrix is two. Frobenius and free-coordinate speeds differ by a factor of two in that example.
+
+\section{Three different rescalings}
+Changing the denominator from $L$ to $aL$ divides the numerical time coefficient by $a^2$. Multiplying a continuous generator by $a$ divides the time by $a$. Replacing normalized volume by ordinary Lebesgue measure changes the density by the reciprocal volume and leaves the TV distance unchanged. These are separate transformations.
+
+\tab{\begin{tabular}{@{}lcc@{}}
+\toprule
+Family&Total&$T/n^2$ divided by $T/N^2$\\\midrule
+Triangle&$N=3n$&$9$\\
+Hexagon&$N=6n$&$36$\\
+Equal square&$N=kn$&$k^2$\\
+Binary design&$N=8n$&$64$\\
+\bottomrule\end{tabular}}{Here $n$ is the small row margin of the triangle, the common column margin divided by two in the hexagon, the common margin of the square, or half the design index.}
+
+A useful check on the time convention comes from a Poisson number of steps with mean $t$. Its transition operator is $e^{-t(I-P)}$, by summing the Poisson series. At the diffusive scale this gives the same limiting operator as the discrete walk. The probability of holding at the current site should not be removed by conditioning on a successful step. The latter produces a state-dependent clock and generally changes equilibrium.
+
+\section{Changing the accuracy}
+A comparison at $\eps=1/4$ on a fixed geometry uses the full heat profile. For very small $\eps$ the leading coefficient of $\log(1/\eps)$ is determined by the positive spectral gap. The two are related but have different units as reported in numerical tables. For example, in the interval of Chapter~\ref{old22} the scaled relaxation time is $4/\pi^2$ and the scaled quarter time is $4H(1/4)$. The first-mode coefficient in the distance is $2/\pi$, which already changes the level equation if only that mode is retained.
+
+A generator convention of $\Delta/2$ in place of $\Delta$ multiplies both continuous times by two. Using $L+1$ instead of $L$ for the number of lattice intervals leaves leading limits unchanged but introduces an error of relative order $L^{-1}$. Chapter~\ref{stripend} keeps this term in the error estimate.

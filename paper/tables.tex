@@ -1,0 +1,118 @@
+\chapter{Which bounds improve for two-row tables?}\label{tri}
+\para{The benchmark.}
+Take uniform nonnegative integer tables with all cells allowed. With probability $1/2$ hold. Otherwise choose a row pair, a column pair and a sign uniformly. Add one to opposite corners and subtract one from the other two, rejecting infeasible proposals. Count every attempt. Throughout this section $T$ is the worst-case total variation mixing time at accuracy $1/4$.
+
+For fixed dimensions, Diaconis and Saloff-Coste obtained the quadratic diameter scale, as recorded in \cite[Section 2.3]{ds} and discussed in \cite[Section 5]{cgy}. The width estimate in \cite{fib} gives the same order directly from the margins. The maximum cell range is $n$ in the triangular family and $n+m$ in the rectangular family. Since $1\le m\le n$, both ranges lie between $n$ and $2n$. Thus the benchmark is
+\[
+ c n^2\le T\le C n^2 .
+\]
+The constants can be chosen independently of the short margin in the second family. The refinements below concern the coefficient and, in one regime, the next term. A heat-bath update that resamples an entire rectangle uses a different clock.
+
+\para{A triangle with a numerical upper and lower bound.}
+Take row sums $(n,2n)$ and column sums $(n,n,n)$. The first row ranges over triples of nonnegative integers summing to $n$. Each ordered transfer between two of the three sites has probability $1/12$. Thus the same result applies to the discrete constant-rate three-site particle chain with this clock.
+
+Write $N=3n$ for the total count. The limiting coefficient satisfies
+\[
+ \boxed{\quad 0.071266462<\lim_{n\to\infty}\frac{T}{N^2}
+                        <0.071266463 .\quad}
+\]
+Equivalently, $0.641398158<T/n^2<0.641398167$ for all sufficiently large $n$. This assertion gives no numerical starting value of $n$.
+
+\para{What determines the two endpoints?}
+The first row divided by $n$ lies in an equilateral triangle of side $\sqrt 2$. At time scale $N^2$ its limiting generator is $(9/4)\Delta$. Reflection folds a flat torus onto this triangle. A vertex attains the worst distance because the positive deviation of the torus density from equilibrium is invariant under the folding group at that start.
+
+At the two displayed endpoints the computed distances minus $1/4$ are approximately $2.980\cdot10^{-9}$ and $-1.833\cdot10^{-9}$. The error budget is $1.70\cdot10^{-9}$ at each endpoint. The opposite signs locate the limiting mixing time. The calculation concerns the limiting heat kernel. It leaves open which states maximize the distance at each finite size.
+
+\chapter{A short column and the second term}\label{thin}
+Give a $2\times3$ table row sums $(n+m,2n)$ and column sums $(m,n,2n)$ with $1\le m\le n$. Its first row has the form
+\[
+ (a,j,n+m-a-j),\qquad 0\le a\le m,\quad 0\le j\le n.
+\]
+The six proposals are the two coordinate steps and the step $(1,-1)$, with both signs. The longitudinal coordinate $j$ has range $n$. The third entry ranges from zero at $(m,n)$ to $n+m$ at $(0,0)$. Each second-row entry is a fixed column sum minus its first-row partner, so the maximum range is exactly $n+m$. The quadratic bounds in Chapter~\ref{tri} cannot distinguish any of these widths.
+
+\para{The leading term.}
+Write $H=H(1/4)$ for the unit-interval time in Chapter 3. The cell problem on the $m+1$ layers gives speed $(3m+2)/(24(m+1))$ in the coordinate $j/n$. For $m=o(n)$ this yields
+\[
+ \frac{T}{n^2}=8H\left(1+\frac1{3m+2}\right)+o(1).
+\]
+For fixed $m$ the coefficient depends on the short column. For $m$ diverging, the displayed correction tends to zero, so an unspecified $o(1)$ error could conceal it.
+
+\para{A two-sided remainder estimate.}
+A separate estimate for this rectangular graph gives an absolute constant $C$ such that, uniformly for integers $1\le m\le n^{3/5}$,
+\[
+ \boxed{\displaystyle
+ \left|\frac{T}{n^2}-8H\left(1+\frac1{3m+2}\right)\right|
+ \le C\left(\frac1n+\left(\frac{m+1}{n+1}\right)^{3/2}\right).}
+\]
+In particular, for $m\to\infty$ with $m=o(n^{3/5})$,
+\[
+ T=8Hn^2+\frac{8H}{3}\frac{n^2}{m}+o(n^2/m).
+\]
+The rate uses cancellation in the endpoint errors of the corrected walk. The qualitative convergence in Theorem B alone would leave the second term undetermined.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Short margin & Consequence for $T$ at accuracy $1/4$\\
+\midrule
+$m=1$ & $(48/5)Hn^2+O(n)$\\
+$m=\lfloor\sqrt n\rfloor$ & $8Hn^2+(8H/3)n^{3/2}+O(n^{5/4})$\\
+$m=\lfloor n^{3/4}\rfloor$ & $8Hn^2+o(n^2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row illustrates the limit of the estimate. At larger widths the leading term still follows from the diffusion limit, while the error control above no longer resolves the correction.
+
+\chapter{The cost of adding a margin}\label{birkapp}
+For a fixed table size with no structural zeros, choose a pair of rows, a pair of columns and one of the two signs uniformly after the holding step. Add one to opposite corners and subtract one from the others. The underlying moves are the rectangle switches in \cite{ds}. The uniform target weights tables equally, even when their entries have very different magnitudes.
+
+Suppose the row and column sums divided by $L$ have positive limits on $r$ rows and $s$ columns, with $r,s\ge2$. All remaining margins are constant or diverge more slowly than $L$. The surviving block has a transportation polytope as its limit. The quadratic form in Theorem A is invariant under permutations of the surviving rows and columns. The original margins need not have those symmetries. The result on the space of matrices with zero row and column sums is a scalar multiple of the identity in the Frobenius metric.
+
+\para{An extra row and column of sum one.}
+For a $k\times k$ block with every margin equal to $L$, the limiting domain is the Birkhoff polytope. In the normalization of \cite{birk}, the unaugmented walk has speed $D_0=1/(k-1)^2$. Append one row and one column with sum one. Their intersection either contains the unit or is empty, in which case the two units have $k^2$ possible pairs of locations. The correction on these $k^2+1$ configurations gives
+\[
+ D_1=\frac{2k^2+5}{(k+1)^2(2k^2+1)}.
+\]
+For fixed $k\ge3$ and fixed $0<\eps<1$, the limiting domain and its heat mixing time are common to the two chains. The ratio therefore follows without locating the worst starting table.
+\[
+ \lim_{L\to\infty}\frac{T_{L,1}(\eps)}{T_{L,0}(\eps)}
+ =\frac{D_0}{D_1}
+ =\left(\frac{k+1}{k-1}\right)^2\frac{2k^2+1}{2k^2+5}.
+\]
+For $k=3$ this is $76/23$. The added margins carry a vanishing fraction of the mass, yet the augmented walk makes many proposals involving them. A rejected proposal consumes just as much time as a successful exchange.
+
+\para{Scope.}
+This comparison holds with $k$ fixed as $L$ grows. An estimate uniform in $k$ would be needed for a simultaneous limit. A second distinction concerns arithmetic. Ordinary transportation constraints are totally unimodular. For affine integer margins, adding an integral table with the prescribed slopes preserves every bounded cell. The bounded projection then stabilizes. The parity effect of Chapter 1 requires different constraints or a more general dependence on size.
+
+\chapter{A lower bound when the dimension grows}\label{diag}
+The fixed-dimensional estimates leave open how long an initially concentrated table can keep most of its mass on the diagonal. For a square table with $k$ margins equal to $k$ on either side, the diagonal obstruction in \cite{birk} gives a lower bound of order $k^3\log k$. We extend the same statistic to additional rows and columns and retain the probability of an individual signed proposal.
+
+\para{A finite-size bound.}
+Let an $R\times S$ table contain $k$ rows and $k$ columns of sum $k$. On each side the remaining margins have total $B$. Start with $kI_k$ in the distinguished block and put the remaining mass in the opposite block. Set
+\[
+ p=\frac{1}{R(R-1)S(S-1)} .
+\]
+For the worst TV distance after $j$ proposals we obtain
+\[
+ \boxed{\displaystyle d_{\rm TV}(j)\ge
+ 1-\frac{2}{k}-\frac{2(k+B)}{k^2}\big[(1+pk)^j-1\big].}
+\]
+The bound is useful while few entries outside the initial diagonal have become positive. For fixed accuracy $0<\eps<1-2/k$ it gives
+\[
+ T(\eps)\ge
+ \frac{\log\!\left(1+(1-\eps-2/k)k^2/[2(k+B)]\right)}
+ {\log(1+pk)} .
+\]
+For $R=S=k$ this recovers the earlier logarithmic obstruction. If $R/k\to r$, $S/k\to s$ with finite limits and $B=O(k^{2-\eta})$, $0<\eta\le1$, it gives
+\[
+ \liminf_{k\to\infty}\frac{T(\eps)}{k^3\log k}\ge \eta r^2s^2 .
+\]
+
+\para{The order of the limits matters.}
+Add $k$ rows and $k$ columns of sum $\lfloor\sqrt L\rfloor$ to a $k\times k$ block of margins $L$. At fixed $k$ all $2k$ margins on either side diverge. The isotropic speed is $1/(2k-1)^2$. Combining Theorem B with $k\tau_k^*(\eps)\to1/2$ for the standard Birkhoff heat flow \cite{birk} gives
+\[
+ \lim_{k\to\infty}\lim_{L\to\infty}\frac{T(\eps)}{kL^2}=2 .
+\]
+Along $L=k$, the finite-size bound instead gives a liminf of at least $8$ on the scale $k^3\log k$, since $r=s=2$ and $\eta=1/2$. A matching upper bound in this simultaneous regime remains open here.
+

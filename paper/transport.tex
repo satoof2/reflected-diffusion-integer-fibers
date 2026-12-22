@@ -1,0 +1,68 @@
+\chapter{Thin rows and columns}\label{transport}
+\section{The limiting face}
+Use $r,s$ for the numbers of rows and columns of order $L$. The other margins are $o(L)$, either fixed or tending to infinity. Let $M,N$ count all diverging rows and columns, respectively. Thus $M\ge r$ and $N\ge s$. Let $R,S$ count all rows and columns, and write $p=1/[R(R-1)S(S-1)]$. The symbol $N$ in this chapter counts columns only.
+
+The total mass outside the $r\times s$ block is $o(L)$, so all limits lie in the transportation polytope of the limiting margins on this block. For the converse fix any feasible completion outside the block from a table of the given size. Subtract the entries there from the prescribed margins. The remaining margins have the same scaled limits. Given a strictly positive target, round the first $(r-1)(s-1)$ entries of its multiple by $L$, then fill the last row and column by subtraction. Each entry differs from the scaled target by $o(L)$ and is eventually nonnegative. A strictly positive target exists by multiplying row and column margins and dividing by the total. Interpolation supplies all boundary points. A finite net yields Hausdorff convergence.
+
+The tangent space $V$ consists of matrices supported in that block with zero row and column sums. Each cell maximum is the smaller of its two margins by Chapter~\ref{old19}. Thus $H$ consists of cells touching at least one bounded margin. Its joint projection $Y$ is eventually all configurations on $H$ obeying the bounded margins. Indeed each removes at most a fixed amount from any diverging margin. The residual margins are nonnegative for large $L$ with equal totals. The label matching construction fills the free block. This proves both inclusion and attainment without treating the separate cells as independent.
+
+\section{Why unequal margins still give a scalar}
+For $A\in V$ apply Theorem A in the Frobenius inner product, with optimization variables $(\lambda,f)$. The quadratic minimum is invariant under permutations of the $r$ surviving rows and $s$ surviving columns separately. In fact the edge test only refers to $Y$, and the permutations preserve that set and the proposal list up to orientation. They need not preserve the limiting margins themselves.
+
+Choose the minimizer linearly in $A$ by solving the least squares problem on the orthogonal complement of its nullspace. More explicitly write $\lambda=A+v$ with $v\in V^\perp$, and take the minimum-norm preimage of the projected negative data under the fixed linear map in $(v,f)$. For a permutation $g$ replace this solution map $S$ by $g^{-1}S(gA)$ and average over $g$. Convexity and invariance give an equivariant linear minimizer.
+
+Average over the surviving row permutations. The average of the input is zero by the column sums of $A$. The average of the matrix output is therefore zero as well. Outside these rows the output is unchanged by the averaging, hence zero. The sum on the surviving rows vanishes in each column. The column argument similarly gives support on the block and zero row sums. Thus $\lambda\in V$ and the constraint forces $\lambda=A$. The argument averages maps acting on transformed inputs, which is essential when $A$ itself has no symmetry.
+
+To see scalarity, extend the quadratic form to all block matrices by orthogonal projection onto $V$. Its bilinear coefficients depend only on equality of the two row indices and equality of the two column indices. For $A\in V$ the sums of ordered products over the four classes, beginning with identical cells, are
+\[
+ \|A\|_F^2,\quad -\|A\|_F^2,\quad -\|A\|_F^2,\quad \|A\|_F^2.
+\]
+The zero sums give the middle two identities, and the total is zero. The form thus equals $D\|A\|_F^2$ for one scalar $D$. In upper-left coordinates the matrix is
+\[
+ D(I_{r-1}-\one\one^\top/r)\otimes
+   (I_{s-1}-\one\one^\top/s),
+\]
+since projection of a zero-extended test removes row and column means. For $r=s=2$ the single cell coefficient is $D/4$.
+
+\section{Free rectangles}
+Extend a unit test $A$ by zero to the free block. A vector $v$ of length $l$ satisfies
+\[
+ \sum_{i<j}(v_i-v_j)^2=l\sum_i v_i^2-(\sum_i v_i)^2 .
+\]
+Apply this once to row differences and once to columns. The sum of squared pairings with all free rectangle representatives is $MN$. These types are loops at every label. When all margins diverge we have $D=pMN$. This includes a collection of widths that diverge arbitrarily slowly. With no extra rows or columns the expression becomes $1/((r-1)(s-1))$.
+
+\chapter{A unit margin on each side}\label{unit}
+\section{The uncorrected sum}
+Add one bounded row and one bounded column, each of sum one. Write $K=MN$ in this calculation and $Z=K+1$. The central label $*$ has a unit in the intersection. Each remaining label $(i,j)$ has the bounded column's unit in free row $i$ and the bounded row's unit in free column $j$.
+
+For each directed move $m$ possible at a label put $d_m=\langle A,m\rangle$. We count one orientation per edge, dividing the sum of squared pairings by $Z$. The free contributions give $K$. A rectangle using only the bounded row changes its unit from one free column to another. For a fixed free row the pairing is the difference of the corresponding entries of $A$. For each unordered column pair there are $M$ choices for the location of the bounded column's unit. Summing the squared differences gives $MN/Z$. Transposition gives $MN/Z$ for rectangles using only the bounded column. Finally each rectangle involving both bounded indices links $*$ to $(i,j)$ with squared pairing $A_{ij}^2$. Together these give $1/Z$. Before minimization the coefficient divided by $p$ is therefore
+\[
+ K+(2K+1)/Z .
+\]
+
+\section{The graph equation}
+Let $Gf(y)=\sum_m(f(y)-f(y+m_H))$ over all allowed oriented moves. Let $q(y)=\sum_m d_m$ over the same moves. Free pairs cancel and rectangles using just one bounded margin sum to zero by the row and column conditions on $A$. A move from $(i,j)$ to $*$ increases the free cell $(i,j)$. Thus $q(i,j)=A_{ij}$ and $q(*)=0$. Its squared norm for counting measure is one.
+
+Changing the free row index to a specified different index is possible in $N$ ways, and changing the column index in $M$ ways. There is one link to $*$. Since the sums along each index of $q$ vanish,
+\[
+ (Gq)(i,j)=NMq(i,j)+MNq(i,j)+q(i,j).
+\]
+At the center the same eigenvalue equation holds since the sum of all entries is zero. Expanding the squares over one orientation per edge gives correction
+\[
+ Z^{-1}\{f^\top Gf-2q^\top f\}.
+\]
+The normal equation is $Gf=q$, solved by $f=q/(2K+1)$. The minimized speed becomes
+\[
+ D=p\left(K+\frac{2K+1}{K+1}
+           -\frac1{(K+1)(2K+1)}\right)
+   =p\frac{K(2K+5)}{2K+1}.
+\]
+The subtraction is strictly positive. Treating the labels as independently resampled at each step would miss this correction.
+
+\section{Ratios on a common body}
+For the equal-margin square put $M=N=k$. Then $p=1/(k^2(k+1)^2)$ and the preceding expression is $D_1$ of Chapter~\ref{birkapp}. Before augmentation $D_0=1/(k-1)^2$. Since multiplying a generator by a scalar divides all its threshold times by that scalar, the ratio is $D_0/D_1$. At $k=3$ this gives $4\cdot19/23=76/23$.
+
+For the triangular first row the unaugmented block has $D_0=1/2$ in the full table metric. Adding the two unit margins gives $K=6$, $p=1/72$ and $D=17/156$. The ratio is $78/17$. Add in addition one row and column of sum $\lfloor\sqrt L\rfloor$. The free dimensions become $3,4$ with $p=1/240$, so $K=12$ and $D=29/500$. This gives $250/29$. The common body need not be identified with a unit-side triangle for these ratios. The factors apply at every fixed accuracy and also to the relaxation times.
+
+\section{Comparing the two orders of limits}
+In the example with $k$ extra margins of size $\lfloor\sqrt L\rfloor$ on each side, all margins diverge when $k$ is fixed. The coefficient is $1/(2k-1)^2$. Thus the limit of $T/(kL^2)$ at fixed $k$ equals $(2k-1)^2\tau_k^*(\eps)/k$. The square heat estimate proved below gives the subsequent limit two. The final chapter of Part II proves the finite-size obstruction on the diagonal $L=k$. Both arguments retain the full proposal denominator.

@@ -1,0 +1,313 @@
+\chapter{Two-way tables}\label{old5}
+\section{The margin formula}
+Let $I,J\ge2$ be fixed. Nonnegative integer margins $r_i,c_j$ have common total $N$. Write $r_*=\max_i r_i$ and $c_*=\max_j c_j$. Each proposal adds the signed rectangle
+\[
+ (e_i-e_k)(e_j-e_l)^\top,\quad i<k,\ j<l,
+\]
+to the current table. The two pairs are chosen uniformly and independently. All $IJ$ cells are available.
+
+For fixed dimensions and positive margins, Diaconis and Saloff-Coste already obtained a quadratic time scale in the switch-graph diameter, as recorded in Section 2.3 of \cite{ds}. The cell ranges also have a classical description through the Fr\'echet bounds surveyed by Fienberg \cite{fienberg}. Combining these facts with the elementary distance comparison in Chapter~\ref{old19} gives the following useful way to read the time scale directly from the margins.
+
+\begin{corollary}\label{co:two}
+For the uniform unit-switch walk the maximum coordinate width is
+\[
+ W=\min\{r_*,c_*,N-r_*,N-c_*\}.
+\]
+On every nontrivial fiber,
+\[
+ \mix(1/4)\asymp_{I,J} W^2.
+\]
+\end{corollary}
+
+Theorem~\ref{th:main} gives the same order directly and allows zero margins. For the triangular and hexagonal examples below, the quadratic order is already covered by the earlier table theorem. The formula is especially useful when the margins are so uneven that estimating the width by the total loses powers of the parameter.
+
+\section{A large forced cell}
+Consider identical row and column margins $(H,n,n)$ with $H\ge2n$. The upper left entry lies in $[H-2n,H]$. The rest of the row and column can absorb at most $2n$ units. Increasing $H$ further translates the fiber without changing the proposals.
+
+\fig{\begin{tikzpicture}[scale=.92]
+\foreach \i in {0,1,2}\foreach \j in {0,1,2}{
+\fill[sea!9] (\i*1.9,-\j) rectangle ++(1.85,-.95);
+\node at (\i*1.9+.925,-\j-.48) {$[0,n]$};}
+\fill[rust!18] (0,0) rectangle (1.85,-.95);
+\node at (.925,-.48) {$\scriptstyle[H-2n,H]$};
+\foreach \i/\a in {0/H,1/n,2/n}{
+\node at (\i*1.9+.925,.45) {$\a$};
+\node at (6.15,-\i-.48) {$\a$};}
+\end{tikzpicture}}{Cellwise ranges for a large first margin. The endpoints in different cells need not occur together. The width is $2n$.}
+
+\tab{\begin{tabular}{lll}\toprule
+$H$ & total & time as a function of total\\\midrule
+$2n$ &$4n$ &$\Theta(N^2)$\\
+$n^2$ &$n^2+2n$ &$\Theta(N)$\\
+$n^3$ &$n^3+2n$ &$\Theta(N^{2/3})$\\
+$n^6$ &$n^6+2n$ &$\Theta(N^{1/3})$\\
+\bottomrule\end{tabular}}{In every row the time as a function of $n$ is $\Theta(n^2)$.}
+
+\section{The triangular fiber}
+For margins $(n,2n)$ and $(n,n,n)$ the first row is a weak composition of $n$ into three parts. The second row is then determined. Each move transfers a unit between two parts. In ordinary coordinates $(x,y)$ for the first two parts, the directions are
+\[
+ (1,0),\quad(0,1),\quad(1,-1).
+\]
+The embedding below uses axes at sixty degrees to show the symmetry of the three transfers.
+
+\fig{\begin{tikzpicture}[scale=.74]
+\foreach \i in {0,...,8}\foreach \j in {0,...,8}{
+\ifnum\numexpr\i+\j<9
+\coordinate (u) at ({\i+.5*\j},{.866*\j});
+\ifnum\numexpr\i+\j<8
+\draw[sea!40] (u)--++(1,0)--++(-.5,.866)--cycle;
+\fi
+\fill[navy] (u) circle(1.7pt);
+\fi}
+\draw[rust,very thick,<->] (0,-.32)--(8,-.32) node[midway,below] {$n$};
+\node[above] at (4,6.98) {$(0,8,0)$};
+\end{tikzpicture}}{The graph for $n=8$. Each point has six signed proposals before the feasibility check. The boundary creates holding probabilities.}
+
+There are $(n+1)(n+2)/2$ states. The time is of order the number of states. The theorem does not identify the worst vertex or a leading constant.
+
+\section{The hexagonal fiber}
+With margins $(3n,3n)$ and $(2n,2n,2n)$ the first row is a composition of $3n$ with each entry at most $2n$. Subtracting $n$ in each coordinate places the center at zero. The graph is the triangular lattice clipped at the six inequalities
+\[
+ |x|\le n,\qquad |y|\le n,\qquad |x+y|\le n.
+\]
+
+\fig{\begin{tikzpicture}[scale=.72]
+\foreach \i in {-4,...,4}\foreach \j in {-4,...,4}{
+\pgfmathtruncatemacro{\ok}{abs(\i+\j)}
+\ifnum\ok<5
+\fill[sea] ({\i+.5*\j},{.866*\j}) circle(2pt);
+\fi}
+\draw[navy,thick] (4,0)--(2,3.464)--(-2,3.464)--(-4,0)--(-2,-3.464)--(2,-3.464)--cycle;
+\draw[rust,very thick,<->] (-4,0)--(4,0);
+\node[fill=white,inner sep=2pt] at (0,0) {$2n$};
+\end{tikzpicture}}{A balanced two-row table with $n=4$. One coordinate changes by eight between the two marked extremes.}
+
+There are $6j$ points on the shell of radius $j>0$ in these lattice coordinates. The state count is $1+3n(n+1)$. The maximum coordinate width is $2n$ and the total is $6n$. The same order theorem covers both the triangle and the hexagon without requiring their heat kernels.
+
+\section{Forbidden cells}
+In a table with structural zeros, let $E$ be the fixed set of allowed cells. View it as the edge set of a bipartite graph. A simple even cycle carries two alternating sign patterns. The list containing one orientation of every simple cycle suffices. For the complete graph, four-cycles already suffice.
+
+Rapallo \cite{rapallo} used elimination to construct Markov bases in the presence of structural zeros. For a fixed support we take the full cycle list, which may contain redundant moves. The added conclusion from Theorem~\ref{th:main} is a time estimate for this list. The square of the largest feasible cell range gives the order of the mixing time, even as the margins vary. The support can reduce that range, so the unrestricted four-term formula need no longer apply. Chapter~\ref{old21} gives a residual network calculation for the restricted ranges.
+
+\fig{\begin{tikzpicture}[scale=1.05]
+\foreach \i in {1,2,3}{
+\node[circle,fill=navy,text=white] (a\i) at (0,-1.5*\i) {$r_\i$};
+\node[circle,fill=sea,text=white] (b\i) at (5,-1.5*\i) {$c_\i$};}
+\foreach \i in {1,2,3}\draw[navy,very thick] (a\i)--(b\i);
+\draw[rust,dashed,very thick] (a1)--(b2) (a2)--(b3) (a3)--(b1);
+\end{tikzpicture}}{No rectangle is available. The solid and dashed edges alternate around a six-cycle. A single move of degree three connects the fiber. Crossings in the drawing are not vertices.}
+
+If all six margins here equal $n$, every solid edge has value $j$ and every dashed edge has value $n-j$. The allowed cycle gives a path of length $n$. Retaining only rectangles would leave every state isolated. The proof for general supports is given with integer flows.
+
+\chapter{Higher-order tables}\label{old6}
+\section{Three one-way margins}
+An $I\times J\times K$ array has one-way margins
+\[
+ a_i=x_{i++},\quad b_j=x_{+j+},\quad c_k=x_{++k}.
+\]
+The plus symbol means summation. All three vectors have total $N$. A move can exchange one of the labels between two observations. Moves producing zero change are omitted and identical directions are counted once.
+
+The endpoints in the next display are the classical multiway Fr\'echet bounds for one-dimensional margins \cite{fienberg}. In the language of graphical models, mutual independence has an edgeless, hence decomposable, graph. Dobra \cite{dobra} established the sufficiency of primitive swaps for decomposable graphical models. Here we specify a single-label exchange list and use the largest of the classical cell ranges to quantify the number of proposals needed for uniform sampling.
+
+\begin{corollary}\label{co:three}
+For fixed dimensions and all cells available define
+\begin{align*}
+ U_{ijk}&=\min(a_i,b_j,c_k),\\
+ L_{ijk}&=(a_i+b_j+c_k-2N)_+,\\
+ W&=\max_{ijk}(U_{ijk}-L_{ijk}).
+\end{align*}
+The exchange walk has mixing time $\Theta(W^2)$ at fixed precision on nontrivial fibers.
+\end{corollary}
+
+A fixed list of exchanges between types is important. If one instead samples a pair of labeled observations from the current table, the proposal probabilities depend on the counts. The uniform law on assignments of labels induces multinomial weights on tables. The same feasible set can thus define distinct sampling questions.
+
+\section{The effect of repeated exchanges}
+Suppose each margin divided by the total tends to a positive limit. Write $a,b,c$ for the three dimensions and $s$ for the number of distinct unsigned exchanges. The limiting coefficient in the Frobenius metric on the contrast space for the first two factors is $ab(2c-1)/(4s)$, with the analogous values on the other pairs. On the three-factor interaction it is $(3abc-ab-ac-bc)/(4s)$. In a binary cube all four dimensions have speed $1/4$. Drawing instead from the three lists of flattened rectangles with duplicates gives speeds $2/9$ and $1/3$ on the pair and triple interactions. Chapter~\ref{threeop} gives the count and the proof.
+
+\section{One example with rare labels}
+Let each axis have two categories with counts $(H,n)$, $H\ge2n$. Here $N=H+n$. The common cell with three large labels has range
+\[
+ [H-2n,H].
+\]
+The largest coordinate width in this example is $D=2n$.
+
+\fig{\begin{tikzpicture}[x=.76cm,y=.74cm]
+\foreach \j/\a in {0/A,1/B,2/C}{
+\node[left] at (0,-\j) {$\a$};
+\draw[sea,thick] (0,-\j-.23) rectangle (10,-\j+.23);
+\fill[rust!65] (2*\j,-\j-.21) rectangle ++(2,.42);}
+\draw[navy,thick] (6,-2.6)--(6,-3)--(10,-3)--(10,-2.6);
+\node at (8,-3.45) {common};
+\end{tikzpicture}}{Ten labeled positions with two rare labels on each axis. Placing their complements in disjoint blocks leaves four positions with three common labels. Aligning the blocks would leave eight.}
+
+Every nonnegative integer array corresponds to some labeling of the positions. We use this representation to prove attainability and connectivity. No random labeling is used in the Markov kernel.
+
+\section{Three two-way margins}
+For the no-three-factor-interaction configuration the constraints are
+\[
+ x_{ij+}=a_{ij},\quad x_{i+k}=b_{ik},\quad
+ x_{+jk}=c_{jk}.
+\]
+The elementary label swaps above can disturb these margins. One must use a connecting list for this new matrix. The Graver construction in Chapter~\ref{old10} is one general choice. Computationally smaller bases can be substituted whenever their connectivity is known.
+
+Aoki and Takemura \cite{at} studied minimal connecting moves for $3\times3\times K$ tables with fixed two-dimensional margins. Their work addresses the choice of moves for conditional testing. Our time estimate can be applied once the moves are chosen. For example, take a fixed connecting basis for $3\times3\times4$ tables and select its signed moves uniformly. With a uniform target, the walk takes order $D^2$ proposals across arbitrary feasible margins. The dilation in the table below specializes this estimate to order $N^2$. The distinction between the uniform and conditional laws is important here.
+
+For a dilation with a strictly positive real solution, the dimension is $(I-1)(J-1)(K-1)$. In the table below $N$ is the dilation factor, so total count is a fixed multiple of $N$.
+
+\tab{\begin{tabular}{lrrr}\toprule
+Shape&dimension&states&steps\\\midrule
+$2\times2\times2$&1&$\Theta(N)$&$\Theta(N^2)$\\
+$2\times3\times3$&4&$\Theta(N^4)$&$\Theta(N^2)$\\
+$3\times3\times3$&8&$\Theta(N^8)$&$\Theta(N^2)$\\
+$3\times3\times4$&12&$\Theta(N^{12})$&$\Theta(N^2)$\\
+$4\times4\times4$&27&$\Theta(N^{27})$&$\Theta(N^2)$\\
+\bottomrule\end{tabular}}{The width grows linearly in each row. Constants in the last column can change with shape and move set.}
+
+At arbitrary margins one can compute each coordinate range by a pair of integer programs. Feasibility of a real table alone is insufficient for this procedure.
+
+\section{Hierarchical specifications}
+Let $\mathcal I$ be a fixed Cartesian product of finite level sets. For a family $\mathcal H$ of subsets of factors, retain the marginal table on each $H\in\mathcal H$. Every retained cell is a sum of a fixed subset of the original cells. Stacking their indicators gives an integer matrix. Including one complete marginal fixes the total.
+
+The algebraic criterion of Diaconis and Sturmfels \cite{ds}, Theorem 3.1, characterizes move lists that connect every fiber by generation of the associated toric ideal. In decomposable graphical models, the swap construction in \cite{dobra} makes this criterion concrete. The following consequence concerns a different choice faced by a sampler. If several fixed lists are available, how much can their mixing times differ as the same margins are scaled up?
+
+\begin{corollary}
+For a fixed hierarchical specification and fixed levels, every fixed Markov basis on a feasible dilation of a bounded positive-dimensional slice gives uniform mixing in $\Theta(N^2)$ proposals at threshold $1/4$.
+\end{corollary}
+
+The statement covers decomposable and nondecomposable specifications equally. Their difference matters in constructing or storing a move set. The proof allows constants depending on that choice.
+
+For independent observations with Poisson cell counts, conditioning on sufficient statistics in the corresponding log-linear model typically yields
+\[
+ \pi_{\rm cond}(x)\propto\prod_{i\in\mathcal I}(x_i!)^{-1}.
+\]
+This measure can concentrate in a small fraction of the feasible set. The width of the full fiber need not be the scale of its fluctuations. A conditional test using these weights requires a different mixing analysis.
+
+\chapter{Balanced binary designs}\label{old7}
+\section{What is sampled}
+A row is a vector $s\in\{-1,1\}^k$. A design with repetitions has a nonnegative integer count $x_s$ for each pattern. We distinguish the factors and the two labels, and ignore row ordering. The uniform distribution gives equal weight to feasible count vectors.
+
+Strength two means that each pair of columns exhibits all four sign pairs equally often. With $N=4\lambda$ rows, the constraints in contrast coding are
+\[
+ \sum_s x_s=N,\qquad \sum_s s_i x_s=0,
+ \qquad \sum_s s_i s_j x_s=0\quad(i<j).
+\]
+They are equivalent to the usual count formulation by expanding $(1+a s_i)(1+b s_j)/4$.
+
+The rows of this constraint matrix are orthogonal under ordinary summation over signs. Hence the free dimension is
+\[
+ q=2^k-1-k-\binom k2.
+\]
+For $k\ge3$ the uniform real design is positive and the three-factor contrast is a nonzero free direction. By dilation, the mixing time is of order $N^2$ along feasible sizes, for every fixed list connecting these fibers.
+
+Fontana and Rapallo \cite{fr} study the construction of orthogonal arrays by taking unions of smaller arrays, using Hilbert bases for the count vectors. Unions add their run counts. In the walk considered here, each transition keeps the run count fixed. This requires moves between designs of equal size. The quadratic time estimate applies as soon as such a list connects the balanced fibers.
+
+\section{Why the four-factor case is useful}
+A universal basis for the binary complete graph on four factors is described by Develin and Sullivant \cite{dev}. Their list has twenty degree-four moves and forty degree-six moves. Our target margins are balanced at every size. The twenty quartic directions are already present in that basis. The assertion below concerns their sufficiency on this restricted family and the time needed when these directions alone are used. It leaves the all-margin basis unchanged.
+
+\begin{theorem}[Balanced four-factor fibers]\label{th:oa}
+For four factors the balanced fiber is nonempty for every integer $\lambda\ge2$ and is empty for $\lambda=1$. Twenty quartic directions suffice for all the nonempty balanced fibers. In the original count coordinates,
+\[
+ D=\left\lfloor\frac{2\lambda}{3}\right\rfloor.
+\]
+The half-lazy walk with these directions therefore mixes in $\Theta(\lambda^2)$ proposals at fixed precision.
+\end{theorem}
+
+The directions are described by five contrasts. Up to sign they are the images of $e_i+e_j$ and $e_i-e_j$ in five dimensions, $i<j$. A proof of connectivity must respect both parity and the nonnegative boundary. We give the reduction algorithm in Chapter~\ref{old20}.
+
+\tab{\begin{tabular}{rrrr}\toprule
+Factors&dimension&directions used&width\\\midrule
+2&0&0&0\\
+3&1&1&$\lambda$\\
+4&5&20&$\lfloor 2\lambda/3\rfloor$\\
+\bottomrule\end{tabular}}{The listed directions suffice for balanced fibers. The statement does not address minimality of the last list.}
+
+\section{An eight-run check}
+For $k=3$ partition the eight patterns according to the sign of $s_1s_2s_3$. All four cells in one group have value $j$, and all four in the other have value $\lambda-j$. At $N=8$ the complete fiber can be displayed in three rows.
+
+\tab{\begin{tabular}{cccc}\toprule
+$j$&positive group&negative group&support\\\midrule
+0&0,0,0,0&2,2,2,2&4\\
+1&1,1,1,1&1,1,1,1&8\\
+2&2,2,2,2&0,0,0,0&4\\
+\bottomrule\end{tabular}}{All three count vectors receive probability $1/3$. A uniform ordering of labeled runs would weight the middle vector more heavily.}
+
+
+At four factors there are five missing characters. Their columns take sixteen sign patterns of length five. This explains why the free coordinates in Theorem~\ref{th:oa} have a parity constraint and why moves changing two coordinates at once are convenient.
+
+\chapter{Flows and integer programs}\label{old8}
+\section{A capacitated network}
+Let $G$ be a fixed finite loopless directed graph with labeled arcs. Permit parallel arcs. Given integer supplies $b_v$ and bounds $l_e\le u_e$, a feasible flow satisfies
+\[
+ \sum_{e\text{ out of }v}x_e-\sum_{e\text{ into }v}x_e=b_v,
+ \qquad l_e\le x_e\le u_e.
+\]
+We assume integer feasibility. Set $w_e$ equal to the range of the flow on arc $e$ over the feasible integer solutions.
+
+The max-flow min-cut theorem of Ford and Fulkerson \cite{ff} supplies the optimization tool for finding these extrema. Differences of feasible flows are circulations, and cycle decomposition supplies the connecting moves. Here the two classical constructions have complementary roles. The cuts determine the width, while the cycles specify the walk whose uniform mixing time is controlled by that width.
+
+\begin{corollary}\label{co:flow}
+Use every simple cycle of the underlying multigraph, assigning signs by traversal relative to the chosen orientations. Include cycles of two parallel arcs. For the fixed uniform signed proposal list on a nontrivial fiber,
+\[
+ \mix(1/4)\asymp_G (\max_e w_e)^2.
+\]
+The constants are independent of all capacities, lower bounds and supplies.
+\end{corollary}
+
+Only the ranges on the feasible set matter. An edge can have enormous capacity and zero width. The optimization needed to determine the widths reduces to ordinary residual network flow. Chapter~\ref{old21} gives a formula with a cut certificate.
+
+\section{A bridge and two routes}
+Consider arcs from $s$ to $a,b$, from $a,b$ to $t$, and a final bridge from $t$ to $z$. Send $H$ units from $s$ to $z$. All lower bounds vanish. Let the capacities of the upper route be $p$ and those of the lower route $q$. Give the bridge capacity $U\ge H$.
+
+\fig{\begin{tikzpicture}[scale=1.1]
+\foreach \i/\x/\y in {s/0/0,a/2/1.3,b/2/-1.3,t/4/0,z/6/0}
+\node[circle,draw=navy,minimum size=7mm] (\i) at (\x,\y) {$\i$};
+\draw[->,thick,sea] (s)--node[above]{$p$}(a);
+\draw[->,thick,sea] (a)--node[above]{$p$}(t);
+\draw[->,thick,sea] (s)--node[below]{$q$}(b);
+\draw[->,thick,sea] (b)--node[below]{$q$}(t);
+\draw[->,very thick,rust] (t)--node[above]{$U$}(z);
+\end{tikzpicture}}{The bridge always carries $H$. Its unused capacity has no effect on convergence.}
+
+The upper route carries an integer $j$ in
+\[
+ \max(0,H-q)\le j\le \min(p,H).
+\]
+The lower route carries $H-j$. A unit cycle update changes $j$ by one. With $p=q=H$ the width is $H$. With $p=q=H/2+1$ and even $H$ it is two. These examples have the same supply, graph and bridge capacity.
+
+\section{Inequality descriptions}
+For fixed $C\in\Z^{p\times m}$ let
+\[
+ S_h=\{x\in\N^m:Cx\le h\}
+\]
+be finite and nonempty. Introduce one nonnegative slack per inequality. The augmented matrix and fiber are
+\[
+ A=[C\ I_p],\qquad (x,s)=(x,h-Cx).
+\]
+Each original state has precisely one lift. Counting measure pushes forward to counting measure. If $W$ is the maximum original coordinate width, then
+\[
+ W\le D\le\max(1,\|C\|_{\infty\to\infty})W.
+\]
+Thus the general estimate holds in the original width for a fixed connecting list on the lifted space.
+
+This includes fixed item weights and a varying capacity, or fixed production constraints with changing resources. For a fixed matrix one may precompute a finite universal move list. The theorem gives no small upper bound on the size of that list. It also gives no bound polynomial in the binary length of a capacity. For $0\le x\le 2^j$, the unit walk takes order $4^j$ attempts even though the bound has only $j+1$ binary digits.
+
+Vir\'ag \cite{virag} obtained a quadratic upper bound for nearest-neighbor walks under a lattice convexity condition. The connection with inequality descriptions depends on the move graph. Coordinate steps need not connect the feasible integer points, even in a basis of the integer kernel, as the example in Chapter~\ref{old11} illustrates. For the slack formulation the hypothesis to verify is connectivity under the chosen fixed moves. The theorem then supplies both bounds in terms of the original coordinate widths.
+
+\section{What a width computation buys}
+For a new right hand side, solve the two integer optimization problems
+\[
+ l_i=\min_{x\in S_h}x_i,\qquad u_i=\max_{x\in S_h}x_i
+\]
+for each $i$. The maximum difference is a scale parameter for the walk. The computation does not produce an explicit tolerance certificate unless the constants are also controlled. For example, doubling all the widths need not multiply a particular mixing time by exactly four.
+
+\tab{\begin{tabular}{>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.48\linewidth}}\toprule
+Data available&Consequence\\\midrule
+A connecting move list&Every state can be reached.\\
+Coordinate ranges&Time scale up to fixed constants.\\
+A positive feasible dilation&Polynomial order in the dilation factor.\\
+A closed list of cycles&Residual flow computations suffice for network widths.\\
+An explicit smoothing bound&An upper bound with a numerical tolerance can be computed.\\
+\bottomrule\end{tabular}}{Several different levels of information about a sampler.}
+
+In particular, solving a counting problem is not a prerequisite for evaluating the order of the mixing time. The sequence of linear objectives is especially convenient for network models, where integer endpoints follow from augmentation.
+

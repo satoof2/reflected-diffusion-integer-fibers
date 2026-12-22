@@ -1,0 +1,15 @@
+\chapter{The diagonal statistic}
+Write $F$ for the sum of the distinguished $k$ diagonal cells and $W=k^2-F$. At the chosen initial state $W_0=0$. The total mass outside those diagonal cells is $B+W$, so at most $k+B+W$ entries are positive.
+
+A proposal can decrease $F$ only if one of its two decreasing entries is a distinguished diagonal cell. Choose that cell in at most $k$ ways and the other decreasing entry among the positive cells. Two decreasing cells in distinct rows and columns determine one signed rectangle. If both are distinguished diagonal cells, the count includes both orders and thus pays for a possible loss of two. Discarding all increases of $F$ gives
+\[
+ \mathbb E[W_{j+1}-W_j\mid X_j]\le pk(k+B+W_j).
+\]
+Iteration yields $\mathbb E W_j\le(k+B)((1+pk)^j-1)$. At stationarity the distinguished columns are exchangeable. Each distinguished row has total $k$, so its expected diagonal entry is at most one. Hence $\mathbb E_\pi F\le k$. Apply Markov's inequality to $W_j$ and to the stationary $F$ to obtain
+\[
+ \mathbb P(F_j> k^2/2)-\pi(F>k^2/2)
+ \ge 1-2\mathbb E W_j/k^2-2/k .
+\]
+This proves the distance bound. Solving it at $j=T(\eps)$ gives the finite-time inequality. The numerator is at least $\eta\log k-O(1)$ and the denominator is asymptotic to $1/(r^2s^2k^3)$ under the stated growth assumptions.
+
+

@@ -1,0 +1,309 @@
+\chapter{Relaxation and slow coordinates}\label{old14}
+\section{Energy conventions}
+Let $\langle f,g\rangle=\sum_{x\in F}f(x)g(x)$ and $\|f\|_p$ denote the counting-measure norms in Chapters~\ref{old14}--\ref{old17}. We use a subscript $\pi$ when averaging against $1/M$. For any real function $f$,
+\begin{align*}
+ \langle f,(I-P)f\rangle
+ &=\tfrac12\sum_{x,y}P(x,y)(f(x)-f(y))^2\\
+ &=\E_F(f).
+\end{align*}
+Symmetry permits exchange of the two endpoints in the squared terms. The diagonal cancels. The normalized form is $\E_F(f)/M$. Writing $\bar f=M^{-1}\sum_x f(x)$, diagonalization yields
+\[
+ \gamma=\inf_{f\ \mathrm{nonconstant}}
+ \frac{\E_F(f)}{\sum_x(f(x)-\bar f)^2}.
+\]
+To see this explicitly, expand $f-\bar f$ in an orthonormal eigenbasis on the perpendicular complement of the constants. The quotient is a weighted mean of $1-\lambda_j$, $j\ge2$. The smallest value occurs for a second eigenfunction.
+
+Taking radius $R$ in the local inequality makes both balls the full graph. Hence $\gamma\ge1/(C_PR^2)$. The metric comparison turns this into $\gamma\gtrsim D^{-2}$.
+
+\section{A matching test function}
+Choose a coordinate $i$ and states $x_-,x_+$ with
+\[
+ (x_+)_i-(x_-)_i=D.
+\]
+Set $U_-=U(x_-,D/4)$ and $U_+=U(x_+,D/4)$. Doubling twice at each center gives
+\[
+ |U_-|,\ |U_+|\ge M/C_U^2.
+\]
+For $f(x)=x_i$ we have $f(v)-f(u)\ge D/2$ whenever $u\in U_-$ and $v\in U_+$. Taking independent uniform states and retaining both orders of these two events gives
+\[
+ \V_\pi f=\frac1{2M^2}\sum_{u,v}(f(v)-f(u))^2
+ \ge \frac{D^2}{4C_U^4}.
+\]
+An accepted proposal changes $f$ by at most $L$, and a rejection leaves it unchanged. Thus $\E_F(f)/M\le L^2/2$. Inserting this function in the quotient gives
+\[
+ \gamma\le 2L^2 C_U^4 / D^2.
+\]
+
+An exceptional outlier could in principle carry the entire diameter of a general graph. The doubling inequality at the two extrema rules out such an outlier for these fibers. The argument uses the distribution of the coordinate, with no assumption about where its mean lies.
+
+\section{From a slow mode to a time lower bound}
+Choose a real eigenfunction $\phi$ at $\lambda_2$, normalized by $\max|\phi|=1$, and a state $x_*$ where $\phi(x_*)=1$, changing its sign if needed. Its mean vanishes, so
+\[
+ \lambda_2^t=\sum_y\phi(y)(P^t(x_*,y)-\pi(y))
+ \le2d_P(t).
+\]
+When $D$ is large, $0<\gamma\le1/2$ and
+\[
+ -\log(1-\gamma)=\int_0^\gamma\frac{du}{1-u}\le2\gamma.
+\]
+At a mixing time for $\eps$ it follows that
+\[
+ \mix(\eps)\ge \frac{\log(1/(2\eps))}{2\gamma}
+ \ge \frac{\log(1/\eps)}{4\gamma}.
+\]
+The last step is exactly where the choice $\eps\le1/4$ is convenient.
+
+This proof does not identify the worst state. In particular, an extremum of the slowest eigenfunction is only a witness for the lower bound. A mixture of faster modes may make another point worse at a particular finite time. The distinction matters when attempting a leading constant calculation.
+
+\chapter{Smoothing a point mass}\label{old15}
+\section{The logarithm to remove}
+At a fixed starting state $x$, set $f_t(y)=P^t(x,y)$ and
+\[
+ u_t=M\|f_t\|_2^2.
+\]
+We have $u_0=M$, $u_t\ge1$ and
+\[
+ u_t-1=M\sum_y(f_t(y)-1/M)^2.
+\]
+Contraction on mean-zero functions gives
+\[
+ d_P(t)\le\tfrac12\sqrt{M-1}(1-\gamma)^t.
+\]
+This is useful after the initial concentration has dissipated. Used at time zero it gives an unnecessary factor of order $\log M$ in the upper bound for fixed precision.
+
+The plan is to control $u_t$ while it is large by estimating $f_t$ on many small balls. At a given radius the local inequality controls the fluctuation about a local mean. The total mass controls those means. Small balls give a favorable coefficient of the energy. Large balls give a favorable coefficient of the total mass. Choosing the radius at each time trades these two errors against each other.
+
+\section{A family of interpolation inequalities}
+\begin{lemma}\label{le:nash}
+There are constants $C,p$ such that, simultaneously for $1\le r\le R$ and all real $f$,
+\[
+ \|f\|_2^2\le C\left(r^2\E_F(f)
+ +\frac1M(R/r)^p\|f\|_1^2\right).
+\]
+\end{lemma}
+\begin{proof}
+Cover $F$ by the balls of Lemma~\ref{le:pack}. On each ball use the exact decomposition
+\[
+ \sum_{Q_i}f^2=\sum_{Q_i}(f-f_{Q_i})^2+
+ \frac1{|Q_i|}\Big(\sum_{Q_i}f\Big)^2.
+\]
+Summing the first terms costs at most $C_PC_V^4r^2\E_F(f)$ by edge overlap. In the second terms replace $f$ by $|f|$ before squaring. The inverse ball volume is bounded by $C_V(R/r)^p/M$ from uniform growth. The sum of squared masses is at most $C_V^8\|f\|_1^2$. Combining gives the claim.
+\end{proof}
+
+This family is a finite-volume version of a Nash inequality. At scales close to the diameter the mass term cannot be discarded, as is seen by substituting a constant function.
+
+\section{Dissipation in one step}
+For a probability vector $f_t$, symmetry gives $f_{t+1}=Pf_t$ when written as a column. Thus
+\begin{align*}
+ u_t-u_{t+1}
+ &=M\langle f_t,(I-P^2)f_t\rangle\\
+ &\ge M\langle f_t,(I-P)f_t\rangle
+ =M\E_F(f_t).
+\end{align*}
+The scalar inequality is $1-z^2\ge1-z$ for $z\in[0,1]$. This is why additional holding is convenient for the first proof.
+
+Increase the constant $C$ in Lemma~\ref{le:nash} so that $M\le 2CR^p$ and $C\ge1$. If $u_t>2C$, choose
+\[
+ r_t=R(2C/u_t)^{1/p}.
+\]
+Then $1\le r_t<R$ because $u_t\le M$. As $\|f_t\|_1=1$, the mass contribution to the inequality after multiplication by $M$ is exactly $u_t/2$. Rearranging leaves
+\[
+ u_t-u_{t+1}\ge\frac{u_t}{2Cr_t^2}
+ =\frac{u_t^{1+2/p}}{2C(2C)^{2/p} R^2}.
+\]
+The numerator grows superlinearly with the concentration. This compensates for the size of the starting value.
+
+\section{Summing without a volume loss}
+Write $a=2/p$ and $c_0=(2C)^{-1-a}$. Since $u_t$ is nonincreasing and positive, whenever $u_t>2C$,
+\begin{align*}
+ u_{t+1}^{-a}-u_t^{-a}
+ &=a\int_{u_{t+1}}^{u_t}s^{-a-1}\,ds\\
+ &\ge a u_t^{-a-1}(u_t-u_{t+1})\\
+ &\ge ac_0/R^2.
+\end{align*}
+The left side telescopes and $u_t^{-a}\le1$. It follows that after at most $t_0=\lceil R^2/(ac_0)\rceil+1$ steps we have $u_{t_0}\le 2C$ uniformly in the initial point.
+
+\fig{\begin{tikzpicture}[scale=.88]
+\draw[->] (0,0)--(8,0) node[below] {$t/R^2$};
+\draw[->] (0,0)--(0,4.2);
+\node[right] at (0,4.1) {$u_t^{-a}$};
+\draw[dashed,navy] (0,2.3) node[left] {$\scriptstyle(2C)^{-a}$}--(7.6,2.3);
+\draw[thick,sea] (0,.16)--(4,2.3);
+\draw[very thick,rust] (0,.16) .. controls (1,1.7) and (2,2.7) .. (3,3.1) .. controls (5,3.8) and (6,3.8) .. (7.5,3.8);
+\end{tikzpicture}}{The green line illustrates the lower bound on the transformed concentration up to its first threshold crossing. The orange trajectory is schematic.}
+
+\section{Contraction after smoothing}
+Let $h=f_{t_0}-1/M$. Its mean is zero and
+\[
+ M\|h\|_2^2=u_{t_0}-1\le 2C-1.
+\]
+After another $j$ steps,
+\begin{align*}
+ \|P^{t_0+j}(x,\cdot)-\pi\|_{\tv}
+ &\le \tfrac12\sqrt M\|P^j h\|_2\\
+ &\le \tfrac12\sqrt{2C-1}\,e^{-\gamma j}.
+\end{align*}
+This holds for every $x$, with the same $t_0,C$. Taking
+\[
+ j=\left\lceil\gamma^{-1}\log\frac{\sqrt{2C}}{2\eps}\right\rceil
+\]
+and using $R\asymp D$ gives the upper bound of Theorem~\ref{th:main}. The earlier coordinate argument proves the lower bound for large $D$. For the remaining bounded widths the initial distance is $1-1/M\ge1/2$. This suffices for the fixed-threshold lower bound and completes the proof.
+
+The estimate also implies the useful return probability bound
+\[
+ \max_x P^{2t_0}(x,x)\le 2C/M.
+\]
+Indeed symmetry makes this diagonal entry equal to $\sum_y P^{t_0}(x,y)^2$. It will transfer directly to the original rejection walk.
+
+\chapter{Removing the extra holding}\label{old16}
+\section{Why the lower spectral edge matters}
+An alternating eigenfunction can have small mean yet survive many iterations if the corresponding eigenvalue lies close to $-1$. The gap $1-\lambda_2(K)$ alone would miss this phenomenon. For a fiber with two states and a single unit direction, rejection already produces a loop at each state. In a large fiber, loops may occur on a small part of the boundary. We have to show that even there the damping of an alternating mode is fast enough.
+
+Consider the signless quadratic form
+\[
+ \mathcal S(f)=\langle f,(I+K)f\rangle
+ =\tfrac12\sum_{x,y} K(x,y)(f(x)+f(y))^2.
+\]
+An off-diagonal edge contributes its transition probability times the squared sum. At a loop the contribution is $2K(x,x)f(x)^2$. The latter term controls the boundary value needed for a one-dimensional telescoping argument.
+
+\section{Chains along a direction}
+Fix one $g\in B$. Decompose the states into maximal strings
+\[
+ v_1,v_2,\ldots,v_l,\qquad v_{j+1}=v_j+g.
+\]
+Each string belongs to a coset of $\Z g$. The allowable integer coefficients form an interval by the coordinate inequalities. A nonzero integer coordinate of $g$ gives $l\le D+1$. A singleton is allowed. At $v_1$ the proposal $-g$ fails, so $K(v_1,v_1)\ge1/(2s)$.
+
+For $a_j=(-1)^{j-1}f(v_j)$,
+\[
+ a_j=a_1+\sum_{i=1}^{j-1}(a_{i+1}-a_i).
+\]
+Cauchy--Schwarz, followed by summation in $j$, gives
+\[
+ \sum_{j=1}^l f(v_j)^2\le
+ l^2\left[f(v_1)^2+\sum_{i<l}(f(v_i)+f(v_{i+1}))^2\right].
+\]
+Distinct strings share no vertices and none of these edges. Summing and comparing with $\mathcal S$ yields
+\[
+ \|f\|_2^2\le2s(D+1)^2\mathcal S(f).
+\]
+In particular $1+\lambda_{\min}(K)\gtrsim D^{-2}$. Together with $1-\lambda_2(K)=2\gamma$ this proves the desired absolute gap estimate.
+
+\section{A diagonal comparison}
+A second obstacle is removing the factor $\sqrt M$ for $K$. Its one-step dissipation need not dominate the form of $I-K$. Use instead the symmetric matrix
+\[
+ T_-=(I-K)/2.
+\]
+It has possibly negative entries, but entrywise $|T_-|\le P$. Expanding a product along paths gives $|T_-^j(x,y)|\le P^j(x,y)$.
+
+For $-1\le z\le1$,
+\[
+ z^{2j}\le\left(\frac{1+z}2\right)^j
+          +\left(\frac{1-z}2\right)^j.
+\]
+Indeed $z^2\le (1+|z|)/2$. By applying the scalar inequality in an orthonormal eigenbasis, the matrix $P^j+T_-^j-K^{2j}$ is positive semidefinite. In particular,
+\[
+ K^{2j}(x,x)\le P^j(x,x)+T_-^j(x,x)\le 2P^j(x,x).
+\]
+The first inequality is required only on the diagonal. Positive semidefinite order alone would not imply a comparison of all the individual entries.
+
+\section{Finishing the rejection theorem}
+Take $j=2t_0$ in the last estimate. By the diagonal bound for $P$,
+\[
+ M\sum_y K^j(x,y)^2=MK^{2j}(x,x)\le4C.
+\]
+Applying absolute spectral contraction on the mean-zero subspace now gives
+\[
+ d_K(j+u)\le\tfrac12\sqrt{4C-1}\,\rho(K)^u.
+\]
+The lower bound follows by applying the eigenfunction argument to an eigenvalue of modulus $\rho(K)$. This proves Theorem~\ref{th:raw}. In particular, every connected finite fiber is aperiodic for this rejection rule.
+
+If direction $g$ has fixed weight $p_g>0$, set $p_*= \min_g p_g$. The off-diagonal weights of $P$ are bounded below by $p_*/4$. The energy comparison in the path proof and the string bound at a rejected endpoint therefore change only by fixed factors. Symmetry, positivity of the lazy spectrum and the diagonal comparison are unchanged. This proves the weighted assertion.
+
+\tab{\begin{tabular}{lll}\toprule
+Step&Lazy walk&Rejection walk\\\midrule
+Gap at $+1$&global variance&affine identity\\
+Gap at $-1$&automatic&alternating strings\\
+Initial smoothing&local variance&diagonal bound\\
+Final decay&$1-\gamma$&$\rho(K)$\\
+\bottomrule\end{tabular}}{The rejection argument uses both ends of the spectrum.}
+
+\chapter{A heat kernel interpretation}\label{old17}
+\section{Checking the graph hypotheses}
+We give the deduction of Corollary~\ref{co:heat}. In the weighted graph formulation take $\mu_{xy}=P(x,y)$, retaining loops. Each vertex has weight $\sum_y\mu_{xy}=1$. The measure of a ball is therefore exactly its cardinality. There are at most $2s$ distinct other neighbors. Every positive off-diagonal transition is $1/(4s)$, and every loop has weight at least $1/2$.
+
+The two geometric estimates of Theorem~\ref{th:geo} give volume doubling and the scale-invariant ball Poincar\'e inequality. The factors of two used in summing over oriented or unoriented edges are constants. The counting measure means in that theorem are precisely the weighted graph means. Thus the two-sided Gaussian estimate of \cite{del} gives the corollary with constants controlled by the data in those hypotheses. Balls with radius at least $R$ already contain every vertex.
+
+This route gives pointwise information beyond what is required for mixing. The direct proof in the preceding chapters gives the time bound without relying on the form in which an infinite-volume heat kernel result is stated.
+
+\input{transfer}
+\section{A second mixing argument}
+For $t=R^2$ and every $x,y$, the Gaussian lower estimate implies
+\[
+ P^t(x,y)\ge\alpha/M
+\]
+for a fixed $0<\alpha<1$. In fact $V(x,R)=M$ and the exponent is at worst a fixed negative constant. With $\Pi(x,y)=1/M$, write
+\[
+ P^t=\alpha\Pi+(1-\alpha)S.
+\]
+The residual $S$ is stochastic and preserves $\pi$. Since $S\Pi=\Pi S=\Pi$, the distance after $j$ blocks is bounded by $(1-\alpha)^j$. This gives the same precision dependence as in Theorem~\ref{th:main}.
+
+One may read this calculation as a coupling. At each block boundary toss a coin of success probability $\alpha$. On success give both walks a common uniform state. On failure use their respective rows of $S$. This construction certifies a rate of convergence. Implementing the coupling literally would require access to the very uniform sampler being studied.
+
+\section{What remains uniform}
+The proof gives uniform estimates over an entire class of right hand sides. It is useful to list the quantities that enter the comparison constants.
+
+\tab{\begin{tabular}{p{.25\linewidth}p{.57\linewidth}}\toprule
+Quantity&Origin\\\midrule
+$L$&Largest displacement in one step.\\
+$J_0$&Sum of the lengths of finitely many conformal primitive moves.\\
+$T$&Longest selected witness for a start minimal at a displacement of size at most $1+2J_0$.\\
+$C_U$&Multiplicity of rounded contractions.\\
+$C_V$&Change from coordinate balls to graph balls.\\
+$C_P$&Tube width, path length, proposal weights and covering constants.\\
+\bottomrule\end{tabular}}{No right hand side occurs in the definitions of the uniform bounds. The minimal starts can live on several different fibers.}
+
+For a universal list one could compute some witness paths by solving small fiber problems. The proof with minimal attainable starts is an existence argument. It gives no efficient enumeration of every minimal start or economical value of $T$. This is one reason to treat a theorem about orders separately from a prescription for choosing a burn-in length.
+\section{Changing the move list}\label{sec:conseq}
+The common quantity in Theorem~\ref{th:main} is geometric. The coordinate ranges are independent of the moves. Dividing the upper bound for either chain by the lower bound for the other proves the claim.
+
+\section{The range of exponents}
+To see the lower bound, select $q$ coordinate functionals whose restrictions to the real kernel form a dual basis. On any affine translate the resulting projection is injective. Each projected coordinate takes at most $D+1$ integer values, so
+\[
+ M\le (D+1)^q.
+\]
+For the upper bound take a simple path between the states achieving the largest coordinate difference. It has at most $M-1$ edges and each contributes at most $L$. Thus $D\le L(M-1)$.
+
+Here and below a statement involving $q$ presupposes a nontrivial fiber, hence $q\ge1$. For a thin family a smaller dimension bound can sometimes be used. The same reasoning works with the dimension of the affine span of the integer states. Coordinate functionals can be chosen separately on each fiber, with no loss in the counting estimate.
+
+Use $q$ independent pairs with equations
+\[
+ x_i+y_i=a_i-1,\quad 1\le i\le q.
+\]
+One move exchanges one unit within one pair. The values of $a_i$ belong to the right hand side. The matrix does not change. Directly,
+\[
+ M=\prod_i a_i,\qquad D=\max_i(a_i-1).
+\]
+For even $n$, take either $a_i=n$ for all $i$, or $a_1=n^q/2^{q-1}$ and $a_i=2$ for $i>1$. Both have $M=n^q$, with the full affine dimension $q$.
+
+In the first case $D=n-1$ and in the second $D=n^q/2^{q-1}-1$. Substitution in Theorem~\ref{th:main} proves sharpness in Corollary~\ref{co:size}.
+Intermediate powers also occur. Given $1/q\le\alpha<1$, let $M=2^j$, choose the largest exponent $\lceil\alpha j\rceil$, and split the remaining exponent as evenly as possible among the other $q-1$ pairs. For $q>1$ and large $j$ this gives time of order $M^{2\alpha}$.
+
+\section{Expansion and rapid mixing}
+Write $\rho$ for this eigenvalue modulus for the original kernel. The eigenvalues of $P$ and $K$ satisfy $\lambda_j(K)=2\lambda_j(P)-1$. Therefore
+\[
+ 1-\rho\le 1-\lambda_2(K)=2\gamma\lesssim M^{-2/q}.
+\]
+Whenever the state counts are unbounded, this excludes expansion. It also excludes any common upper bound on $(1-\rho)^{-1}$ by a polynomial in $\log M$. For every fixed $j$,
+\[
+ \lim_{M\to\infty}\frac{M^{2/q}}{(1+\log M)^j}=\infty.
+\]
+These negative conclusions already follow from the upper bound on the gap. The estimate of the negative spectrum is needed for a matching positive assertion about convergence of $K$.
+
+\section{Excluding cutoff}
+Here is a direct argument. At a point of largest absolute value of a normalized second eigenfunction,
+\[
+ d_P(t)\ge \tfrac12(1-\gamma)^t.
+\]
+For large widths, $\gamma\le C/D^2\le1/2$. At time $2\mix(1/4)$ the right hand side is bounded below by a positive constant independent of the fiber since $\mix(1/4)\le C'D^2$. Choose $a$ below this constant and below $1/4$. The ratio at thresholds $a,1/4$ then exceeds two. The argument for $K$ uses its positive slow mode.
+
+

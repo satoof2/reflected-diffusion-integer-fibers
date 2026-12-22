@@ -1,0 +1,119 @@
+\chapter{One interval, two speeds}
+Consider nonnegative integer solutions of
+\[
+ j+j'=L,\qquad 2x+y=L,\qquad y+z=2.
+\]
+Write $a=(y-(L\bmod 2))/2$. In coordinates $(j,a)$ propose each sign of $(1,0),(0,1),(1,1)$ with probability $1/12$. Hold with the remaining probability and reject infeasible proposals. Every proposal costs one step. The stationary law is uniform.
+\begin{center}
+\begin{tikzpicture}[x=.69cm,y=.56cm]
+\foreach \i in {0,...,6}{
+ \foreach \b in {0,1}{\fill[ink] (\i,\b) circle (2pt);}
+ \fill[ink] (\i+9,0) circle (2pt);
+ \draw[sea] (\i,0)--(\i,1);
+}
+\foreach \i in {0,...,5}{
+ \draw[ink] (\i,0)--(\i+1,0) (\i,1)--(\i+1,1) (\i+9,0)--(\i+10,0);
+ \draw[sea] (\i,0)--(\i+1,1);
+}
+\node at (3,1.75){\small Even $L$};
+\node at (12,1.75){\small Odd $L$};
+\foreach \i in {0,9}{\draw[->] (\i+3,-.35)--(\i+3,-1.1);
+\draw[very thick,sea] (\i,-1.45)--(\i+6,-1.45);}
+\node at (3,-2.15){\small $[0,1]$, speed $5/48$};
+\node at (12,-2.15){\small $[0,1]$, speed $1/12$};
+\end{tikzpicture}
+
+{\small\emph{Figure 1.1.} Local edges are shown schematically. Both layers project onto the same interval.}
+\end{center}
+For odd $L$ only $y=1$ occurs. For even $L$ the two values $0,2$ allow diagonal steps. The range of $j/L$ approaches the same interval in both cases. At any fixed accuracy the leading coefficient of the mixing time is $25\%$ larger for odd $L$. Which information about the integer constraints survives the collapse?
+\chapter{How reflected diffusion enters the problem}
+\para{From conditional sampling to a time scale.}
+Diaconis and Sturmfels \cite[Section 2.3]{ds} study moves preserving sufficient statistics. A Markov basis connects every fiber. Here connectivity is needed only for the sequence under study, and the target gives equal weight to each integer point. In particular, conditioning a Poisson model on its margins generally gives a different target.
+
+Windisch \cite{win} studies limitations of fixed moves on dilates. For fixed matrices and moves, the uniform geometry estimates in \cite{fib} give worst-case mixing of order $D_L^2\log(1/\eps)$ for $0<\eps\le 1/4$, for sufficiently large maximum coordinate range $D_L$. In Figure 1.1 both sequences have $D_L=L$ for large $L$. An order estimate allows both constants. To distinguish them we need the speed of motion on the interval.
+
+\para{A classical example on an integer fiber.}
+For $A=(1,\ldots,1)$, a state records how $L$ particles occupy a fixed number of sites. At a nonempty site a clock of constant rate can send one particle to a neighbor. The increment is $e_j-e_i$. This is the constant-rate zero-range process, also realized by a closed queueing network. In the balanced setting, the diffusion approximations of Chen and Mandelbaum \cite{cm} lead to reflected motion on a simplex. For the zero-range connection see also \cite{zr}. With symmetric rates each legal transfer has an equally likely reverse. For equal rates on the directed edges, a Poisson clock that also counts unsuccessful attempts embeds the proposal chain in continuous time.
+
+This example already exhibits reflection on a scaled integer constraint set. The new question arises when some coordinates disappear in the scaling. A move in one of those coordinates can also displace a particle in a direction that survives.
+
+
+\para{From a local proposal to a Neumann operator.}
+Diaconis, Lebeau and Michel \cite[Theorems 2.1 and 3.1]{dlm} choose a direction from a finite list and a displacement uniformly on a short real interval. They relate the low spectrum on a fixed real polytope to a directional Neumann operator. For a fixed lattice step $g$ and its reverse, each proposed with probability $p$, the corresponding interior calculation is
+\[
+ L^2p\{f(x+g/L)+f(x-g/L)-2f(x)\}
+ \longrightarrow p\,g^\top\nabla^2 f(x)g .
+\]
+In a full-dimensional interior one can sum this expression over the directions. In Figure 1.1 a diagonal proposal can be rejected even halfway along the interval. The layer occupied before the proposal matters. The next step is to compute the cost of moving through those layers.
+\chapter{What a shrinking cross-section retains}
+\para{The correction in the two-layer walk.}
+Measure horizontal displacement by $j+\phi(a)$. The correction disappears after division by $L$, but its difference across an edge changes the squared increment. Put $t=\phi(1)-\phi(0)$. Each horizontal edge contributes one, the vertical edge contributes $t^2$, and the diagonal edge contributes $(1+t)^2$. Counting one orientation per edge and averaging over the two layers gives
+\[
+ C_{\rm even}=\frac{1}{24}\min_{t\in\R}\{2+t^2+(1+t)^2\}
+ =\frac5{48},\qquad C_{\rm odd}=\frac1{12}.
+\]
+The minimizer $t=-1/2$ divides the displacement between the two kinds of interlayer moves. Setting the correction to zero would give $1/8$ on the even subsequence. For the unit interval with generator $\partial_x^2$, write $H(\eps)$ for the worst-case total variation mixing time. The two limits of $T_L(\eps)/L^2$ are $48H(\eps)/5$ and $12H(\eps)$.
+
+\para{Which parts of the calculation generalize?}
+The minimization is a cell problem. Donovan and Rathinam \cite[Theorems 6.5--6.6]{dr} give a variational formulation for symmetric walks on periodic graphs. Braides and D'Elia \cite[Theorem 6.1]{bd} derive a continuum energy on a lower-dimensional domain for periodic discrete structures with a fixed finite transverse cell. These results explain why the corrected increment is a natural quantity to minimize.
+
+For an integer fiber the number of layers can itself tend to infinity. Several transverse widths can have unrelated growth rates. Even when all interior columns have the same cross-section, columns near a face may be incomplete. Applying a fixed-cell limit separately at each width would require control uniform in that width.
+
+\para{The role of the fixed matrix.}
+The same inequalities describe every cross-section, with only their offsets changing. After choosing lattice coordinates along the limiting span, all transverse labels occur together over compact subsets of the relative interior for large $L$. Among the disappearing directions, those with diverging width allow translates of any fixed finite pattern throughout almost all of the section. The bounded coordinates retain a finite list of jointly feasible values.
+
+This distinction leads to two kinds of unknowns in the limiting energy. A linear functional absorbs displacements in the diverging directions. A function on the finite list corrects the remaining jumps. Only the second part has to remember congruences such as the parity in Figure 1.1.
+
+\chapter{The effective diffusion and its mixing time}
+\para{The walk.}
+Fix an integer matrix $A$ with $n$ columns. Let $F_L=\{z\in\Z_{\ge0}^n:Az=b_L\}$ be finite and nonempty. Choose a fixed set $\mathcal B$ of $s\ge1$ nonzero integer kernel vectors, one per sign pair. Propose each signed move with probability $p=1/(4s)$ under the holding and rejection convention of Chapter 1. Assume connectivity on each $F_L$. Let $P_L$ be the transition matrix and $\mu_L$ the uniform law.
+
+Let $L\to\infty$. Choose $z_L^0\in F_L$ so that $(F_L-z_L^0)/L$ converges in Hausdorff distance to a compact set $K$ containing at least two distinct points. Put $V=\operatorname{span} K$ with the inherited Euclidean metric. The fixed-matrix geometry yields a convex polytope $K$ with nonempty interior in $V$. Write $X_Lz$ for the nearest point in $K$ to $(z-z_L^0)/L$.
+
+\para{Theorem A. Classification of the effective matrix.}
+Pass to a subsequence on which each coordinate maximum $\max_{z\in F_L} z_i$ stays bounded or tends to infinity. Let $H$ index the bounded maxima and suppose the joint projection of $F_L$ onto $H$ is a fixed set $Y$ up to translation. Every sequence admits such a subsequence. For $v\in V$ the effective matrix $C$ on $V$ is positive definite and satisfies
+\[
+\boxed{\displaystyle
+ v^\top Cv=\frac{p}{|Y|}
+ \min_{\substack{\lambda\in\R^n,\ \Pi_V\lambda=v\\ f:Y\to\R}}
+ \sum_{g\in\mathcal B}\;
+ \sum_{\substack{y\in Y\\y+g_H\in Y}}
+ \big(\lambda^\top g+f(y+g_H)-f(y)\big)^2 .}
+\]
+Here $\Pi_V$ is orthogonal projection. The empty coordinate projection is a singleton. Edges with $g_H=0$ still contribute. In particular, the relative rates of growth of diverging transverse widths do not enter the formula. Different bounded projections may give the same matrix.
+
+\para{Theorem B. Heat flow and worst-case mixing.}
+On this subsequence let $q_t$ be the heat kernel relative to normalized volume $\nu$ on $K$ for $\operatorname{div}_V(C\nabla_V)$ with conormal reflection. For every $b>0$,
+\[
+ \sup_{t\ge b}\max_{z,w\in F_L}
+ \left||F_L|P_L^{\lfloor tL^2\rfloor}(z,w)-q_t(X_Lz,X_Lw)\right|\longrightarrow0.
+\]
+Write $T_L$ and $\tau_C$ for the worst-case mixing times of the walk and heat flow, each measured in total variation from its own stationary law. For every fixed $0<\eps_0<1$,
+\[
+ \sup_{0<\eps\le\eps_0}
+ \left|\frac{T_L(\eps)}{L^2\tau_C(\eps)}-1\right|\longrightarrow0 .
+\]
+
+\chapter{From energy to worst-case mixing}
+\para{Why a path limit alone leaves a gap.}
+The measures on a finite grid and on a continuous polytope are mutually singular. Even weak convergence from every starting point does not by itself control probabilities of sets that vary on the lattice scale. We compare the two distances to equilibrium. On the discrete side the distance at step $n$ from $z$ is
+\[
+ \frac12\sum_{w\in F_L}\mu_L(w)
+ \left||F_L|P_L^n(z,w)-1\right|.
+\]
+Its continuum counterpart replaces the sum by an integral against $\nu$ and the density by $q_t$. Uniform control in both endpoints allows the maximization over starting points to pass to the limit.
+
+\para{Identifying the boundary condition.}
+Chen, Croydon and Kumagai \cite{cck} combine Dirichlet forms and heat kernel estimates to identify reflected limits in media with boundary. In the present setting the discrete energy is the sum of squared increments along feasible edges, weighted by $L^2p/|F_L|$ when each edge is counted once. The limiting form is
+\[
+ \int_K \nabla_V f^\top C\nabla_V f\,d\nu,\qquad f\in H^1(K).
+\]
+The domain allows arbitrary boundary traces. This is how the conormal condition enters. In a collapsing fiber, small stationary mass near a face does not by itself rule out concentration of the squared norm there. Local Poincar\'e estimates control this concentration.
+
+\para{Uniformity up to corners.}
+Chen and Fan \cite[Theorem 2.12]{cf} prove a boundary-inclusive local limit theorem for specific lattice approximations of a fixed Lipschitz domain. Here two points from different layers can have the same limiting position. The uniform graph geometry of \cite{fib} and Gaussian bounds of the type proved by Delmotte \cite{del} let us couple walks from such points before a positive fraction of the diffusive time has elapsed. Smoothing over the remaining steps converts this comparison into control of the transition densities, including at incomplete boundary columns.
+
+\para{Small error tolerances.}
+Croydon, Hambly and Kumagai \cite[Theorem 1.4]{chk} give a general passage from convergence of spaces, measures and heat kernels to convergence of mixing times at a prescribed threshold. For the half-lazy walk we use the original discrete clock. On compact accuracy intervals, strict decay of the limiting profile suffices. At very small accuracies the first positive eigenvalue determines the exponential rate. Smoothing supplies a uniform prefactor for the upper bound, and maximizing over starts gives a matching lower bound on the exponential scale. This last step explains the worst-case qualification in Theorem B.
+
+

@@ -1,0 +1,44 @@
+\chapter{Exact arithmetic for finite label sets}\label{cellcode}
+\section{A finite algorithm}
+The cell problem can be solved directly over the rationals when the data and proposal probabilities are rational. In general first choose a basis of $V$ consisting of lattice vectors. Fix a covector $\xi$ in those coordinates. Extend $\lambda$ subject to $B^\top\lambda=\xi$ by rational elimination. Keep its remaining degrees of freedom as columns of the least squares matrix, together with the potential differences. Orthogonal projection can be computed by normal equations after deleting dependent columns. The residual is unique even if the minimizing parameters are not. Polarization on coordinate vectors and their pairwise sums gives all matrix entries.
+
+For the complete tables in Chapter~\ref{transport} the equivariance argument permits setting $\lambda=A$. The code below exploits this simplification. It uses the test whose upper-left $2\times2$ block is
+\[
+ A=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+\]
+with zeros elsewhere. Its squared Frobenius norm is four. Divide the minimized energy by four to recover $D$. A further division by four gives the coefficient for one free cell if the surviving block has size $2\times2$.
+
+\section{The anchored equations}
+For a list of triples $(u,v,d)$ the objective without proposal factor is
+\[
+ \sum_{(u,v,d)}(d+f_v-f_u)^2 .
+\]
+Put $G$ equal to the graph Laplacian with multiplicity. Each nonloop edge adds one to its two diagonal entries and minus one to the two cross entries. For the right hand side add $d$ at $u$ and $-d$ at $v$. A loop makes no contribution to this system but adds $d^2$ to the value. Fix the last coordinate of $f$ at zero. Delete its equation and variable, retaining the right hand side.
+
+Connectedness gives a positive definite reduced matrix. Indeed a zero-energy vector has equal values along every edge and the anchor sets this constant to zero. For a singleton graph the reduced matrix is empty. After solving, compute the currents from scratch, including the anchor. The check of zero divergence at every vertex proves optimality by orthogonality to every potential difference. The value reported by the code divides by the number of labels before multiplying by $p$.
+
+\section{Enumerating unit margins}
+With $b$ extra unit rows and $b$ extra unit columns, enumerate their respective locations. In the intersection block a specified row and column must agree on the presence of their common unit. The Boolean test in the code is necessary and sufficient for this consistency. The remaining entries on $H$ are determined. Every possible label has a unique such description. For a separate count let $l$ be the number of intersection units. Then
+\[
+ |Y|=\sum_{l=0}^b {b\choose l}^2 l!\,(MN)^{b-l}.
+\]
+Choose the paired rows and columns, match them bijectively, then assign each remaining unit independently to a free index on the opposite side. Thus $b=2$, $M=N=2$ gives $16+16+2=34$ labels.
+
+For each unsigned rectangle choose the orientation with positive northwest and southeast cells. At each label retain the type when its bounded increment produces another label. This counts every undirected edge once, including parallel types arising from different rectangles. A rectangle with zero bounded increment occurs once per label. No feasibility test on a particular filling of the free block is appropriate here. Those coordinates have already been eliminated through the common-interior argument.
+
+\section{Two tables with identical limiting intervals}
+Consider four rows and four columns with equal margin lists on the two sides. Set $h_L=\lfloor\sqrt L\rfloor$. The first two rows and columns have margins $L,L$ in both examples. The other margins are indicated in the first column.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Extra margins&Labels&$D$&Speed of $X_{11}/L$\\\midrule
+$1,1$&34&$33/646$&$33/2584$\\
+$1,h_L$&10&$23/304$&$23/1216$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both limiting intervals have length one in the free cell and each has signed proposal probability $1/144$. Their leading times are $2584H(\eps)/33$ and $1216H(\eps)/23$. The difference therefore persists without changing the total number of proposals available. In the second example the diverging margin is counted among the free margins, even though it disappears under scaling.
+
+\section{Executable calculation}
+The following program checks the strip formula up to 32 layers, four sizes with zero and one extra margin per side, and the two interval examples. Run \texttt{python3 check\_cells.py} with assertions enabled. The anchor check uses exact equality of fractions.
+\lstinputlisting{check_cells.py}

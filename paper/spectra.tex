@@ -1,0 +1,101 @@
+\chapter{Eigenvalues and projection kernels}\label{spectra}
+\section{Minimax with moving inner products}
+Use the intrinsic formulation of Chapter~\ref{energy}. Write $\lambda_{L,i}$ for the eigenvalues of $A_L$ and $\beta_i$ for those of $A_\infty$, starting with $i=0$. For fixed $k$, approximate an orthonormal basis of the first $k+1$ limit modes in form norm by smooth restrictions. Their Gram matrix is arbitrarily close to the identity and their energy matrix arbitrarily close to $\operatorname{diag}(\beta_0,\ldots,\beta_k)$.
+
+Apply the smooth recovery formula to each approximant. The formula is linear on smooth functions, so polarization gives convergence of all entries of the discrete Gram and energy matrices. The Gram matrix stays invertible. Maximizing the quotient on this fixed coefficient sphere and then improving the smooth approximations gives
+\[
+ \limsup_L\lambda_{L,k}\le\beta_k .
+\]
+The number of states diverges, so all these discrete spaces exist eventually.
+
+For the reverse inequality take a subsequence attaining the lower limit and extract strong limits of the first $k+1$ orthonormal eigenfunctions by compactness. The limiting functions remain orthonormal. For a unit vector of coefficients $a$, the energy of its discrete combination is at most $\lambda_{L,k}$. The lower inequality for this combination puts the limiting energy below the lower limit of $\lambda_{L,k}$. The continuum minimax principle on the span proves the reverse inequality. The argument is unaffected by ties.
+
+\section{Identifying limiting eigenfunctions}
+Take a sequence of unit eigenfunctions with bounded eigenvalues tending to $\beta$. Every strong subsequential limit $u$ has norm one. Applying the resolvent convergence to the eigenfunctions themselves gives
+\[
+ (1+A_\infty)^{-1}u=(1+\beta)^{-1}u .
+\]
+Thus $u$ belongs to the desired eigenspace. For $m=\lfloor L^2\rfloor$ the eigenfunction identity reads
+\[
+ u_L(z)=(1-\lambda_L/L^2)^{-m}
+        \sum_y\mu_L(y) H_m(z,y)u_L(y).
+\]
+The prefactor tends to $e^\beta$. Uniform kernel convergence and strong approximation give uniform convergence of the right side to $e^\beta S_1u$ evaluated at the projected point. For uniformity one can approximate the compact family $q_1(x,\cdot)$ by finitely many continuous tests in supremum norm. We choose this continuous representative of $u$.
+
+\section{Multiplicity and cancellation}
+Choose an interval isolating a positive eigenvalue with both endpoints outside the spectrum. The minimax result at the first and last indices inside and the adjacent indices outside shows that the number of discrete modes in this interval is eventually the continuum multiplicity. Extract their orthonormal basis simultaneously. The limits form an orthonormal basis of the entire eigenspace. Thus
+\[
+ \sum_{i\ {\rm in\ cluster}} u_{L,i}(z)u_{L,i}(y)
+ \longrightarrow \sum_{i\ {\rm in\ cluster}} u_i(\pi_Lz)u_i(\pi_Ly)
+\]
+uniformly, in the sense of a difference tending to zero. Orthogonal changes of basis preserve the sum. This gives the same limit on every extraction, proving the remaining assertion of Theorem C. For a fixed bounded interval with endpoints off the spectrum one can sum over its finitely many distinct eigenvalues. The zero mode, if included, has projection kernel one in both spaces. The adjacent-index argument excludes any additional modes in the gaps. A comparison of individual eigenvectors without a choice of frame could fail even on an unchanged graph with repeated eigenvalues.
+
+\section{The large-time coefficient on the limit body}
+Let $\beta=\beta_1$ and let $J(x,y)$ denote its projection kernel. If $\beta'$ is the next distinct eigenvalue, splitting a unit of smoothing from each end of the transition gives
+\[
+ q_t(x,y)-1=e^{-\beta t}J(x,y)+O(e^{-\beta'(t-2)})
+ \qquad(t\ge2).
+\]
+Indeed the remainder pairs the two bounded time-one densities through the semigroup on the orthogonal complement of constants and the first eigenspace. The operator norm there is $e^{-\beta'(t-2)}$. Consequently the worst distance has leading amplitude
+\[
+ a_*=\tfrac12\max_x\int|J(x,y)|\dd\nu_D(y)>0.
+\]
+Positivity follows because an orthogonal projection onto a nonzero subspace cannot have identically zero kernel. This coefficient describes the continuum tail. If a cluster splits in finite volume, convergence of the projection alone gives no uniform control on its individual exponential factors for arbitrarily long times.
+
+\chapter{Inverting the distance profile}\label{precision}
+\section{Compact intervals of time}
+Define
+\[
+ d(x,t)=\tfrac12\int |q_t(x,y)-1|\dd\nu_D(y),\quad
+ d_*(t)=\max_{x\in D}d(x,t).
+\]
+On every positive compact time interval the integrands form a compact family in the uniform norm as $x,t$ vary. Finite approximation in this norm gives uniform convergence of the corresponding grid integrals. Combining this observation with Chapter~\ref{heat} proves convergence of all the starting distances to their projected counterparts. Taking the maximum gives uniform convergence of the worst distances since the projected points become dense.
+
+For small times, the mass outside any ball of projected radius $\delta$ tends uniformly to zero as time decreases, by the graph tail bound. The mass of that ball at stationarity is small uniformly as $\delta\downarrow0$. For the discrete measures cover the possible centers by a finite $\delta$-net and bound the masses by those of closed balls of radius $2\delta$ under weak convergence. Their limiting upper bound is $C\delta^d$. For the limiting laws pass the same tail bound using a continuous cutoff outside a slightly smaller ball. Testing membership of the ball shows convergence of the distances to one uniformly in starts as $t\downarrow0$, with the discrete assertion understood after a limit inferior in $L$. At time zero the discrete value is $1-1/M$. Together with the late-time contraction this gives uniform absolute profile convergence on the entire time axis.
+
+\section{Strict crossing}
+For every $s>0$ positivity gives $q_s(x,y)\ge c_s>0$. Subtracting the common stationary component contracts any centered signed measure in TV by at most $1-c_s$. Hence
+\[
+ d(x,t+s)\le(1-c_s)d(x,t).
+\]
+The distance cannot reach zero at a finite time. If it did, applying the spectral theorem to the centered density at half that time and using injectivity of $S_{t/2}$ would give zero distance at half time. Iterating contradicts the small-time assertion. This proves strict decrease both pointwise and for the maximum.
+
+The inverse time is continuous jointly in $x$ and the level in $(0,1)$. Indeed a convergent sequence of arguments has inverse times in a common positive compact interval, and every limit of those times solves the same unique level equation. The analogous argument for the discrete curves uses the values at the first crossing and one step earlier. Their scaled time difference is $L^{-2}$. It follows that absolute threshold convergence is uniform over starts and levels in any compact subinterval of $(0,1)$. At these levels the limiting times are bounded below, so convergence is also relative.
+
+\section{No lower cutoff on the accuracy}
+Write $\theta_L=1-\lambda_{L,1}/L^2$ and $\rho_L=-L^2\log\theta_L$. For all sufficiently large $L$, $\theta_L$ is positive and $\rho_L\to\beta>0$. Take a first eigenfunction with supremum norm one and start where its absolute value is one. The bounded test inequality and mean zero give
+\[
+ \tfrac12 e^{-\rho_L m/L^2}\le d_{L,*}(m).
+\]
+For the reverse inequality run $\lceil L^2\rceil$ steps. The density from every start then has a bounded centered $L^2$ norm by smoothing. The remaining steps contract this norm by the corresponding power of $\theta_L$ because the spectrum is nonnegative. Enlarging a constant to absorb the initial block and earlier times gives
+\[
+ d_{L,*}(m)\le C e^{-\rho_L m/L^2}.
+\]
+The same argument applies to the continuum with $\beta$ replacing $\rho_L$, using continuous eigenfunctions. In particular
+\[
+ \left|\rho_L T_L(\eps)/L^2-\log(1/\eps)\right|\le C',
+\quad
+ \left|\beta\tau_C(\eps)-\log(1/\eps)\right|\le C'.
+\]
+The integer rounding error is absorbed in $C'$. In particular, with $u=\log(1/\eps)>C'$ the ratio $T_L(\eps)/(L^2\tau_C(\eps))$ lies between
+\[
+ \frac{\beta}{\rho_L}\frac{u-C'}{u+C'}
+ \quad\text{and}\quad
+ \frac{\beta}{\rho_L}\frac{u+C'}{u-C'}.
+\]
+Both bounds tend to one along every sequence of levels tending to zero, with no restriction on how fast $u$ grows. Any violation of Theorem B has a subsequence of levels converging in $[0,\eps_0]$. A positive limit contradicts compact inversion and a zero limit contradicts the exponential bounds. This finishes the proof.
+
+\section{A prescribed start one site off center}
+Use the half-lazy interval $0,\dots,n$ with $n$ even. The exact basis from Chapter~\ref{old22} has first two nonconstant eigenvalues
+$\cos^2(\pi/(2(n+1)))$ and $\cos^2(\pi/(n+1))$ for $P$. Start at $i=n/2+1$. The first cosine has magnitude $\sin(\pi/(n+1))\asymp n^{-1}$, the second tends in magnitude to one. Put $\beta=\pi^2/4$ and take $m=\lfloor a n^2\log n\rfloor$ with $a>0$ fixed.
+
+Testing each of the two bounded eigenfunctions gives a lower bound of constant order times the larger of $n^{-1-a\beta}$ and $n^{-4a\beta}$. For the upper bound take absolute values in the cosine expansion. The first mode contributes at most $C n^{-1-a\beta}$. The remaining sum is bounded by
+\[
+ C\sum_{j\ge2}\exp\{-m\pi^2 j^2/(4(n+1)^2)\}
+       =O(n^{-4a\beta}).
+\]
+The errors in the exponents for fixed modes are $O((\log n)/n)$. The series after its first term is bounded by a geometric series. Thus for level $n^{-p}$ with $p>0$ the scaled time divided by $n^2\log n$ tends to
+\[
+ \max\{(p-1)/\beta,\ p/(4\beta)\}.
+\]
+At the exact continuum midpoint the first mode is absent and the coefficient is $p/(4\beta)$. The crossover is $p=4/3$. For larger $p$ the vanishing initial component therefore affects the leading time. This is why the small-accuracy conclusion is stated for the worst start.

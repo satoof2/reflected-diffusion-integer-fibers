@@ -1,0 +1,310 @@
+\chapter{The square case and its clocks}
+To prove the growing-dimension comparisons of Chapter~\ref{diag}, we now isolate the square heat-flow estimate from \cite{birk}. We give its supporting results in the notation of that paper. All limits in the continuous estimates below concern $k\to\infty$. In the lattice comparison we first hold $k$ fixed. The direct weak-equation proof checks the factor $(k-1)^2$ in the square specialization of Theorem B.
+
+The object in these chapters is the Birkhoff polytope
+\[
+ \B=\{x\in\R^{k\times k}:x\one=x^\top\one=\one,\ x\ge0\},
+ \qquad k\ge2.
+\]
+The measure $\mu$ is relative volume divided by total relative volume. We write $I$ for the identity matrix, $\J$ for the matrix of ones and $U=\J/k$ for the barycenter.
+
+\section{The scale of the answer}
+
+Let $X$ have generator $\Delta$ in the affine hull, with normal reflection. A free coordinate in an orthonormal frame has variance $2t$ at time $t$. The space of admissible increments has dimension
+\[
+ d=(k-1)^2.
+\]
+
+\section{Distance to equilibrium}
+
+Let $P_t$ be the transition semigroup of $X$. For probability measures $\nu,\gamma$ we use
+\[
+ \|\nu-\gamma\|_{\tv}=\sup_A|\nu(A)-\gamma(A)|.
+\]
+For densities with respect to the same measure this equals half the integral of the absolute difference. Define
+\[
+ F_k(x,t)=\|P_t(x,\cdot)-\mu\|_{\tv},\qquad
+ D_k(t)=\sup_{x\in\B} F_k(x,t).
+\]
+At time zero both distances equal one. The mixing times are
+\begin{align*}
+ \tau_k(x,\alpha)&=\inf\{t:F_k(x,t)\le\alpha\},\\
+ \tau_k^*(\alpha)&=\inf\{t:D_k(t)\le\alpha\}.
+\end{align*}
+The notation $\tau_k^I$ refers to $x=I$. Symmetry gives this same mixing time at any permutation matrix. All these quantities concern a specified initial point or a supremum over points. There is no averaging over the starting table.
+
+\section{The affine hull}
+
+The Frobenius inner product is
+\[
+ \langle x,y\rangle=\sum_{i,j}x_{ij}y_{ij}.
+\]
+We use $|x|$ for its norm. The tangent space is
+\[
+ V=\{v:v\one=v^\top\one=0\}.
+\]
+The upper left $(k-1)\times(k-1)$ block is a complete set of linear coordinates on $V$. The remaining row and column are determined by the equations. These coordinates are convenient for counting integral points. The Euclidean metric on that block alone would give a different diffusion.
+
+With $P=I-\J/k$, the orthogonal projection onto $V$ is $\Pi v=PvP$. Its entrywise action is
+\[
+ (\Pi v)_{ij}=v_{ij}-v_{i\cdot}-v_{\cdot j}+v_{\cdot\cdot},
+\]
+where dots denote averages. The correction to one entry depends on noise in every cell. The same projection will appear in the boundary force.
+
+\section{Three clocks}
+
+We also use the dilated table
+\[
+ Y(v)=kX(v/k^2).
+\]
+Its margins are $k$, its typical equilibrium entry has size one, and its generator is again $\Delta$. Write $\widehat\mu$ for its invariant law and $\widehat P_v$ for its semigroup. A dimensionless time $s$ is defined by $v=ks$.
+
+\section{The square heat estimate}
+
+\begin{theorem}[Location of mixing]\label{th:square}
+For each fixed $0<\alpha<1$,
+\[
+ \lim_{k\to\infty} k\tau_k^I(\alpha)
+ =\lim_{k\to\infty} k\tau_k^*(\alpha)=\frac12 .
+\]
+More precisely, for fixed $c>0$ with $c\ne1/2$,
+\[
+ \lim_{k\to\infty} F_k(I,c/k)
+ =\lim_{k\to\infty} D_k(c/k)
+ =\begin{cases}1&c<1/2,\\0&c>1/2.\end{cases}
+\]
+\end{theorem}
+\citeproof{ch:finish}
+
+\begin{corollary}\label{co:ratio}
+For $0<a<b<1$ the ratio of the times to reach $a$ and $b$ tends to one, both from $I$ and in the worst case. At any fixed level the ratio of the worst time to the time from $I$ also tends to one.
+\end{corollary}
+\citeproof{ch:finish}
+
+For $0<a<1/2$ define
+\[
+ w_k^*(a)=\tau_k^*(a)-\tau_k^*(1-a).
+\]
+Use the same convention for $w_k^I(a)$. A general window inequality due to Salez \cite{salez} yields the following estimate.
+
+\begin{corollary}\label{co:window}
+For every fixed $0<a<1/2$,
+\[
+ \max\{w_k^*(a),w_k^I(a)\}
+ =O_a\left(\frac{\sqrt{\log k}}{k^{3/2}}\right).
+\]
+\end{corollary}
+\citeproof{ch:finish}
+
+\begin{proposition}\label{prop:vanish}
+For each $\eta>0$,
+\[
+ \sup_{x\in\B}\PP_x\left\{
+ \max_{ij}X_{ij}(1/(2k))>\eta\right\}\longrightarrow0.
+\]
+\end{proposition}
+\citeproof{ch:compare}
+
+\chapter{How the largest entries disappear}\label{squareest}
+\section{Forces at a face}
+
+This chapter describes the estimates responsible for the location of mixing. They are stated for the process $Y$ with margins $k$. Let $A$ have independent Brownian entries of variance rate two, and let $B=\Pi A$. The equations of reflection have the form
+\begin{align*}
+ Y_{ij}(v)={}&Y_{ij}(0)+B_{ij}(v)+L_{ij}(v)\\
+ &-R_i(v)-C_j(v)+G(v).
+\end{align*}
+Here $L_{ij}$ is nondecreasing and increases only at zeros of $Y_{ij}$. The last three terms use the row, column and overall averages of $L$. The normalization of the local pushes is specified in Chapter~\ref{ch:brown}.
+
+Suppose a cell stays large during a time interval. Its own cumulative push has zero increment. Pushes in its row and column pull it down. The overall average offsets part of that pull. A bound on the latter term by itself would say little about the two negative terms.
+
+\section{Two reflection estimates}
+
+For a function of the microscopic time $v$, let $\Delta_I$ denote its increment between $ku$ and $kt$ when $I=[u,t]$. The following propositions hold with probability tending to one uniformly over the initial table. In each statement the minimum interval length $\lambda>0$ and the tolerance $\eta>0$ are fixed. All indicated intervals lie in $[0,3]$.
+
+\begin{proposition}[Reflection in one row and column]\label{prop:A}
+Fix $0\le x<1$. Simultaneously for all cells and all intervals of length at least $\lambda$, if
+\[
+ Y_{ij}(ks)\ge kx\qquad(s\in I),
+\]
+then
+\[
+ \frac{\min(\Delta_I R_i,\Delta_I C_j)}{k|I|}
+ \ge \frac1{1-x}-\eta .
+\]
+\end{proposition}
+\citeproof{ch:row}
+
+For example, an entry occupying half its row throughout the interval forces the mean push in that row to grow at rate at least $2-\eta$. The singularity as $x$ approaches one expresses the shortage of space available to the other entries. The assertion uses fixed $x$.
+
+For the second estimate define
+\[
+ M(s)=\max_{ij}Y_{ij}(ks)/k,\qquad
+ Q(s)=k^{-3}\sum_{ij}Y_{ij}(ks)^2 .
+\]
+The quantity $Q$ is the average of the normalized cell size seen by a unit of mass sampled from the table. Thus $0\le Q\le M\le1$.
+
+\begin{proposition}[Reflection averaged over the table]\label{prop:B}
+Fix $0\le b<m$. Simultaneously for all intervals of length at least $\lambda$, if $Q\ge b$ and $M\le m$ throughout $I$, then
+\[
+ \frac{\Delta_I G}{k|I|}\ge \frac1{1-b/m}-\eta .
+\]
+\end{proposition}
+\citeproof{ch:global}
+
+
+\section{The comparison curves}
+
+An entry can become the largest entry at a random time. The argument uses an estimate holding on all intervals simultaneously so it can follow the entry selected at the end of an interval. The natural quantity to follow is
+\[
+ H=M+Q/2.
+\]
+An energy identity removes the common reflection term from the increments of a positive cell plus $Q/2$. This suggests comparing $H$ and $Q$ together.
+
+\begin{proposition}[Simultaneous comparison]\label{prop:curve}
+For fixed $\delta>0$ put $z(s)=1+\delta-\sqrt{2s}$. With probability tending to one, uniformly in the initial point,
+\[
+ H(s)< z(s)+z(s)^2/2,\qquad Q(s)< z(s)^2
+\]
+for every $0\le s\le1/2$.
+\end{proposition}
+\citeproof{ch:compare}
+
+
+\section{From cell sizes to total variation}
+
+
+The disappearance of entries of order $k$ in $Y$ leaves open a wide range of possible cell sizes. For example, a row spread equally over $\sqrt k$ cells would still have entries of order $\sqrt k$. At equilibrium the largest entry in the entire table is at most of logarithmic order with high probability.
+
+The next proposition bridges this gap. For a family of random variables indexed by the starting table, $Z_k=\Op(a_k)$ means that for each $\eta>0$ a constant $C$ can be chosen so that
+\[
+ \limsup_{k\to\infty}\sup_x\PP_x\{|Z_k|>Ca_k\}<\eta .
+\]
+The corresponding $\op$ notation denotes uniform convergence in probability after division by $a_k$.
+
+\begin{proposition}\label{prop:small}
+For each fixed $0<\epsilon<1$ there exists $C_\epsilon<\infty$ such that, with $Y(0)=kx$,
+\[
+ \sup_{x\in\B}\PP_{kx}\left\{
+ \sup_{(1/2+\epsilon)k\le v\le 2k}
+ \max_{ij}Y_{ij}(v)> C_\epsilon\log k
+ \right\}\longrightarrow0 .
+\]
+\end{proposition}
+\citeproof{ch:small}
+
+An interval estimate which allows a small multiple of the total push as an error will be useful here. It permits short intervals with an exceptionally large amount of reflection. The total push is then absorbed into a multiple of the energy.
+
+Once the maximum is small, the proof compares a smoothed law to equilibrium. Write $D(\nu\Vert\gamma)$ for relative entropy, with value $+\infty$ when absolute continuity fails. Let $W_2$ denote the quadratic Wasserstein distance computed with the Frobenius metric. The following comparison does not involve time.
+
+\begin{proposition}\label{prop:transport}
+Put $L=(\log k)^2$. Let $\nu_1,\nu_2$ be supported on the part of $k\B$ where each entry is at most $L$. If both satisfy
+\[
+ D(\nu_i\Vert\widehat\mu)\le Ck\log k,
+\]
+then
+\[
+ W_2^2(\nu_1,\nu_2)=O_C(k^{3/2}\log^{9/2} k).
+\]
+\end{proposition}
+\citeproof{ch:transport}
+
+The ambient matrix has $k^2$ coordinates, and the right hand side is $o(k^2)$. This improvement over a cost of order $k^2$ is what permits mixing in an arbitrarily small fixed fraction of the time scale $k$.
+
+
+\chapter{Integer contingency tables}
+\section{The unit rectangle walk}
+
+Let $\XX_{k,n}=n\B\cap\Z^{k\times k}$ and $\pi_{k,n}$ be uniform on this finite set. Independently at each step, hold with probability $1/2$. Otherwise choose an unordered pair of rows and an unordered pair of columns uniformly and choose a sign with equal probabilities. Add the resulting signed rectangle
+\[
+ (e_i-e_j)(e_l-e_m)^\top,\quad i<j,\quad l<m.
+\]
+A proposal producing a negative entry is rejected and counts as a step. In this chapter $e_i$ denotes a coordinate vector. The transition matrix is denoted by $K_n$, suppressing $k$.
+
+\section{Earlier work on tables}
+
+The fixed-size table problem is classical. Diaconis and Sturmfels \cite[Section 2.3, pp.~373--374]{ds} report a result of Diaconis and Saloff-Coste for a rectangle walk on the scale of the squared graph diameter. For the complete equal-margin tables here this diameter is between $n\sqrt{2k}/2$ and $kn$, as shown in Chapter~\ref{ch:paths}. In the equal-margin setting the total count $N=kn$ and the margin $n$ differ by a fixed factor when $k$ is fixed. An order estimate in $N$ with constants depending on the shape does not determine their dependence on $k$.
+
+The distribution on tables matters as well. Conditioning independent Poisson counts on margins can give weights proportional to $\prod_{ij}(x_{ij}!)^{-1}$. Our measure counts each table once. The issue already arises at $k=n=2$, where the three possible tables have equal mass here and relative factorial weights $1:4:1$.
+
+A rectangle heat bath redraws the chosen subtable from the entire feasible segment. Its jump can be comparable to $n$. The present walk performs a unit change even when the available segment is long. The limiting differential operator below records this choice.
+
+OpenAI \cite[Theorem 1.1]{openai} gives an exact uniform sampler for arbitrary prescribed margins. Its expected bit complexity is polynomial in both dimensions and the binary length of the margins. For $\XX_{k,n}$ this gives a polynomial in $k$ and $\log(n+1)$. Here the transition rule is fixed in advance. We count the attempted unit moves needed to reach a given total variation threshold and determine the leading constant in the iterated limit.
+
+\section{A uniform profile limit}
+
+For $a\in\XX_{k,n}$ set
+\[
+ D_n(a,m)=\|K_n^m(a,\cdot)-\pi_{k,n}\|_{\tv}.
+\]
+The continuous and discrete stationary measures are mutually singular. The two quantities in the next comparison are real-valued distance profiles, each computed with its own stationary measure.
+
+\begin{theorem}\label{th:profile}
+For each fixed $k\ge2$,
+\[
+ \lim_{n\to\infty}\sup_{\substack{a\in\XX_{k,n}\\t\ge0}}
+ \left|D_n(a,\lfloor n^2t\rfloor)-F_k(a/n,t/d)\right|=0 .
+\]
+Let $T_n(a,\alpha)$ be the first step with distance at most $\alpha$. For each fixed $0<\alpha<1$,
+\[
+ \max_a\left|T_n(a,\alpha)/n^2-d\tau_k(a/n,\alpha)\right|
+ \longrightarrow0.
+\]
+\end{theorem}
+\citeproof{ch:profile}
+
+In particular, the same clock applies at $nI$ and at an interior point. At the vertex only a small fraction of proposals are legal. An argument based solely on the interior covariance would leave the behavior at these initial points undetermined.
+
+\section{The iterated limit}
+
+Write $T_{k,n}^*(\alpha)=\max_a T_n(a,\alpha)$ and $T_{k,n}^I(\alpha)=T_n(nI,\alpha)$.
+
+\begin{theorem}\label{th:discrete}
+For $\sigma\in\{I,*\}$ and every fixed $0<\alpha<1$,
+\[
+ \lim_{k\to\infty}\lim_{n\to\infty}
+ \frac{T_{k,n}^{\sigma}(\alpha)}{kn^2}=\frac12 .
+\]
+For fixed $c>0$ the corresponding TV distances at $\lfloor ckn^2\rfloor$ steps have iterated limit one if $c<1/2$ and zero if $c>1/2$.
+\end{theorem}
+\citeproof{ch:profile}
+
+In terms of the total count $N=kn$, the natural denominator is $N^2/k$. The result gives a leading constant for this normalization. Even a relative error uniform over all $k$ sufficiently large would require information on how large $n$ must be as a function of $k$.
+
+\section{When both parameters grow}
+
+An initially concentrated table loses diagonal mass only through legal proposals. In low density this restriction is severe. A first-moment calculation suffices to separate the two limits.
+
+\begin{proposition}\label{prop:obstruction}
+Let $n=k$ and start at $kI$. For $0<\delta<1$, at
+\[
+ m=\lfloor(1-\delta)k^3\log k\rfloor
+\]
+the distance to $\pi_{k,k}$ tends to one. In particular, the ratio in Theorem~\ref{th:discrete} diverges along this diagonal for both choices of $\sigma$.
+\end{proposition}
+\citeproof{ch:profile}
+
+The obstruction persists even if attention is restricted to the single statistic $\tr X$. It concerns the number of attempted steps. A clock that counts only changes of state would require a separate analysis.
+
+
+\section{A one-dimensional check}
+
+At $k=2$ a point of $\B$ has the form
+\[
+ x(u)=\begin{pmatrix}u&1-u\\1-u&u\end{pmatrix},
+ \qquad 0\le u\le1.
+\]
+The induced segment has length two. In parameter $u$ the generator is $\frac14\partial_u^2$ with reflecting endpoints. The corresponding integer chain has $n+1$ points and moves one step each way with probability $1/4$ when both neighbors are present.
+
+\begin{proposition}\label{prop:segment}
+The continuous density relative to uniform measure on the parameter interval is
+\[
+ 1+2\sum_{j\ge1} e^{-j^2\pi^2t/4}
+ \cos(j\pi u)\cos(j\pi w).
+\]
+For this continuous kernel each endpoint maximizes TV at every positive time. The eigenvalues of the finite chain are
+\[
+ \cos^2\!\left(\frac{j\pi}{2(n+1)}\right),
+ \qquad j=0,\ldots,n.
+\]
+\end{proposition}
+\citeproof{ch:profile}

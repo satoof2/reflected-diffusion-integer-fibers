@@ -1,0 +1,87 @@
+\chapter{The limiting span}\label{structure}
+\section{Extracting offsets}
+Return to the notation of Chapter 4. In particular $L$ is now the spatial scale and $\cB$ is the move list. We work along the subsequence specified in Theorem A. We may extract further whenever needed, provided that the answer at the end is independent of those extra choices. Write $z^0=z_L^0$.
+Pass to extended limits
+\[
+ z^0_i/L\longrightarrow a_i\in[0,\infty].
+\]
+A coordinate with infinite limit cannot impose a restriction on a bounded displacement after scaling. Let $J$ denote the indices with finite limits. Every limit point $x$ satisfies
+\[
+ Ax=0,\qquad x_i+a_i\ge0\quad(i\in J).
+\]
+The converse requires some care. An arbitrarily small rounding error could violate several constraints that are tight throughout the slice.
+
+Let $I$ consist of those indices in $J$ for which equality holds at every point of $K$. The origin belongs to $K$, so $a_i=0$ on $I$. Introduce the rational space
+\[
+ W=\{x:Ax=0,\ x_I=0\}.
+\]
+We claim that $K$ is precisely the intersection in $W$ defined by the remaining inequalities.
+
+\section{A strict point without assuming convexity}
+For each $i\in J\setminus I$, choose a point of $K$ strict in that inequality. Their average $x_*$ is strict in all of them and belongs to $W$. If the list is empty take zero. We have used only linearity and nonnegativity of each slack in forming this average. Its membership in $K$ will follow from rounding.
+
+Choose an integer basis of $W\cap\Z^n$ spanning $W$ over the reals. Such a basis exists by rational row reduction and the subgroup theorem for free abelian groups. For any strict point $x$ in $W$, round the coefficients of $Lx$ in this basis to nearest integers. The resulting $u_L$ satisfies
+\[
+ Au_L=0,\quad (u_L)_I=0,\quad |u_L-Lx|\le c_W.
+\]
+On $I$ the vector $z^0+u_L$ keeps its original coordinates. On $J\setminus I$ its coordinates grow at least linearly and on the other rows they grow faster than $L$. It therefore belongs to $F_L$ for large $L$. Hausdorff convergence implies $x\in K$.
+
+For any weakly feasible $x\in W$, the points $(1-t)x+tx_*$ with $0<t\le1$ are strict. Closedness proves the claim. The inequalities describe a bounded set since $K$ was assumed compact. They contain a relatively open ball about $x_*$, so $V=W$. This also proves rationality of the direction space even for irrational limiting offsets.
+
+\section{The intrinsic lattice}
+Write $\Lambda=\ker_{\Z}A$ and $d=\dim V$. The kernel of restriction $\Lambda\to\Z^I$ is $V\cap\Z^n$. The image is free. Lift a basis of this image and adjoin it to a basis of the kernel. Denote the corresponding column matrices by $U$ and $B$ respectively. Every state has a unique expression
+\[
+ z=z^0+Bj+Ua,\qquad (j,a)\in\Z^d\times\Z^e .
+\]
+Here and below the transverse variable $a$ is a lattice label. The limiting offsets have already served their purpose. Define
+\[
+ D=\{x\in\R^d:Bx\in K\},\quad
+ S=S_L=\{a:\exists j,\ z^0+Bj+Ua\in F_L\}.
+\]
+Write $h=|S|$ and $w=1+\max_{a\in S}|a|_\infty$. With no transverse directions use the single empty label. Since the inverse coordinate map is a fixed linear map on the real kernel, Hausdorff convergence gives
+\[
+ w=o(L),\quad \sup_{(j,a)}\dist(j/L,D)=o(1).
+\]
+Here the supremum runs over states. Conversely every point of $D$ is approximated by some $j/L$.
+
+The map $a\mapsto U_Ia$ is injective. On the rows $I$ there is no dependence on $j$. In particular every label satisfies $z^0_I+U_Ia\ge0$. Conversely every integer $a$ satisfying this inequality and $|a|_\infty\le w$ occurs for large $L$. To see this, fix an interior point $x$ of $D$ and take $j$ nearest to $Lx$. Each row outside $I$ has a slack of order at least $L$ before adding $Ua$. The perturbation is uniformly $o(L)$.
+
+\chapter{Complete columns and boundary losses}\label{columns}
+\section{A common interior}
+Call $j$ a complete column when every $a\in S$ is present. For each compact subset $D'$ of the interior of $D$, all $j$ with $j/L\in D'$ are complete for large $L$. Indeed a finite inequality which is tight at an interior point must be tight on the whole body or have zero normal and constant zero slack. Both possibilities are included in $I$. Compactness gives a common lower bound on the remaining scaled slacks. This argument permits any fixed finite list of shifts of $j$ at the same time.
+
+For $g\in\cB$ write $g=Br_g+U\sigma_g$. A type $e=(a,g)$ has end label $c=a+\sigma_g\in S$. Even if $c=a$, the displacement $r_g$ can be nonzero. Let $J_e$ denote the initial columns on which this edge actually exists. For a single label $a$ use $J_a$ for its columns. With $D_{-\delta}$ the points of $D$ at distance at least $\delta$ from its boundary and $D_{+\delta}$ its closed $\delta$-neighborhood, we have
+\[
+ LD_{-\delta}\cap\Z^d\ \subseteq\ J_e,J_a\
+ \subseteq LD_{+\delta}\cap\Z^d
+\]
+for each fixed sufficiently small $\delta>0$ and all large $L$. Both inclusions are uniform in the varying labels and types.
+
+\section{Counting with varying weights}
+Let $b$ be continuous on a fixed compact neighborhood of $D$. Comparing the grid sums on the two parallel bodies gives
+\[
+ \sup_e\left|L^{-d}\sum_{j\in J_e} b(j/L)
+                -\int_D b(x)\dd x\right|\longrightarrow0.
+\]
+For signed $b$, bound the missing or added terms by $\|b\|_\infty$ times the grid count of the boundary band. At fixed $\delta$ the ordinary Riemann sums converge because these convex bodies have null boundary. Then let $\delta$ decrease to zero. The same proof works for $J_a$ and for finitely many entries of a matrix function. In particular
+\[
+ M=|F_L|\sim hL^d|D|.
+\]
+If weights $t_e$ satisfy $h^{-1}\sum_e|t_e|\le C$, the total replacement error after averaging with these weights still tends to zero. No maximum bound on a single $t_e$ is required.
+
+\section{Two maps onto the limit}
+Put $\pi_L(z)=\operatorname{proj}_D(j/L)$, where projection is Euclidean in the intrinsic coordinates. Uniformly on the states,
+\[
+ |B\pi_L(z)-X_Lz|\longrightarrow0.
+\]
+Indeed both points are within $o(1)$ of $(z-z^0)/L$. The projections can differ at finite size since $B$ need not preserve angles. The counting argument shows that the law of $\pi_L$ under $\mu_L$ converges to $\nu_D=\dd x/|D|$. The constant Jacobian $\sqrt{\det(B^\top B)}$ cancels after normalization, so the ambient image converges to normalized volume on $K$.
+
+The path estimates in Chapter~\ref{old11} and the fixed inverse coordinate map give constants $c,C>0$ with
+\[
+ c|\pi_L(z)-\pi_L(y)|\le d_G(z,y)/L
+ \le C|\pi_L(z)-\pi_L(y)|+o(1).
+\]
+The first bound uses nonexpansiveness of projection. The second uses the maximum transverse displacement $2w$ and the uniform distances of $j/L$ to $D$. Thus the graph diameter is comparable to $L$. The estimate is uniform even for states in incomplete columns.
+
+\section{Why counting alone is insufficient}
+On the path with $L+1$ points, put mass in a function taking value $\sqrt{L+1}$ at the left endpoint and zero elsewhere. Its normalized squared norm is one. Against any fixed continuous test it tends weakly to zero, and its entire squared norm lies in a column of vanishing mass. Its accelerated energy is $pL^2$. The compactness argument below uses a uniform energy bound to exclude precisely this behavior. A small count of missing sites alone would say nothing about it.

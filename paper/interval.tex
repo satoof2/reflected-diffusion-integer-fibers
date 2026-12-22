@@ -1,0 +1,166 @@
+\chapter{An interval benchmark}\label{old22}
+\section{An exact eigenbasis}
+For states $0,\ldots,n$ let $P$ choose a direction of length one, with the half-lazy rejection rule. For $0\le k\le n$ set
+\[
+ \theta_k=\frac{k\pi}{n+1},\qquad f_k(j)=\cos((j+1/2)\theta_k).
+\]
+The interior averaging rule gives
+\[
+ Pf_k(j)=\tfrac12(1+\cos\theta_k)f_k(j).
+\]
+At the left endpoint use $f_k(-1)=f_k(0)$ in the same recurrence. At the right endpoint use $f_k(n+1)=f_k(n)$, a consequence of $\sin((n+1)\theta_k)=0$. These identities encode the rejected proposals. The eigenvalues decrease strictly with $k$, so the $n+1$ functions form a basis by symmetry.
+
+In particular
+\[
+ t_{\rm rel}=\frac2{1-\cos(\pi/(n+1))}
+ \sim \frac4{\pi^2}n^2.
+\]
+This is a relaxation constant. Obtaining the mixing constant involves the remaining eigenfunctions as well as the slowest one.
+
+\section{The profile from the exact sum}
+Elementary summation of the geometric progression for the double angles shows $\sum_{j=0}^n f_k(j)^2=(n+1)/2$ for $k>0$. Thus the transition density with respect to uniform measure equals
+\[
+ (n+1)P^l(i,j)=1+2\sum_{k=1}^n
+ \cos^{2l}(\theta_k/2) f_k(i) f_k(j).
+\]
+Fix $t>0$ and put $l=\lfloor n^2t\rfloor$. For fixed $k$ the multiplier tends to $e^{-\pi^2k^2t/4}$. The bound $\cos u\le e^{-u^2/2}$ on $[0,\pi/2]$ follows by integrating $\tan u\ge u$. Hence for $t$ bounded below by a positive number and sufficiently large $n$ the tail is bounded by a summable Gaussian sequence independent of the starting and ending points.
+
+Writing $u_i=(i+1/2)/(n+1)$, we obtain convergence at the grid points, uniform in $i,j$, to
+\[
+ p_t(u,v)=1+2\sum_{k\ge1}e^{-\pi^2 k^2 t/4}
+ \cos(k\pi u)\cos(k\pi v).
+\]
+Continuity and uniform approximation by finite sums justify passage to the Riemann integrals of absolute differences. The maximum over the dense grids then converges to the maximum over $[0,1]$.
+
+\section{Why the endpoint is worst in the limit}
+Put $g_t(v)=p_t(0,v)-1$, extended evenly and with period two. The angle addition identity gives
+\[
+ p_t(u,v)-1=\tfrac12(g_t(v-u)+g_t(v+u)).
+\]
+The integral of the absolute value on $[0,1]$ is bounded by the average of the two integrals of $|g_t|$ over the shifted intervals. By evenness the second interval $[u,1+u]$ can be reflected to $[-1-u,-u]$. Together with $[-u,1-u]$ these intervals cover one full period. This proves that $u=0$ attains the maximum.
+
+Consequently the limiting distance is
+\[
+ d(t)=\int_0^1\left|\sum_{k\ge1}e^{-\pi^2 k^2t/4}
+ \cos(k\pi v)\right|\,dv.
+\]
+For completeness, the period-two density $1+g_t$ is positive. It equals twice the periodization of the real Gaussian density $(\pi t)^{-1/2}e^{-v^2/t}$, as is seen by computing Fourier coefficients. It has a positive minimum at every positive time, so a fixed additional time strictly contracts any positive distance. The density concentrates near zero as $t$ decreases to zero and converges uniformly to one as $t$ grows. Thus $d(t)=1/4$ has a unique solution. Bracketing it by two times proves convergence of the rescaled mixing times.
+
+\section{Finite computations}
+The companion program \texttt{check\_small.py} computes the exact first crossing of the threshold without floating-point comparisons. At time $l$, store $a_{ij}=4^l P^l(i,j)$ as an integer. To advance one step, add twice the old entry and its two neighbors, copying an endpoint in place of a missing neighbor. Put $m=n+1$. The threshold test is
+\[
+ 2\max_i\sum_j |ma_{ij}-4^l|\le m4^l.
+\]
+
+\tab{\begin{tabular}{rrrr}\toprule
+$n$&$\mix(1/4)$&$t_{\rm rel}$&$\mix(1/4)/n^2$\\\midrule
+1&1&2.000&1.0000\\
+2&3&4.000&0.7500\\
+4&9&10.472&0.5625\\
+8&31&33.163&0.4844\\
+16&110&117.461&0.4297\\
+32&413&441.689&0.4033\\
+\bottomrule\end{tabular}}{Exact proposal counts and rounded relaxation times. In a balanced two-by-two table $n$ is the common margin, half the total count.}
+
+Even here, replacing the finite time by its leading asymptotic expression at small widths incurs visible error. The uniform theorem estimates the growth rate. It does not claim that substituting a limiting coefficient gives an upper bound for finite samples.
+
+\chapter{Checks on small fibers}\label{old23}
+\section{Testing the cell formula}
+There are two distinct enumerations in the table check. The first loops over the six entries of a two-by-three table, retaining those with total at most four. It groups the results by ordered margins. The second takes margins from the resulting list and enumerates possible first rows using the column bounds. Once that row is fixed, the second is uniquely determined.
+
+For total $j$, the possible margin pairs number
+\[
+ (j+1)\binom{j+2}{2}.
+\]
+All such pairs are feasible by the label construction. At totals zero through four the counts are $1,6,18,40,75$, respectively. The two enumerations agree on the state counts for all 140 pairs. For each pair the maximum of the three first-row widths agrees with the four-term formula of Corollary~\ref{co:two}. It suffices to take the first row since the second entries are the corresponding column sums minus those values.
+
+These checks include zero margins, a single feasible table and heavily forced cells. The proof covers arbitrary sizes. The finite calculation is a check of conventions that often cause disagreements between implementations.
+
+\section{A lattice check for balanced designs}
+Use the integer vector $y=2z$ in the Walsh representation. Each coordinate satisfies $|y_i|\le\lambda$ because $S-2a\ge\max_i|z_i|$. The constraints reduce to
+\begin{align*}
+ y_i&\equiv\lambda \pmod 2,\\
+ \lambda+\sum_i y_i&\equiv0\pmod4,\\
+ \sum_i|y_i|-2\min_i|y_i|\mathbf1_{\prod_i y_i>0}&\le\lambda.
+\end{align*}
+Even when the product vanishes, the correction is zero. Starting from any retained vector, search the resulting finite set by adding $\pm2$ in two distinct coordinates. The all-positive cell is $(\lambda+\sum_i y_i)/4$.
+
+\tab{\begin{tabular}{rrrr}\toprule
+$\lambda$&runs&states&cell width\\\midrule
+1&4&0&undefined\\
+2&8&10&1\\
+3&12&16&2\\
+4&16&51&2\\
+5&20&96&3\\
+6&24&196&4\\
+7&28&336&4\\
+8&32&581&5\\
+\bottomrule\end{tabular}}{The search visits every retained state at each feasible index. The count is before quotienting by permutations of factors or level reversals.}
+
+\section{What makes a useful check}
+The interval computation tests a transition matrix and all its starting points. The table computation tests a projection and the extrema of its image. The design computation tests a congruence class, a boundary inequality and connectivity. Their logical roles differ.
+
+\begin{description}
+\item[Time.] A first crossing must be compared with every earlier time or obtained by a monotone search. The program proceeds in increasing order from the identity kernel.
+\item[Width.] Maximizing a cell over labeled assignments and taking the number of resulting tables are different operations. Both checks enumerate count vectors exactly once within each fiber.
+\item[Connectivity.] Legal changes are tested against the complete set of retained states. The search uses both signs and includes no step of degree six.
+\end{description}
+
+The design test evaluates all sixteen signed inequalities directly, independently of the shortcut using the minimum absolute coordinate. A further test forms the binary three-way switches by exchanging coordinates of each unordered observation pair. Both possible choices of the decreasing pair occur, so after identifying opposite signs it divides the resulting multiplicities by two. It checks the action on each pair and triple contrast from Chapter~\ref{threeop}.
+
+Run \texttt{python3 check\_small.py} in the source directory. No external package, seed or network access is required. All equality checks are integral. The trigonometric expression for the relaxation time is evaluated in floating point only for display. The loops over small sizes are intended for reproducibility and are not the algorithms used to prove the asymptotic estimates.
+
+\chapter{Tests of the hypotheses}\label{old24}\label{tests}
+\section{Changing the move list with the fiber}
+Consider the same path states $0,\ldots,n$ with total $n$ in two variables. If the list includes all multiples $j(1,-1)$ for $1\le j\le n$, every pair of distinct states has transition probability $1/(4n)$. Write $M=n+1$ and $\Pi$ for uniform averaging. Then
+\[
+ P=(1-M/(4n))I+\frac M{4n}\Pi.
+\]
+Diagonalization, or direct multiplication, gives
+\[
+ d_P(t)=(1-1/M)(1-M/(4n))^t.
+\]
+The time at threshold $1/4$ is bounded independently of $n$. The coordinate width still equals $n$. The newly available long jumps violate the bounded-step assumption behind the coordinate variance lower bound.
+
+Keeping a fixed short list and assigning a move a probability that tends to zero can have the opposite effect. On a product of two intervals, choosing one coordinate with probability $p_n$ slows its projected relaxation by $1/p_n$. A bound uniform over all choices of positive weights is therefore impossible.
+
+\section{Choosing a legal neighbor}
+Let $d_x$ be the degree in a connected graph with at least two vertices. A proposal uniform on the feasible neighbors has probabilities $q(x,y)=1/d_x$ on edges. Detailed balance instead holds for the probability proportional to $d_x$, since $d_xq(x,y)=1$ on each oriented edge.
+
+To preserve uniform mass, accept the proposal with probability $\min(1,d_x/d_y)$. With half holding the off-diagonal weights become
+\[
+ \widehat P(x,y)=\frac1{2\max(d_x,d_y)}.
+\]
+The graph is unchanged and $1\le d_x\le2s$. These weights lie between $1/(4s)$ and $1/2$. The energy comparison, local variance proof and coordinate upper estimate on the gap carry over. The spectrum remains nonnegative. Consequently the same two-sided time estimate holds for this corrected feasible-neighbor walk with a fixed list.
+
+This conclusion concerns the comparison of two kernels on one fixed family. The number of directions to test and the work needed to compute both degrees can matter substantially in a growing-dimensional implementation.
+
+\section{Changing the target measure}
+On the path $0,\ldots,n$ let a target have masses proportional to $2^{-j}$. Use the same lazy unit proposal, accepting decreases and accepting increases with probability $1/2$. From every positive interior point the drift toward zero is $1/8$. At $n$ it is $1/4$.
+
+Run two chains with common increments, decrementing with probability $1/4$, incrementing with probability $1/8$, and otherwise staying put. Clip both results to the interval. The updates preserve order. Once the chain started from $n$ hits zero, all possible initial states have coalesced. If $T$ is that hitting time, summing the drift for the stopped process gives
+\[
+ 0\le \mathbb E X_{t\wedge T}\le n-\tfrac18\mathbb E(t\wedge T).
+\]
+Thus $\mathbb E T\le8n$ and the coupling bound gives $\mix(1/4)\le32n$. Conversely a start at $n$ stays above $n/2$ for the first $\lfloor n/2\rfloor-1$ steps, while the stationary mass there tends to zero. Hence the order is $n$.
+
+The example has exactly the same graph and width as the uniform interval. The difference occurs because one end carries exponentially little stationary mass. The two separated balls used for the variance lower bound no longer have comparable mass.
+
+\section{A growing binary cube}
+Take $q$ independent binary pairs with $x_i+y_i=1$, updated by choosing one pair uniformly and one sign uniformly after the extra hold. The state space is a $q$-dimensional cube in its reduced coordinates. Every original coordinate has width one. Each step flips a particular bit with probability $1/(4q)$.
+
+A sign character of one bit is therefore an eigenfunction with eigenvalue $1-1/(2q)$. The eigenfunction lower bound gives a time at least of order $q$ at fixed precision. Thus even a width of one permits arbitrarily long mixing times when the matrix changes.
+
+\tab{\begin{tabular}{>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.44\linewidth}}\toprule
+Modification&Effect on the argument\\\midrule
+All multiples allowed&One move can cross the width.\\
+Vanishing move weights&The energy lower bound deteriorates.\\
+Feasible neighbors only&Degree bias changes stationarity.\\
+Geometric target&An extreme ball loses mass.\\
+Growing binary cube&The constants depend on dimension.\\
+\bottomrule\end{tabular}}{Each example changes a specific input of the theorem.}
+
+
+\section{Choosing proposal weights}
+Fix one fiber and a collection of move directions. Among probability vectors $p$ on these directions, consider the gap as a function of $p$. For each normalized mean-zero $f$, the Dirichlet form is linear in $p$. Its minimum over such functions is concave. If a symmetry group of the fiber acts transitively on the directions, averaging the weights over the group gives the uniform vector. Concavity and invariance then show that uniform weights maximize the gap.
+
