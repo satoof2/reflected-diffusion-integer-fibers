@@ -37,3 +37,21 @@ Finally specify the requested conclusion. For a common limit body with proportio
 All constants in the graph argument may depend on $A$ and the move list. They are uniform over the right hand sides being considered. The square analysis from Chapter~\ref{ch:brown} to Chapter~\ref{ch:finish} works on a continuous family with increasing dimension and supplies an independent dimension estimate. Chapters~\ref{ch:paths}--\ref{ch:profile} verify the lattice clock directly at fixed size. Their constants may depend on $k$. None of the fixed-matrix assertions alone implies the increasing-square threshold.
 
 For the obstruction at $L=k$ only counting and stationarity are needed. The proof works for extra margins of unequal sizes with common total $B$ on the two sides. It gives a lower bound without an upper estimate on the same joint scale. The two-limit conclusion and the diagonal lower bound therefore answer different asymptotic questions.
+
+\clearpage
+\section{Formal verification in Lean}\label{sec:lean}
+
+In the namespace \texttt{ReflectedFiber.Main}, the proofs
+\texttt{theoremA}, \texttt{theoremB} and \texttt{theoremC} correspond to the three main results of Chapters~4 and~6. The declaration \texttt{mainTheorem} proves their joint statement, \texttt{ReflectedFiber.MainTheorem}.
+
+\para{Hypotheses.}
+The matrix and moves are fixed. The scales are positive integers tending to infinity. Each fiber is finite, nonempty and connected. The translated, rescaled fibers converge in Hausdorff distance to a compact set with at least two points. The proof supplies a subsequence with the bounded-coordinate data of Theorem~A. All three conclusions hold on any such subsequence.
+
+\para{Quantifiers.}
+Theorem~A gives the effective matrix. For every such matrix, Theorem~B gives the heat kernel and proves both limits. In particular, given $0<\varepsilon_0<1$ and a relative error tolerance, one index suffices for all $0<\varepsilon\le\varepsilon_0$. Theorem~C covers paths from converging initial points, including vertices, eigenvalues with multiplicity, and projection kernels for isolated clusters.
+
+\para{Verification.}
+Run \texttt{lean/scripts/check.sh main} at the root of the \href{https://github.com/satoof2/reflected-diffusion-integer-fibers}{companion repository}. The proof uses Lean~4.36.0, mathlib and the Gaussian bounds from the FiberMix library accompanying \cite{fib}. The audit permits only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} as axiom dependencies.
+
+\para{Scope.}
+The repository lists further results of Chapter~6 separately. The main check covers A, B and C. Model-specific estimates and the numerical enclosure in Appendix~B require separate arguments.

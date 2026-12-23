@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""Run `check.sh` (build and axiom audit) without duplicating a run in progress.
+
+    scripts/audit-queue [--fresh] [main|consequences|all]
+
+One run per worktree and target at a time. A request that had to wait uses the result of another
+run only if that run *started after the request was made* and passed; so any number of simultaneous
+requests cost at most two runs. Every later request runs the audit again: results are never looked
+up by content, because no complete key is known (importing a module executes its `initialize`
+blocks, which may read anything). `--fresh`, or `scripts/check.sh` itself, never uses another run.
+
+A pass also requires that every module was reported and that the audited sources and build products
+did not change during the run. Exit code: 0 pass; 75 inconclusive, because one of these two failed;
+otherwise that of the failing command. Only passes are shared, not failed, killed or inconclusive
+runs. .lake/packages is taken as fixed. Tests: scripts/test_audit_queue.py.
+
+State is in .lake/audit/. TARGET.runs is both the lock (flock, inherited by the audit, so it is
+held until the last process of the run is gone) and the journal of runs; TARGET.log is the output.
+"""
+import fcntl, hashlib, json, os, re, signal, subprocess, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STATE = ROOT / ".lake/audit"
+LIB = "ReflectedFiber"
+# The build targets of `check.sh`; `all` is the whole library.
+TARGETS = {
+    "main": [f"{LIB}.Main", f"{LIB}.Test.Main"],
+    "consequences": [f"{LIB}.Consequences", f"{LIB}.Test.Consequences"],
+    "all": [LIB],
+}
+INCONCLUSIVE = 75
+SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
+KEEP = ("HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "ELAN_HOME", "LEANQ_HOME", "LEAN_NUM_THREADS")
+
+
+def say(msg):
+    print(f"scripts/audit-queue: {msg}", file=sys.stderr, flush=True)
+
+
+def clean_env():
+    """The environment of the audit, equal for all agents; a differing one prevents sharing."""
+    env = {k: os.environ[k] for k in KEEP if k in os.environ}
+    elan = env.get("ELAN_HOME") or str(Path.home() / ".elan")
+    env["PATH"] = f"{elan}/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+    return env
+
+
+# --- what the run is about ---
+
+def closure(target):
+    """Library modules that the target imports. Matches in comments only add modules."""
+    if target == "all":
+        return sorted(p.relative_to(ROOT).with_suffix("") for p in (ROOT / LIB).rglob("*.lean"))
+    todo, seen = list(TARGETS[target]), set()
+    while todo:
+        path = Path(*todo.pop().split("."))
+        source = ROOT / path.with_suffix(".lean")
+        if path not in seen and source.exists():
+            seen.add(path)
+            todo += re.findall(rf"\bimport\s+(?:all\s+)?({LIB}\.[\w.]+)", source.read_text())
+    return sorted(seen)
+
+
+def sources(target):
+    files = [p.with_suffix(".lean") for p in closure(target)]
+    files += map(Path, ("lakefile.toml", "lake-manifest.json", "lean-toolchain"))
+    files += (Path("scripts") / f for f in ("check.sh", "lake", "AxiomAudit.lean"))
+    return {str(f): hashlib.sha256((ROOT / f).read_bytes()).hexdigest()
+            for f in files if (ROOT / f).exists()}
+
+
+def products(target):
+    """Identity of each build product. The ctime of a file linked to the Lake cache also changes
+    when another worktree uses it, but each module has a trace file of its own."""
+    found = {}
+    for path in closure(target):
+        for f in (ROOT / ".lake/build/lib/lean" / path.parent).glob(path.name + ".*"):
+            s = f.stat()
+            own = s.st_ctime_ns if f.suffix in (".trace", ".hash") else 0
+            found[str(f.relative_to(ROOT))] = (s.st_ino, s.st_size, s.st_mtime_ns, own)
+    return found
+
+
+def changed(old, new):
+    return sorted(k for k in old.keys() | new.keys() if old.get(k) != new.get(k))
+
+
+# --- lock and journal ---
+
+def request(target):
+    """Open the journal and note its length: later bytes are from runs after this request."""
+    path = STATE / f"{target}.runs"
+    while True:
+        STATE.mkdir(parents=True, exist_ok=True)
+        fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_APPEND, 0o644)
+        asked = os.fstat(fd).st_size
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            last = (records(fd, 0) or [{}])[-1]
+            say(f"`{target}` is being audited (pid {last.get('pid')}, since {last.get('time')}); waiting")
+            fcntl.flock(fd, fcntl.LOCK_EX)
+        try:
+            if os.path.samestat(os.fstat(fd), os.stat(path)):
+                return fd, asked
+        except FileNotFoundError:
+            pass
+        os.close(fd)  # the state was deleted while this was waiting
+
+
+def records(fd, start):
+    found = []
+    for line in os.pread(fd, max(0, os.fstat(fd).st_size - start), start).split(b"\n"):
+        try:
+            found.append(json.loads(line))
+        except ValueError:
+            pass  # empty, or cut off by a crash
+    return found
+
+
+def append(fd, **record):
+    os.write(fd, b"\n" + json.dumps(record).encode() + b"\n")
+
+
+def shared_pass(fd, asked, identity):
+    """The last run, if it started after the request in the same environment and passed."""
+    last = records(fd, asked)[-2:]
+    return (len(last) == 2 and last[0].get("event") == "start" and last[1].get("event") == "pass"
+            and last[0].get("identity") == identity and last[1])
+
+
+# --- run ---
+
+def on_signal(signum, _):
+    for s in SIGNALS:
+        signal.signal(s, signal.SIG_IGN)  # let the cleanup finish
+    raise SystemExit(128 + signum)
+
+
+def run(command, env, lock, log):
+    """Run in a process group of its own, so that all of it can be stopped with this process."""
+    child = subprocess.Popen(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             pass_fds=(lock,), start_new_session=True)
+    try:
+        for line in child.stdout:
+            log.write(line)
+            sys.stdout.buffer.write(line)
+            sys.stdout.buffer.flush()
+        code = child.wait()
+        return code if code >= 0 else 128 - code
+    finally:
+        if child.returncode is None:
+            for s in (signal.SIGTERM, signal.SIGKILL):
+                try:
+                    os.killpg(child.pid, s)
+                    child.wait(timeout=5)
+                except (ProcessLookupError, PermissionError, subprocess.TimeoutExpired):
+                    pass
+
+
+def audit(target, env, lock, log):
+    before = sources(target)
+    code = run(["scripts/lake", "build", *TARGETS[target]], env, lock, log)
+    if code == 0:
+        built = products(target)
+        code = run(["scripts/check.sh", target], env, lock, log)
+    if code != 0:
+        return code, None
+    log.seek(0)
+    reported = set(re.findall(r"^(\S+): \d+ declarations, axioms", log.read().decode(), re.M))
+    expected = {".".join(p.parts) for p in closure(target)} if target == "all" else {*TARGETS[target]}
+    if missing := sorted(expected - reported):  # e.g. an imported `initialize` ended the process
+        say(f"exit code 0, but {len(missing)} modules were not reported: {', '.join(missing[:5])}")
+        return INCONCLUSIVE, None
+    if diff := changed(before, sources(target)) + changed(built, products(target)):
+        say(f"passed, but {len(diff)} inputs changed meanwhile; run it again: {', '.join(diff[:5])}")
+        return INCONCLUSIVE, None
+    return 0, hashlib.sha256(json.dumps(before, sort_keys=True).encode()).hexdigest()
+
+
+def main():
+    args = sys.argv[1:]
+    fresh = "--fresh" in args
+    args = [a for a in args if a != "--fresh"] or ["all"]
+    if len(args) != 1 or args[0] not in TARGETS:
+        sys.exit("usage: scripts/audit-queue [--fresh] [main|consequences|all]")
+    target = args[0]
+    for s in SIGNALS:
+        signal.signal(s, on_signal)
+    env = clean_env()
+    identity = hashlib.sha256(json.dumps(env, sort_keys=True).encode()
+                              + Path(__file__).read_bytes()).hexdigest()
+    if "TMPDIR" in os.environ:
+        env["TMPDIR"] = os.environ["TMPDIR"]
+    lock, asked = request(target)
+    log_file = STATE / f"{target}.log"
+    if not fresh and (done := shared_pass(lock, asked, identity)):
+        sys.stdout.write(log_file.read_text())
+        sys.stdout.flush()
+        say(f"passed in the run of pid {done['pid']}, started after this request; "
+            f"inputs {done['inputs'][:16]}")
+        return 0
+    append(lock, event="start", pid=os.getpid(), time=time.strftime("%F %T"), identity=identity)
+    with open(log_file, "w+b") as log:
+        code, inputs = audit(target, env, lock, log)
+    if code == 0:
+        append(lock, event="pass", pid=os.getpid(), time=time.strftime("%F %T"), inputs=inputs)
+        say(f"passed; inputs {inputs[:16]}")
+    else:
+        append(lock, event="fail", pid=os.getpid(), time=time.strftime("%F %T"), code=code)
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

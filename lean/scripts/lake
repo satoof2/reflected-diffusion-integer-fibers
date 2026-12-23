@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""Drop-in `lake` for several agents working on one machine.
+
+    scripts/lake build ReflectedFiber.Core     # any lake command, from any Lean project
+    scripts/lake env lean Scratch.lean
+    scripts/lake --setup                       # share an existing .lake/packages (see 3)
+    scripts/lake --status                      # who is compiling, who is waiting
+    scripts/lake --slots 3                     # machine-wide limit (default 2)
+
+1. Every `lean`/`leanir` process started through this script takes one of N machine-wide slots.
+   Lake itself is not limited, so a build waiting for its turn costs almost nothing. The slot is
+   an flock held by the compiler process: it is released however that process ends.
+2. Outputs of packages with `enableArtifactCache = true` go to a content-addressed Lake cache
+   common to all worktrees: a module is compiled once per (source, imports, options), not once
+   per worktree.
+3. `.lake/packages` is a link to one shared copy per manifest. This saves 4.8 GB per worktree
+   and lets concurrent processes share the memory-mapped `.olean` files. The link is made on the
+   first run in a new worktree; `--setup` converts a worktree that has its own copy.
+
+State is in ~/.cache/leanq (override: LEANQ_HOME) and can be deleted when no build is running,
+except `packages/`, to which the worktrees link; run `--setup` again after deleting that.
+"""
+import fcntl, hashlib, json, os, shutil, subprocess, sys, time
+from pathlib import Path
+
+HOME = Path(os.environ.get("LEANQ_HOME") or Path.home() / ".cache/leanq")
+DEFAULT_SLOTS = 2
+
+
+def die(msg):
+    sys.exit(f"scripts/lake: {msg}")
+
+
+def open_lock(name):
+    """flock works on read-only descriptors, so sandboxed agents can use existing lock files."""
+    path = HOME / "locks" / name
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+    return os.open(path, os.O_RDONLY)
+
+
+def try_lock(fd):
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return True
+    except BlockingIOError:
+        return False
+
+
+def slot_count():
+    try:
+        return max(1, int((HOME / "slots").read_text()))
+    except (OSError, ValueError):
+        return DEFAULT_SLOTS
+
+
+# --- compiler side: this file is also installed as `lean` and `leanir` in a shadow sysroot ---
+
+def run_compiler(tool):
+    real = Path(os.environ["LEANQ_REAL_SYSROOT"]) / "bin" / tool
+    args = sys.argv[1:]
+    # `lean --githash`, `--print-prefix`, ... only print information.
+    if any(not a.startswith("-") for a in args) or "--stdin" in args:
+        by_lake = tool == "leanir" or "--setup" in args
+        parent = os.getppid()
+        turnstile = open_lock("turnstile")
+        fcntl.flock(turnstile, fcntl.LOCK_EX)  # only the head of the queue polls the slots
+        while True:
+            if by_lake and os.getppid() != parent:
+                sys.exit(1)  # the build was killed (e.g. by a timeout) while this was waiting
+            if (slot := take_slot()) is not None:
+                break
+            time.sleep(0.1)
+        os.close(turnstile)
+        os.set_inheritable(slot, True)  # keep the lock across exec
+    os.execv(real, [str(real), *args])
+
+
+def take_slot():
+    for i in range(slot_count()):
+        fd = open_lock(f"slot{i}")
+        if try_lock(fd):
+            return fd
+        os.close(fd)
+    return None
+
+
+# --- lake side ---
+
+def project_root():
+    for d in [Path.cwd(), *Path.cwd().parents]:
+        if (d / "lean-toolchain").exists():
+            return d
+    die("no lean-toolchain in this directory or above")
+
+
+def elan_bin(name):
+    found = Path(os.environ.get("ELAN_HOME") or Path.home() / ".elan") / "bin" / name
+    return str(found) if found.exists() else name
+
+
+def shadow_sysroot(real):
+    """A copy of the toolchain layout (symlinks) whose `lean` and `leanir` are this script."""
+    source = Path(__file__).resolve().read_bytes()
+    key = hashlib.sha256(source + str(real).encode()).hexdigest()[:16]
+    shadow = HOME / "sysroots" / key
+    if not shadow.exists():
+        tmp = shadow.with_name(f"{key}.{os.getpid()}")
+        (tmp / "bin").mkdir(parents=True)
+        for f in real.iterdir():
+            if f.name != "bin":
+                (tmp / f.name).symlink_to(f)
+        for f in (real / "bin").iterdir():
+            if f.name in ("lean", "leanir"):
+                (tmp / "bin" / f.name).write_bytes(source)
+                (tmp / "bin" / f.name).chmod(0o755)
+            else:
+                (tmp / "bin" / f.name).symlink_to(f)
+        try:
+            tmp.rename(shadow)
+        except OSError:  # another process was faster
+            shutil.rmtree(tmp)
+    return shadow
+
+
+def run_lake(args):
+    root = project_root()
+    if (root / ".lake/packages").is_symlink():
+        if args[:1] in (["update"], ["upgrade"]):
+            die("`.lake/packages` is shared with other worktrees. Remove the link before "
+                "`lake update`, then run `scripts/lake --setup` for the new manifest.")
+        if args == ["clean"]:
+            die("a bare `lake clean` would delete the mathlib shared with other worktrees. "
+                "Name the package: `scripts/lake clean ReflectedFiber`.")
+    if not (root / ".lake/packages").exists() and "mathlib" in dict(locked_packages(root)):
+        setup()  # new worktree
+    real = Path(subprocess.run([elan_bin("lean"), "--print-prefix"], cwd=root, text=True,
+                               check=True, stdout=subprocess.PIPE).stdout.strip())
+    shadow = shadow_sysroot(real)
+    os.environ.update(
+        LAKE_OVERRIDE_LEAN="true",
+        LEAN_SYSROOT=str(shadow),
+        LEANQ_REAL_SYSROOT=str(real),
+        # Off for dependencies. A package that sets `enableArtifactCache` itself takes precedence.
+        LAKE_ARTIFACT_CACHE="false",
+        LAKE_CACHE_DIR=str(HOME / "artifacts"),
+    )
+    if args[:1] == ["env"] and len(args) > 1:
+        # `lake env` puts the real toolchain first in PATH; put the shadow one before it.
+        path = f"{shadow}/bin:{os.environ.get('PATH', '')}"
+        args = ["env", "/usr/bin/env", f"PATH={path}", *args[1:]]
+    lake = real / "bin/lake"
+    os.execv(lake, [str(lake), *args])
+
+
+def locked_packages(root):
+    try:
+        manifest = json.loads((root / "lake-manifest.json").read_text())
+    except FileNotFoundError:
+        return []
+    return sorted((p["name"], p.get("rev") or "") for p in manifest["packages"])
+
+
+def setup():
+    root = project_root()
+    packages = root / ".lake/packages"
+    locked = locked_packages(root)
+    if "mathlib" not in dict(locked):
+        die("lake-manifest.json does not lock mathlib; nothing to share")
+    toolchain = (root / "lean-toolchain").read_text().strip()
+    key = hashlib.sha256(json.dumps([toolchain, locked]).encode()).hexdigest()[:16]
+    store = HOME / "packages" / key
+    fcntl.flock(open_lock("setup"), fcntl.LOCK_EX)
+    if packages.is_symlink():
+        if packages.resolve() == store.resolve() and store.exists():
+            return print(f"already shared: {store}", file=sys.stderr)
+        packages.unlink()
+    store.parent.mkdir(parents=True, exist_ok=True)
+    if not store.exists():
+        if not packages.exists():
+            print("downloading mathlib (once per manifest)", file=sys.stderr)
+            subprocess.run([elan_bin("lake"), "exe", "cache", "get"], cwd=root, check=True)
+        packages.rename(store)
+    elif packages.exists():
+        packages.rename(packages.with_name("packages.unshared"))
+        print(f"previous copy kept in {packages}.unshared; delete it once a build succeeds",
+              file=sys.stderr)
+    packages.parent.mkdir(exist_ok=True)
+    packages.symlink_to(store)
+    print(f"shared: {packages} -> {store}", file=sys.stderr)
+
+
+def status():
+    n = slot_count()
+    busy = 0
+    for i in range(n):
+        fd = open_lock(f"slot{i}")
+        busy += not try_lock(fd)
+        os.close(fd)
+    print(f"slots: {busy} of {n} busy")
+    shims = str(HOME / "sysroots")
+    for line in subprocess.run(["ps", "-Awwo", "pid=,etime=,rss=,command="], text=True,
+                               stdout=subprocess.PIPE).stdout.splitlines():
+        pid, etime, rss, command = line.split(None, 3)
+        words = command.split()
+        waiting = any(w.startswith(shims) for w in words[:3])
+        if waiting or Path(words[0]).name in ("lean", "leanir"):
+            source = next((w for w in words[1:] if w.endswith((".lean", ".setup.json"))
+                           and not w.startswith(shims)), "")
+            print(f"{'waiting' if waiting else 'running'}  pid {pid}  {etime}  "
+                  f"{int(rss) // 1024} MB  {source}")
+
+
+def main():
+    tool = Path(sys.argv[0]).name
+    if tool in ("lean", "leanir"):
+        run_compiler(tool)
+    args = sys.argv[1:]
+    if args == ["--setup"]:
+        setup()
+    elif args == ["--status"]:
+        status()
+    elif args[:1] == ["--slots"]:
+        if len(args) != 2 or not args[1].isdigit() or args[1] == "0":
+            die("usage: scripts/lake --slots N")
+        HOME.mkdir(parents=True, exist_ok=True)
+        (HOME / "slots").write_text(args[1])
+    else:
+        run_lake(args)
+
+
+main()

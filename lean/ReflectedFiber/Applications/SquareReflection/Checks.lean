@@ -1,0 +1,594 @@
+module
+import ReflectedFiber.Applications.SquareReflection
+#check ReflectedFiber.SquareReflection.«Π»
+#print axioms ReflectedFiber.SquareReflection.«Π»
+#check ReflectedFiber.SquareReflection.proj_mem
+#print axioms ReflectedFiber.SquareReflection.proj_mem
+#check ReflectedFiber.SquareReflection.proj_idempotent
+#print axioms ReflectedFiber.SquareReflection.proj_idempotent
+#check ReflectedFiber.SquareReflection.proj_symmetric
+#print axioms ReflectedFiber.SquareReflection.proj_symmetric
+#check ReflectedFiber.SquareReflection.total
+#print axioms ReflectedFiber.SquareReflection.total
+#check ReflectedFiber.SquareReflection.sum_colSum
+#print axioms ReflectedFiber.SquareReflection.sum_colSum
+#check ReflectedFiber.SquareReflection.proj_apply
+#print axioms ReflectedFiber.SquareReflection.proj_apply
+#check ReflectedFiber.SquareReflection.cellUnit
+#print axioms ReflectedFiber.SquareReflection.cellUnit
+#check ReflectedFiber.SquareReflection.proj_cellUnit
+#print axioms ReflectedFiber.SquareReflection.proj_cellUnit
+#check ReflectedFiber.SquareReflection.energyQ
+#print axioms ReflectedFiber.SquareReflection.energyQ
+#check ReflectedFiber.SquareReflection.energyGamma
+#print axioms ReflectedFiber.SquareReflection.energyGamma
+#check ReflectedFiber.SquareReflection.meanPush
+#print axioms ReflectedFiber.SquareReflection.meanPush
+#check ReflectedFiber.SquareReflection.energyQ_nonneg
+#print axioms ReflectedFiber.SquareReflection.energyQ_nonneg
+#check ReflectedFiber.SquareReflection.energyQ_le
+#print axioms ReflectedFiber.SquareReflection.energyQ_le
+#check ReflectedFiber.SquareReflection.energyGamma_le
+#print axioms ReflectedFiber.SquareReflection.energyGamma_le
+#check ReflectedFiber.SquareReflection.proj_body_apply
+#print axioms ReflectedFiber.SquareReflection.proj_body_apply
+#check ReflectedFiber.SquareReflection.boundary_zero
+#print axioms ReflectedFiber.SquareReflection.boundary_zero
+#check ReflectedFiber.SquareReflection.boundary_work
+#print axioms ReflectedFiber.SquareReflection.boundary_work
+#check ReflectedFiber.SquareReflection.energyIntegrand
+#print axioms ReflectedFiber.SquareReflection.energyIntegrand
+#check ReflectedFiber.SquareReflection.energyIntegrand_sq_le
+#print axioms ReflectedFiber.SquareReflection.energyIntegrand_sq_le
+#check ReflectedFiber.SquareReflection.energy_projection_trace
+#print axioms ReflectedFiber.SquareReflection.energy_projection_trace
+#check ReflectedFiber.SquareReflection.permute
+#print axioms ReflectedFiber.SquareReflection.permute
+#check ReflectedFiber.SquareReflection.permute_mem_V
+#print axioms ReflectedFiber.SquareReflection.permute_mem_V
+#check ReflectedFiber.SquareReflection.permuteV
+#print axioms ReflectedFiber.SquareReflection.permuteV
+#check ReflectedFiber.SquareReflection.map_bodyUniform_permute
+#print axioms ReflectedFiber.SquareReflection.map_bodyUniform_permute
+#check ReflectedFiber.SquareReflection.survival
+#print axioms ReflectedFiber.SquareReflection.survival
+#check ReflectedFiber.SquareReflection.Submultiplicative
+#print axioms ReflectedFiber.SquareReflection.Submultiplicative
+#check ReflectedFiber.SquareReflection.LogConcaveSurvival
+#print axioms ReflectedFiber.SquareReflection.LogConcaveSurvival
+#check ReflectedFiber.SquareReflection.survival_submultiplicative
+#print axioms ReflectedFiber.SquareReflection.survival_submultiplicative
+#check ReflectedFiber.SquareReflection.secondMoment_le_two
+#print axioms ReflectedFiber.SquareReflection.secondMoment_le_two
+#check ReflectedFiber.SquareReflection.survival_dyadic
+#print axioms ReflectedFiber.SquareReflection.survival_dyadic
+#check ReflectedFiber.SquareReflection.cellSurvival
+#print axioms ReflectedFiber.SquareReflection.cellSurvival
+#check ReflectedFiber.SquareReflection.BodySurvivalLogConcave
+#print axioms ReflectedFiber.SquareReflection.BodySurvivalLogConcave
+#check ReflectedFiber.SquareReflection.cell_mean
+#print axioms ReflectedFiber.SquareReflection.cell_mean
+#check ReflectedFiber.SquareReflection.cell_tail
+#print axioms ReflectedFiber.SquareReflection.cell_tail
+#check ReflectedFiber.SquareReflection.cell_tail_union
+#print axioms ReflectedFiber.SquareReflection.cell_tail_union
+#check ReflectedFiber.SquareReflection.cell_tail_log_sq
+#print axioms ReflectedFiber.SquareReflection.cell_tail_log_sq
+#check ReflectedFiber.SquareReflection.cellCov
+#print axioms ReflectedFiber.SquareReflection.cellCov
+#check ReflectedFiber.SquareReflection.cellCov_diag_le
+#print axioms ReflectedFiber.SquareReflection.cellCov_diag_le
+#check ReflectedFiber.SquareReflection.cellCov_permute
+#print axioms ReflectedFiber.SquareReflection.cellCov_permute
+#check ReflectedFiber.SquareReflection.cellCov_sum
+#print axioms ReflectedFiber.SquareReflection.cellCov_sum
+#check ReflectedFiber.SquareReflection.cellCov_other_col
+#print axioms ReflectedFiber.SquareReflection.cellCov_other_col
+#check ReflectedFiber.SquareReflection.cellCov_other_row
+#print axioms ReflectedFiber.SquareReflection.cellCov_other_row
+#check ReflectedFiber.SquareReflection.cellCov_disjoint
+#print axioms ReflectedFiber.SquareReflection.cellCov_disjoint
+#check ReflectedFiber.SquareReflection.CovOn
+#print axioms ReflectedFiber.SquareReflection.CovOn
+#check ReflectedFiber.SquareReflection.cellCov_scalar
+#print axioms ReflectedFiber.SquareReflection.cellCov_scalar
+#check ReflectedFiber.SquareReflection.cellCov_scalar_le_four
+#print axioms ReflectedFiber.SquareReflection.cellCov_scalar_le_four
+#check ReflectedFiber.SquareReflection.cellCov_diag_pos
+#print axioms ReflectedFiber.SquareReflection.cellCov_diag_pos
+#check ReflectedFiber.SquareReflection.scaled_covariance
+#print axioms ReflectedFiber.SquareReflection.scaled_covariance
+#check ReflectedFiber.SquareReflection.energyLeftSum
+#print axioms ReflectedFiber.SquareReflection.energyLeftSum
+#check ReflectedFiber.SquareReflection.energySquareSum
+#print axioms ReflectedFiber.SquareReflection.energySquareSum
+#check ReflectedFiber.SquareReflection.energy_partition
+#print axioms ReflectedFiber.SquareReflection.energy_partition
+#check ReflectedFiber.SquareReflection.energy_increment_of_limits
+#print axioms ReflectedFiber.SquareReflection.energy_increment_of_limits
+#check ReflectedFiber.SquareReflection.tableTrace
+#print axioms ReflectedFiber.SquareReflection.tableTrace
+#check ReflectedFiber.SquareReflection.dist_identity_sq
+#print axioms ReflectedFiber.SquareReflection.dist_identity_sq
+#check ReflectedFiber.SquareReflection.integral_tableTrace
+#print axioms ReflectedFiber.SquareReflection.integral_tableTrace
+#check ReflectedFiber.SquareReflection.earlyBall
+#print axioms ReflectedFiber.SquareReflection.earlyBall
+#check ReflectedFiber.SquareReflection.measurableSet_earlyBall
+#print axioms ReflectedFiber.SquareReflection.measurableSet_earlyBall
+#check ReflectedFiber.SquareReflection.earlyBall_equilibrium
+#print axioms ReflectedFiber.SquareReflection.earlyBall_equilibrium
+#check ReflectedFiber.SquareReflection.radial_step
+#print axioms ReflectedFiber.SquareReflection.radial_step
+#check ReflectedFiber.SquareReflection.early_clock
+#print axioms ReflectedFiber.SquareReflection.early_clock
+#check ReflectedFiber.SquareReflection.inward
+#print axioms ReflectedFiber.SquareReflection.inward
+#check ReflectedFiber.SquareReflection.IsIsotropicLaw
+#print axioms ReflectedFiber.SquareReflection.IsIsotropicLaw
+#check ReflectedFiber.SquareReflection.relative_cell_mean
+#print axioms ReflectedFiber.SquareReflection.relative_cell_mean
+#check ReflectedFiber.SquareReflection.relative_cell_cov
+#print axioms ReflectedFiber.SquareReflection.relative_cell_cov
+#check ReflectedFiber.SquareReflection.relative_inner_mean
+#print axioms ReflectedFiber.SquareReflection.relative_inner_mean
+#check ReflectedFiber.SquareReflection.CovOn.inner_sq
+#print axioms ReflectedFiber.SquareReflection.CovOn.inner_sq
+#check ReflectedFiber.SquareReflection.isotropicScale
+#print axioms ReflectedFiber.SquareReflection.isotropicScale
+#check ReflectedFiber.SquareReflection.CovOn.isotropic
+#print axioms ReflectedFiber.SquareReflection.CovOn.isotropic
+#check ReflectedFiber.SquareReflection.SmoothGradient
+#print axioms ReflectedFiber.SquareReflection.SmoothGradient
+#check ReflectedFiber.SquareReflection.GapPI
+#print axioms ReflectedFiber.SquareReflection.GapPI
+#check ReflectedFiber.SquareReflection.GapPI.dilate
+#print axioms ReflectedFiber.SquareReflection.GapPI.dilate
+#check ReflectedFiber.SquareReflection.GapPI.unit
+#print axioms ReflectedFiber.SquareReflection.GapPI.unit
+#check ReflectedFiber.SquareReflection.relativeUniform_hasPrekopaLeindler
+#print axioms ReflectedFiber.SquareReflection.relativeUniform_hasPrekopaLeindler
+#check ReflectedFiber.SquareReflection.bodyUniform_hasPrekopaLeindler
+#print axioms ReflectedFiber.SquareReflection.bodyUniform_hasPrekopaLeindler
+#check ReflectedFiber.SquareReflection.bodySurvivalLogConcave
+#print axioms ReflectedFiber.SquareReflection.bodySurvivalLogConcave
+#check ReflectedFiber.SquareReflection.cell_tail_proved
+#print axioms ReflectedFiber.SquareReflection.cell_tail_proved
+#check ReflectedFiber.SquareReflection.cell_tail_union_proved
+#print axioms ReflectedFiber.SquareReflection.cell_tail_union_proved
+#check ReflectedFiber.SquareReflection.cell_tail_log_sq_proved
+#print axioms ReflectedFiber.SquareReflection.cell_tail_log_sq_proved
+#check ReflectedFiber.SquareReflection.scaled_covariance_proved
+#print axioms ReflectedFiber.SquareReflection.scaled_covariance_proved
+#check ReflectedFiber.SquareReflection.normal_length
+#print axioms ReflectedFiber.SquareReflection.normal_length
+#check ReflectedFiber.SquareReflection.GapPI.mono
+#print axioms ReflectedFiber.SquareReflection.GapPI.mono
+#check ReflectedFiber.SquareReflection.GapPI.from_isotropic
+#print axioms ReflectedFiber.SquareReflection.GapPI.from_isotropic
+#check ReflectedFiber.SquareReflection.isotropic_reduction
+#print axioms ReflectedFiber.SquareReflection.isotropic_reduction
+#check ReflectedFiber.SquareReflection.earlyBall_gap_of_moment
+#print axioms ReflectedFiber.SquareReflection.earlyBall_gap_of_moment
+#check ReflectedFiber.SquareReflection.push_tail_of_energy
+#print axioms ReflectedFiber.SquareReflection.push_tail_of_energy
+
+-- Additional verified declarations: Uniform, Threshold, HeatAPI, Noise, Reflect, Skorokhod, Ito, Early, Concavity, Gap
+#check ReflectedFiber.SquareReflection.HighProb
+#print axioms ReflectedFiber.SquareReflection.HighProb
+#check ReflectedFiber.SquareReflection.UniformOp
+#print axioms ReflectedFiber.SquareReflection.UniformOp
+#check ReflectedFiber.SquareReflection.highProb_inter
+#print axioms ReflectedFiber.SquareReflection.highProb_inter
+#check ReflectedFiber.SquareReflection.highProb_finset
+#print axioms ReflectedFiber.SquareReflection.highProb_finset
+#check ReflectedFiber.SquareReflection.uniformOp_add
+#print axioms ReflectedFiber.SquareReflection.uniformOp_add
+#check ReflectedFiber.SquareReflection.diagonal_good
+#print axioms ReflectedFiber.SquareReflection.diagonal_good
+#check ReflectedFiber.SquareReflection.hitSet
+#print axioms ReflectedFiber.SquareReflection.hitSet
+#check ReflectedFiber.SquareReflection.hit
+#print axioms ReflectedFiber.SquareReflection.hit
+#check ReflectedFiber.SquareReflection.le_hit
+#print axioms ReflectedFiber.SquareReflection.le_hit
+#check ReflectedFiber.SquareReflection.hit_iSup
+#print axioms ReflectedFiber.SquareReflection.hit_iSup
+#check ReflectedFiber.SquareReflection.StepLimit
+#print axioms ReflectedFiber.SquareReflection.StepLimit
+#check ReflectedFiber.SquareReflection.StepLimit.tendsto_hit
+#print axioms ReflectedFiber.SquareReflection.StepLimit.tendsto_hit
+#check ReflectedFiber.SquareReflection.StepLimit.tendsto_ratio
+#print axioms ReflectedFiber.SquareReflection.StepLimit.tendsto_ratio
+#check ReflectedFiber.SquareReflection.HeatKernel
+#print axioms ReflectedFiber.SquareReflection.HeatKernel
+#check ReflectedFiber.SquareReflection.HeatSobolev
+#print axioms ReflectedFiber.SquareReflection.HeatSobolev
+#check ReflectedFiber.SquareReflection.WeakNeumann
+#print axioms ReflectedFiber.SquareReflection.WeakNeumann
+#check ReflectedFiber.SquareReflection.NeumannSpec
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec
+#check ReflectedFiber.SquareReflection.NeumannUnique
+#print axioms ReflectedFiber.SquareReflection.NeumannUnique
+#check ReflectedFiber.SquareReflection.heatTV
+#print axioms ReflectedFiber.SquareReflection.heatTV
+#check ReflectedFiber.SquareReflection.affineHeatLaw
+#print axioms ReflectedFiber.SquareReflection.affineHeatLaw
+#check ReflectedFiber.SquareReflection.NeumannSpec.rescale
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.rescale
+#check ReflectedFiber.SquareReflection.NeumannSpec.permute
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.permute
+#check ReflectedFiber.SquareReflection.NeumannSpec.symmetricTV
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.symmetricTV
+#check ReflectedFiber.SquareReflection.NeumannSpec.affine_rescale
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.affine_rescale
+#check ReflectedFiber.SquareReflection.RawBM
+#print axioms ReflectedFiber.SquareReflection.RawBM
+#check ReflectedFiber.SquareReflection.projectedNoise
+#print axioms ReflectedFiber.SquareReflection.projectedNoise
+#check ReflectedFiber.SquareReflection.RawBM.covariance
+#print axioms ReflectedFiber.SquareReflection.RawBM.covariance
+#check ReflectedFiber.SquareReflection.RawBM.projected_covariance
+#print axioms ReflectedFiber.SquareReflection.RawBM.projected_covariance
+#check ReflectedFiber.SquareReflection.RawBM.projectionError_variance_le
+#print axioms ReflectedFiber.SquareReflection.RawBM.projectionError_variance_le
+#check ReflectedFiber.SquareReflection.GaussianMaximalInput
+#print axioms ReflectedFiber.SquareReflection.GaussianMaximalInput
+#check ReflectedFiber.SquareReflection.RawBM.projected_window_le
+#print axioms ReflectedFiber.SquareReflection.RawBM.projected_window_le
+#check ReflectedFiber.SquareReflection.RawBM.error_window_le
+#print axioms ReflectedFiber.SquareReflection.RawBM.error_window_le
+#check ReflectedFiber.SquareReflection.RawBM.drawdown_le
+#print axioms ReflectedFiber.SquareReflection.RawBM.drawdown_le
+#check ReflectedFiber.SquareReflection.ProjectedBounds
+#print axioms ReflectedFiber.SquareReflection.ProjectedBounds
+#check ReflectedFiber.SquareReflection.projectedBounds
+#print axioms ReflectedFiber.SquareReflection.projectedBounds
+#check ReflectedFiber.SquareReflection.Reflection.Driver
+#print axioms ReflectedFiber.SquareReflection.Reflection.Driver
+#check ReflectedFiber.SquareReflection.Reflection.Path
+#print axioms ReflectedFiber.SquareReflection.Reflection.Path
+#check ReflectedFiber.SquareReflection.Reflection.PushSpec
+#print axioms ReflectedFiber.SquareReflection.Reflection.PushSpec
+#check ReflectedFiber.SquareReflection.Reflection.NormalMap
+#print axioms ReflectedFiber.SquareReflection.Reflection.NormalMap
+#check ReflectedFiber.SquareReflection.Reflection.NormalMap.cell_equation
+#print axioms ReflectedFiber.SquareReflection.Reflection.NormalMap.cell_equation
+#check ReflectedFiber.SquareReflection.Reflection.NormalMap.random_restart
+#print axioms ReflectedFiber.SquareReflection.Reflection.NormalMap.random_restart
+#check ReflectedFiber.SquareReflection.Reflection.MarkovTests
+#print axioms ReflectedFiber.SquareReflection.Reflection.MarkovTests
+#check ReflectedFiber.SquareReflection.Reflection.StationaryNormalLaw
+#print axioms ReflectedFiber.SquareReflection.Reflection.StationaryNormalLaw
+#check ReflectedFiber.SquareReflection.ReflectedRealization
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization
+#check ReflectedFiber.SquareReflection.ReflectedRealization.support
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.support
+#check ReflectedFiber.SquareReflection.reflected_at
+#print axioms ReflectedFiber.SquareReflection.reflected_at
+#check ReflectedFiber.SquareReflection.reflection
+#print axioms ReflectedFiber.SquareReflection.reflection
+#check ReflectedFiber.SquareReflection.Skorokhod.reflectionNormalMap
+#print axioms ReflectedFiber.SquareReflection.Skorokhod.reflectionNormalMap
+#check ReflectedFiber.SquareReflection.reflection_of_stationaryNormalLaw
+#print axioms ReflectedFiber.SquareReflection.reflection_of_stationaryNormalLaw
+#check ReflectedFiber.SquareReflection.driverFiltration
+#print axioms ReflectedFiber.SquareReflection.driverFiltration
+#check ReflectedFiber.SquareReflection.freezeDriver_measurable
+#print axioms ReflectedFiber.SquareReflection.freezeDriver_measurable
+#check ReflectedFiber.SquareReflection.energySup
+#print axioms ReflectedFiber.SquareReflection.energySup
+#check ReflectedFiber.SquareReflection.EnergyIdentity
+#print axioms ReflectedFiber.SquareReflection.EnergyIdentity
+#check ReflectedFiber.SquareReflection.meanPush_le_of_energy
+#print axioms ReflectedFiber.SquareReflection.meanPush_le_of_energy
+#check ReflectedFiber.SquareReflection.ReflectedRealization.stronglyAdapted
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.stronglyAdapted
+#check ReflectedFiber.SquareReflection.ReflectedRealization.energy_boundary_work
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.energy_boundary_work
+#check ReflectedFiber.SquareReflection.ReflectedRealization.energy_partition_ae
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.energy_partition_ae
+#check ReflectedFiber.SquareReflection.ReflectedRealization.push_continuous
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.push_continuous
+#check ReflectedFiber.SquareReflection.ito_uniform_of_energy_martingale
+#print axioms ReflectedFiber.SquareReflection.ito_uniform_of_energy_martingale
+#check ReflectedFiber.SquareReflection.identityStart
+#print axioms ReflectedFiber.SquareReflection.identityStart
+#check ReflectedFiber.SquareReflection.translate_identityStart
+#print axioms ReflectedFiber.SquareReflection.translate_identityStart
+#check ReflectedFiber.SquareReflection.identityStart_mem
+#print axioms ReflectedFiber.SquareReflection.identityStart_mem
+#check ReflectedFiber.SquareReflection.identityTV
+#print axioms ReflectedFiber.SquareReflection.identityTV
+#check ReflectedFiber.SquareReflection.EarlyTV
+#print axioms ReflectedFiber.SquareReflection.EarlyTV
+#check ReflectedFiber.SquareReflection.EarlyTimeLower
+#print axioms ReflectedFiber.SquareReflection.EarlyTimeLower
+#check ReflectedFiber.SquareReflection.Early.invariant
+#print axioms ReflectedFiber.SquareReflection.Early.invariant
+#check ReflectedFiber.SquareReflection.Early.at_identity
+#print axioms ReflectedFiber.SquareReflection.Early.at_identity
+#check ReflectedFiber.SquareReflection.Early.identityTV_antitone
+#print axioms ReflectedFiber.SquareReflection.Early.identityTV_antitone
+#check ReflectedFiber.SquareReflection.Early.identityTV_lower_of_moment
+#print axioms ReflectedFiber.SquareReflection.Early.identityTV_lower_of_moment
+#check ReflectedFiber.SquareReflection.Early.earlyTV_of_radial_moment
+#print axioms ReflectedFiber.SquareReflection.Early.earlyTV_of_radial_moment
+#check ReflectedFiber.SquareReflection.Early.earlyTimeLower_of_radial_moment
+#print axioms ReflectedFiber.SquareReflection.Early.earlyTimeLower_of_radial_moment
+#check ReflectedFiber.SquareReflection.outerBoundaryMass
+#print axioms ReflectedFiber.SquareReflection.outerBoundaryMass
+#check ReflectedFiber.SquareReflection.InverseCheegerLE
+#print axioms ReflectedFiber.SquareReflection.InverseCheegerLE
+#check ReflectedFiber.SquareReflection.bodyUniform_inverseCheeger
+#print axioms ReflectedFiber.SquareReflection.bodyUniform_inverseCheeger
+#check ReflectedFiber.SquareReflection.relativeUniform_inverseCheeger
+#print axioms ReflectedFiber.SquareReflection.relativeUniform_inverseCheeger
+#check ReflectedFiber.SquareReflection.IsotropicCheegerBound
+#print axioms ReflectedFiber.SquareReflection.IsotropicCheegerBound
+#check ReflectedFiber.SquareReflection.isotropic_relativeUniform_cheeger
+#print axioms ReflectedFiber.SquareReflection.isotropic_relativeUniform_cheeger
+#check ReflectedFiber.SquareReflection.scaled_isotropic_cheeger
+#print axioms ReflectedFiber.SquareReflection.scaled_isotropic_cheeger
+#check ReflectedFiber.SquareReflection.gap_layer_bound
+#print axioms ReflectedFiber.SquareReflection.gap_layer_bound
+#check ReflectedFiber.SquareReflection.inverseCheeger_gapPI
+#print axioms ReflectedFiber.SquareReflection.inverseCheeger_gapPI
+#check ReflectedFiber.SquareReflection.gap_bounds
+#print axioms ReflectedFiber.SquareReflection.gap_bounds
+#check ReflectedFiber.SquareReflection.expWalk_maximal
+#print axioms ReflectedFiber.SquareReflection.expWalk_maximal
+#check ReflectedFiber.SquareReflection.gaussianMaximalInput
+#print axioms ReflectedFiber.SquareReflection.gaussianMaximalInput
+#check ReflectedFiber.SquareReflection.RawBM.projected_window
+#print axioms ReflectedFiber.SquareReflection.RawBM.projected_window
+#check ReflectedFiber.SquareReflection.RawBM.error_window
+#print axioms ReflectedFiber.SquareReflection.RawBM.error_window
+#check ReflectedFiber.SquareReflection.RawBM.drawdown
+#print axioms ReflectedFiber.SquareReflection.RawBM.drawdown
+#check ReflectedFiber.SquareReflection.projectedBounds_of_rawBM
+#print axioms ReflectedFiber.SquareReflection.projectedBounds_of_rawBM
+#check ReflectedFiber.SquareReflection.runMax
+#print axioms ReflectedFiber.SquareReflection.runMax
+#check ReflectedFiber.SquareReflection.runMax_nonneg
+#print axioms ReflectedFiber.SquareReflection.runMax_nonneg
+#check ReflectedFiber.SquareReflection.abs_le_runMax
+#print axioms ReflectedFiber.SquareReflection.abs_le_runMax
+#check ReflectedFiber.SquareReflection.sgn
+#print axioms ReflectedFiber.SquareReflection.sgn
+#check ReflectedFiber.SquareReflection.measurable_sgn
+#print axioms ReflectedFiber.SquareReflection.measurable_sgn
+#check ReflectedFiber.SquareReflection.abs_sgn_le
+#print axioms ReflectedFiber.SquareReflection.abs_sgn_le
+#check ReflectedFiber.SquareReflection.runMax_sq_le
+#print axioms ReflectedFiber.SquareReflection.runMax_sq_le
+#check ReflectedFiber.SquareReflection.OrthIncr
+#print axioms ReflectedFiber.SquareReflection.OrthIncr
+#check ReflectedFiber.SquareReflection.OrthIncr.runMax_measurable
+#print axioms ReflectedFiber.SquareReflection.OrthIncr.runMax_measurable
+#check ReflectedFiber.SquareReflection.OrthIncr.runMax_memLp
+#print axioms ReflectedFiber.SquareReflection.OrthIncr.runMax_memLp
+#check ReflectedFiber.SquareReflection.OrthIncr.orth_of_le
+#print axioms ReflectedFiber.SquareReflection.OrthIncr.orth_of_le
+#check ReflectedFiber.SquareReflection.OrthIncr.integral_runMax_sq_le
+#print axioms ReflectedFiber.SquareReflection.OrthIncr.integral_runMax_sq_le
+#check ReflectedFiber.SquareReflection.OrthIncr.integral_sq
+#print axioms ReflectedFiber.SquareReflection.OrthIncr.integral_sq
+#check ReflectedFiber.SquareReflection.ae_tendsto_zero_of_summable_sq
+#print axioms ReflectedFiber.SquareReflection.ae_tendsto_zero_of_summable_sq
+#check ReflectedFiber.SquareReflection.integral_tendsto_of_sq_bdd
+#print axioms ReflectedFiber.SquareReflection.integral_tendsto_of_sq_bdd
+#check ReflectedFiber.SquareReflection.RawBM.joint_isGaussianProcess
+#print axioms ReflectedFiber.SquareReflection.RawBM.joint_isGaussianProcess
+#check ReflectedFiber.SquareReflection.driver_eval_measurable
+#print axioms ReflectedFiber.SquareReflection.driver_eval_measurable
+#check ReflectedFiber.SquareReflection.driverFiltration_le
+#print axioms ReflectedFiber.SquareReflection.driverFiltration_le
+#check ReflectedFiber.SquareReflection.RawBM.indep_increment
+#print axioms ReflectedFiber.SquareReflection.RawBM.indep_increment
+#check ReflectedFiber.SquareReflection.RawBM.integral_past_mul
+#print axioms ReflectedFiber.SquareReflection.RawBM.integral_past_mul
+#check ReflectedFiber.SquareReflection.RawBM.increment_memLp
+#print axioms ReflectedFiber.SquareReflection.RawBM.increment_memLp
+#check ReflectedFiber.SquareReflection.RawBM.increment_mean
+#print axioms ReflectedFiber.SquareReflection.RawBM.increment_mean
+#check ReflectedFiber.SquareReflection.RawBM.increment_mul
+#print axioms ReflectedFiber.SquareReflection.RawBM.increment_mul
+#check ReflectedFiber.SquareReflection.RawBM.increment_fourth
+#print axioms ReflectedFiber.SquareReflection.RawBM.increment_fourth
+#check ReflectedFiber.SquareReflection.RawBM.isProbabilityMeasure
+#print axioms ReflectedFiber.SquareReflection.RawBM.isProbabilityMeasure
+#check ReflectedFiber.SquareReflection.gridFiltration
+#print axioms ReflectedFiber.SquareReflection.gridFiltration
+#check ReflectedFiber.SquareReflection.gridFiltration_apply
+#print axioms ReflectedFiber.SquareReflection.gridFiltration_apply
+#check ReflectedFiber.SquareReflection.gridInc
+#print axioms ReflectedFiber.SquareReflection.gridInc
+#check ReflectedFiber.SquareReflection.driver_past_measurable
+#print axioms ReflectedFiber.SquareReflection.driver_past_measurable
+#check ReflectedFiber.SquareReflection.gridInc_measurable
+#print axioms ReflectedFiber.SquareReflection.gridInc_measurable
+#check ReflectedFiber.SquareReflection.noiseSum
+#print axioms ReflectedFiber.SquareReflection.noiseSum
+#check ReflectedFiber.SquareReflection.RawBM.noiseSum_orthIncr
+#print axioms ReflectedFiber.SquareReflection.RawBM.noiseSum_orthIncr
+#check ReflectedFiber.SquareReflection.RawBM.noiseSum_step
+#print axioms ReflectedFiber.SquareReflection.RawBM.noiseSum_step
+#check ReflectedFiber.SquareReflection.RawBM.noiseSum_sq_le
+#print axioms ReflectedFiber.SquareReflection.RawBM.noiseSum_sq_le
+#check ReflectedFiber.SquareReflection.proj_norm_sq
+#print axioms ReflectedFiber.SquareReflection.proj_norm_sq
+#check ReflectedFiber.SquareReflection.proj_norm_le
+#print axioms ReflectedFiber.SquareReflection.proj_norm_le
+#check ReflectedFiber.SquareReflection.quadSum
+#print axioms ReflectedFiber.SquareReflection.quadSum
+#check ReflectedFiber.SquareReflection.RawBM.proj_inc_mean
+#print axioms ReflectedFiber.SquareReflection.RawBM.proj_inc_mean
+#check ReflectedFiber.SquareReflection.quadConst
+#print axioms ReflectedFiber.SquareReflection.quadConst
+#check ReflectedFiber.SquareReflection.quadConst_nonneg
+#print axioms ReflectedFiber.SquareReflection.quadConst_nonneg
+#check ReflectedFiber.SquareReflection.gridInc_continuous
+#print axioms ReflectedFiber.SquareReflection.gridInc_continuous
+#check ReflectedFiber.SquareReflection.RawBM.proj_inc_fourth
+#print axioms ReflectedFiber.SquareReflection.RawBM.proj_inc_fourth
+#check ReflectedFiber.SquareReflection.RawBM.quadSum_orthIncr
+#print axioms ReflectedFiber.SquareReflection.RawBM.quadSum_orthIncr
+#check ReflectedFiber.SquareReflection.RawBM.quadSum_sq_le
+#print axioms ReflectedFiber.SquareReflection.RawBM.quadSum_sq_le
+#check ReflectedFiber.SquareReflection.mesh
+#print axioms ReflectedFiber.SquareReflection.mesh
+#check ReflectedFiber.SquareReflection.RawBM.quadSum_tendsto
+#print axioms ReflectedFiber.SquareReflection.RawBM.quadSum_tendsto
+#check ReflectedFiber.SquareReflection.mesh_tendsto
+#print axioms ReflectedFiber.SquareReflection.mesh_tendsto
+#check ReflectedFiber.SquareReflection.proj_of_mem
+#print axioms ReflectedFiber.SquareReflection.proj_of_mem
+#check ReflectedFiber.SquareReflection.body_sub_mem
+#print axioms ReflectedFiber.SquareReflection.body_sub_mem
+#check ReflectedFiber.SquareReflection.radialNoise
+#print axioms ReflectedFiber.SquareReflection.radialNoise
+#check ReflectedFiber.SquareReflection.ReflectedRealization.adapted_pair
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.adapted_pair
+#check ReflectedFiber.SquareReflection.ReflectedRealization.push_nonneg
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.push_nonneg
+#check ReflectedFiber.SquareReflection.ReflectedRealization.push_cont
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.push_cont
+#check ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_continuous
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_continuous
+#check ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_adapted
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_adapted
+#check ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_zero
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_zero
+#check ReflectedFiber.SquareReflection.ReflectedRealization.approx_error
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.approx_error
+#check ReflectedFiber.SquareReflection.ReflectedRealization.noiseSum_tendsto
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.noiseSum_tendsto
+#check ReflectedFiber.SquareReflection.dyadicMax
+#print axioms ReflectedFiber.SquareReflection.dyadicMax
+#check ReflectedFiber.SquareReflection.grid_end
+#print axioms ReflectedFiber.SquareReflection.grid_end
+#check ReflectedFiber.SquareReflection.grid_le_end
+#print axioms ReflectedFiber.SquareReflection.grid_le_end
+#check ReflectedFiber.SquareReflection.exists_grid_approx
+#print axioms ReflectedFiber.SquareReflection.exists_grid_approx
+#check ReflectedFiber.SquareReflection.energySup_isLUB
+#print axioms ReflectedFiber.SquareReflection.energySup_isLUB
+#check ReflectedFiber.SquareReflection.dyadicMax_tendsto
+#print axioms ReflectedFiber.SquareReflection.dyadicMax_tendsto
+#check ReflectedFiber.SquareReflection.sq_integral_le_of_tendsto
+#print axioms ReflectedFiber.SquareReflection.sq_integral_le_of_tendsto
+#check ReflectedFiber.SquareReflection.ReflectedRealization.integrand_adapted
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.integrand_adapted
+#check ReflectedFiber.SquareReflection.ReflectedRealization.approx_orthIncr
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.approx_orthIncr
+#check ReflectedFiber.SquareReflection.ReflectedRealization.approx_sq_le
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.approx_sq_le
+#check ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_aesm
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_aesm
+#check ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_sq
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_sq
+#check ReflectedFiber.SquareReflection.ReflectedRealization.dyadicMax_sq
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.dyadicMax_sq
+#check ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_sup
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_sup
+#check ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_martingale
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.radialNoise_martingale
+#check ReflectedFiber.SquareReflection.center_mem
+#print axioms ReflectedFiber.SquareReflection.center_mem
+#check ReflectedFiber.SquareReflection.norm_sub_center
+#print axioms ReflectedFiber.SquareReflection.norm_sub_center
+#check ReflectedFiber.SquareReflection.energyNoise
+#print axioms ReflectedFiber.SquareReflection.energyNoise
+#check ReflectedFiber.SquareReflection.ReflectedRealization.energyNoise_continuous
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.energyNoise_continuous
+#check ReflectedFiber.SquareReflection.ReflectedRealization.energyNoise_zero
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.energyNoise_zero
+#check ReflectedFiber.SquareReflection.ReflectedRealization.energy_identity
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.energy_identity
+#check ReflectedFiber.SquareReflection.ReflectedRealization.energyNoise_martingale
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.energyNoise_martingale
+#check ReflectedFiber.SquareReflection.ReflectedRealization.energyNoise_sup
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.energyNoise_sup
+#check ReflectedFiber.SquareReflection.ReflectedRealization.radial_estimate
+#print axioms ReflectedFiber.SquareReflection.ReflectedRealization.radial_estimate
+#check ReflectedFiber.SquareReflection.ito_uniform
+#print axioms ReflectedFiber.SquareReflection.ito_uniform
+#check ReflectedFiber.SquareReflection.Early.earlyTV_of_realization
+#print axioms ReflectedFiber.SquareReflection.Early.earlyTV_of_realization
+#check ReflectedFiber.SquareReflection.Early.earlyTimeLower_of_realization
+#print axioms ReflectedFiber.SquareReflection.Early.earlyTimeLower_of_realization
+#check ReflectedFiber.SquareReflection.exists_wiener
+#print axioms ReflectedFiber.SquareReflection.exists_wiener
+#check ReflectedFiber.SquareReflection.exists_rawBM_driver
+#print axioms ReflectedFiber.SquareReflection.exists_rawBM_driver
+#check ReflectedFiber.SquareReflection.reflection_of_rawBM
+#print axioms ReflectedFiber.SquareReflection.reflection_of_rawBM
+#check ReflectedFiber.SquareReflection.exists_reflection
+#print axioms ReflectedFiber.SquareReflection.exists_reflection
+#check ReflectedFiber.SquareReflection.BodyStart
+#print axioms ReflectedFiber.SquareReflection.BodyStart
+#check ReflectedFiber.SquareReflection.ito_of_neumann
+#print axioms ReflectedFiber.SquareReflection.ito_of_neumann
+#check ReflectedFiber.SquareReflection.exists_ito
+#print axioms ReflectedFiber.SquareReflection.exists_ito
+#check ReflectedFiber.SquareReflection.early
+#print axioms ReflectedFiber.SquareReflection.early
+#check ReflectedFiber.SquareReflection.NeumannSpec.eqOn_kernel_of_ae_eq
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.eqOn_kernel_of_ae_eq
+#check ReflectedFiber.SquareReflection.NeumannSpec.stationary
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.stationary
+#check ReflectedFiber.SquareReflection.NeumannSpec.eqOn
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.eqOn
+#check ReflectedFiber.SquareReflection.NeumannFellerL2.exists_neumannSpec
+#print axioms ReflectedFiber.SquareReflection.NeumannFellerL2.exists_neumannSpec
+#check ReflectedFiber.SquareReflection.NeumannSpec.fellerL2
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.fellerL2
+#check ReflectedFiber.SquareReflection.exists_neumannSpec_iff_fellerL2
+#print axioms ReflectedFiber.SquareReflection.exists_neumannSpec_iff_fellerL2
+#check ReflectedFiber.SquareReflection.exists_neumannSpec
+#print axioms ReflectedFiber.SquareReflection.exists_neumannSpec
+#check ReflectedFiber.SquareReflection.neumannDensity
+#print axioms ReflectedFiber.SquareReflection.neumannDensity
+#check ReflectedFiber.SquareReflection.NeumannSpec.eq_withDensity
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.eq_withDensity
+#check ReflectedFiber.SquareReflection.NeumannSpec.integral_eq_density
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.integral_eq_density
+#check ReflectedFiber.SquareReflection.NeumannSpec.dist_sq_le
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.dist_sq_le
+#check ReflectedFiber.SquareReflection.NeumannSpec.normal_integral
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.normal_integral
+#check ReflectedFiber.SquareReflection.NeumannSpec.normal_markovTests
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.normal_markovTests
+#check ReflectedFiber.SquareReflection.NeumannSpec.stationaryNormalLaw
+#print axioms ReflectedFiber.SquareReflection.NeumannSpec.stationaryNormalLaw
+#check ReflectedFiber.SquareReflection.exists_neumannSpec_stationaryNormalLaw
+#print axioms ReflectedFiber.SquareReflection.exists_neumannSpec_stationaryNormalLaw
+#check ReflectedFiber.SquareReflection.DimensionFreeHarnack
+#print axioms ReflectedFiber.SquareReflection.DimensionFreeHarnack
+#check ReflectedFiber.SquareReflection.Harnack.dimensionFreeHarnack
+#print axioms ReflectedFiber.SquareReflection.Harnack.dimensionFreeHarnack
+#check ReflectedFiber.SquareReflection.Harnack.of_stationaryNormalLaw
+#print axioms ReflectedFiber.SquareReflection.Harnack.of_stationaryNormalLaw
+#check ReflectedFiber.SquareReflection.Weighted.bochner
+#print axioms ReflectedFiber.SquareReflection.Weighted.bochner
+#check ReflectedFiber.SquareReflection.Weighted.exists_const_poincare
+#print axioms ReflectedFiber.SquareReflection.Weighted.exists_const_poincare
+#check ReflectedFiber.SquareReflection.Weighted.hardy_of_field
+#print axioms ReflectedFiber.SquareReflection.Weighted.hardy_of_field
+#check ReflectedFiber.SquareReflection.Weighted.eventually_hardy
+#print axioms ReflectedFiber.SquareReflection.Weighted.eventually_hardy
+#check ReflectedFiber.SquareReflection.Weighted.polytope_poincare
+#print axioms ReflectedFiber.SquareReflection.Weighted.polytope_poincare
+#check ReflectedFiber.SquareReflection.Weighted.field_dv
+#print axioms ReflectedFiber.SquareReflection.Weighted.field_dv
+#check ReflectedFiber.SquareReflection.Weighted.field_norm
+#print axioms ReflectedFiber.SquareReflection.Weighted.field_norm
+#check ReflectedFiber.SquareReflection.Weighted.field_wall
+#print axioms ReflectedFiber.SquareReflection.Weighted.field_wall
+#check ReflectedFiber.SquareReflection.gapPI_large
+#print axioms ReflectedFiber.SquareReflection.gapPI_large
+#check ReflectedFiber.SquareReflection.gapPI_uniform
+#print axioms ReflectedFiber.SquareReflection.gapPI_uniform
+#check ReflectedFiber.SquareReflection.gap_bounds_unconditional
+#print axioms ReflectedFiber.SquareReflection.gap_bounds_unconditional

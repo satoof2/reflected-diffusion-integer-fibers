@@ -1,0 +1,36 @@
+name: Lean
+
+on:
+  push:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  pull_request:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Installs the toolchain from lean/lean-toolchain, fetches the mathlib cache and builds.
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: "true"
+          build: "true"
+          test: "false"
+          lint: "false"
+      - name: Check that the manifest is unchanged
+        run: git diff --exit-code -- lean/lake-manifest.json lean/lean-toolchain
+      - name: Build all modules and audit axioms
+        run: lean/scripts/check.sh

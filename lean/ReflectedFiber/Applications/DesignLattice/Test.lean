@@ -1,0 +1,57 @@
+import ReflectedFiber.Applications.DesignLattice
+
+/-! Type and axiom checks for `ReflectedFiber.Applications.DesignLattice`. -/
+
+#check ReflectedFiber.DesignLattice.uniform_order_slice
+#check ReflectedFiber.DesignLattice.pairCounts_iff_balanced
+#check ReflectedFiber.DesignLattice.free_dimension
+#check ReflectedFiber.DesignLattice.free_dimension_two
+#check ReflectedFiber.DesignLattice.free_dimension_three
+#check ReflectedFiber.DesignLattice.free_dimension_four
+#check ReflectedFiber.DesignLattice.twoFactor_unique
+#check ReflectedFiber.DesignLattice.twoFactor_card
+#check ReflectedFiber.DesignLattice.twoFactor_width
+#check ReflectedFiber.DesignLattice.threeFactor_equiv
+#check ReflectedFiber.DesignLattice.threeFactor_card
+#check ReflectedFiber.DesignLattice.threeMove
+#check ReflectedFiber.DesignLattice.threeMove_card
+#check ReflectedFiber.DesignLattice.threeFactor_connected
+#check ReflectedFiber.DesignLattice.threeFactor_width
+#check ReflectedFiber.DesignLattice.eightRun_check
+#check ReflectedFiber.DesignLattice.hReal
+#check ReflectedFiber.DesignLattice.two_mul_hReal_half
+#check ReflectedFiber.DesignLattice.design_four_cosets
+#check ReflectedFiber.DesignLattice.rows_nonneg_iff_h_le
+#check ReflectedFiber.DesignLattice.coset_reduction
+#check ReflectedFiber.DesignLattice.th_oa
+#check ReflectedFiber.DesignLattice.design_general_k_dilation
+#check ReflectedFiber.DesignLattice.valid_abs_le
+#check ReflectedFiber.DesignLattice.valid_iff_box_check
+#check ReflectedFiber.DesignLattice.design_four_zero_card
+#check ReflectedFiber.DesignLattice.design_four_one_card
+#check ReflectedFiber.DesignLattice.valid_two_iff
+#check ReflectedFiber.DesignLattice.design_four_two_card
+#check ReflectedFiber.DesignLattice.valid_three_iff
+#check ReflectedFiber.DesignLattice.design_four_three_card
+
+#print axioms ReflectedFiber.DesignLattice.uniform_order_slice
+#print axioms ReflectedFiber.DesignLattice.pairCounts_iff_balanced
+#print axioms ReflectedFiber.DesignLattice.free_dimension
+#print axioms ReflectedFiber.DesignLattice.twoFactor_card
+#print axioms ReflectedFiber.DesignLattice.twoFactor_width
+#print axioms ReflectedFiber.DesignLattice.threeFactor_card
+#print axioms ReflectedFiber.DesignLattice.threeFactor_connected
+#print axioms ReflectedFiber.DesignLattice.threeFactor_width
+#print axioms ReflectedFiber.DesignLattice.eightRun_check
+#print axioms ReflectedFiber.DesignLattice.two_mul_hReal_half
+#print axioms ReflectedFiber.DesignLattice.design_four_cosets
+#print axioms ReflectedFiber.DesignLattice.rows_nonneg_iff_h_le
+#print axioms ReflectedFiber.DesignLattice.coset_reduction
+#print axioms ReflectedFiber.DesignLattice.th_oa
+#print axioms ReflectedFiber.DesignLattice.design_general_k_dilation
+#print axioms ReflectedFiber.DesignLattice.valid_abs_le
+#print axioms ReflectedFiber.DesignLattice.valid_iff_box_check
+#print axioms ReflectedFiber.DesignLattice.design_four_zero_card
+#print axioms ReflectedFiber.DesignLattice.design_four_one_card
+#print axioms ReflectedFiber.DesignLattice.design_four_two_card
+#print axioms ReflectedFiber.DesignLattice.design_four_three_card
